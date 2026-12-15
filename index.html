@@ -61,6 +61,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:7px 6px;b
 <p class="mut" id="hInfo">Mỗi ngày vài phút, nhìn nốt là gọi được tên.</p>
 <button class="big" id="go">Luyện (5 phút)</button>
 <button id="drill" style="min-height:56px;display:none"></button>
+<div class="row" style="margin:0"><button id="ivBtn" style="min-height:56px">Nhận quãng (3 phút)</button><button id="relBtn" style="min-height:56px">Đọc từ nốt trước (3 phút)</button></div>
 <p class="mut" id="streak"></p>
 </div>
 </section>
@@ -71,7 +72,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:7px 6px;b
 <div class="paper" id="staff"></div>
 <div class="fb" id="fb"></div>
 <div class="letters" id="letters"></div>
-<p class="mut" style="font-size:13px;margin-top:12px">Trên máy tính có thể gõ phím C D E F G A B.</p>
+<p class="mut" style="font-size:13px;margin-top:12px" id="kbHint">Trên máy tính có thể gõ phím C D E F G A B.</p>
 </section>
 
 <section class="scr" id="res">
@@ -134,20 +135,23 @@ function show(id){for(const s of document.querySelectorAll('.scr'))s.classList.t
 
 // ---- home
 function streak(){const days=new Set(D.sessions.map(s=>dayKey(s.start)));let n=0,d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
+const NI=()=>D.items.filter(x=>!x.mode);
 const LANDMARK={t:[28,32,35],b:[21,24]};
 function drillSet(){const pool=LEVELS[D.level-1].pool,keys=new Set(pool.map(([c,i])=>c+i));
- const ns=noteStats(D.items.filter(x=>keys.has(x.c+x.i)).slice(-400)).filter(x=>x.n>=3);
+ const ns=noteStats(NI().filter(x=>keys.has(x.c+x.i)).slice(-400)).filter(x=>x.n>=3);
  if(ns.length<4)return null;
  const slow=ns.sort((a,b)=>cost(b)-cost(a)).slice(0,4);
  const anchors=[];for(const x of slow){const lm=LANDMARK[x.c].filter(i=>keys.has(x.c+i));if(!lm.length)continue;const n=lm.reduce((a,b)=>Math.abs(b-x.i)<Math.abs(a-x.i)?b:a);const k=x.c+n;if(!slow.some(y=>y.k===k)&&!anchors.includes(k))anchors.push(k)}
  return{slow:slow.map(x=>x.k),anchors}}
 const kName=k=>nm(+k.slice(1));
 function renderHome(){const lv=LEVELS[D.level-1];$('hLevel').textContent='Cấp '+lv.n;$('hLevel').title=lv.name;
- const first=!D.sessions.length;$('go').textContent=first?'Đo mốc (20 câu)':'Luyện (5 phút)';
+ const first=!D.sessions.length;$('ivBtn').parentNode.style.display=first?'none':'';$('go').textContent=first?'Đo mốc (20 câu)':'Luyện (5 phút)';
  $('hInfo').textContent=first?'Lần đầu: 20 câu ngắn để app biết bạn đang ở đâu.':'Mỗi ngày vài phút, nhìn nốt là gọi được tên.';
  const ds=first?null:drillSet();const db=$('drill');if(ds){db.style.display='';db.textContent='Luyện nốt chậm (3 phút): '+ds.slow.map(kName).join(', ')}else db.style.display='none';
  const s=streak();$('streak').textContent=s?('Chuỗi luyện: '+s+' ngày liên tiếp'):''}
 $('go').onclick=()=>{audioInit();start(!D.sessions.length)};
+$('ivBtn').onclick=()=>{audioInit();start(false,undefined,'iv')};
+$('relBtn').onclick=()=>{audioInit();start(false,undefined,'rel')};
 $('drill').onclick=()=>{audioInit();const ds=drillSet();if(ds)start(false,ds)};
 $('toProg').onclick=()=>show('prog');
 
@@ -165,12 +169,15 @@ renderSnd();
 
 // ---- question picking
 let S=null,Q=null,lock=false;
-function weakSet(lv){const keys=new Set(LEVELS[lv-1].pool.map(([c,i])=>c+i));const its=D.items.filter(x=>keys.has(x.c+x.i)).slice(-400);
+function weakSet(lv){const keys=new Set(LEVELS[lv-1].pool.map(([c,i])=>c+i));const its=NI().filter(x=>keys.has(x.c+x.i)).slice(-400);
  const all=med(its.filter(x=>x.ok).map(x=>x.rt));if(all==null)return[];
  const by={};for(const it of its)(by[it.c+it.i]=by[it.c+it.i]||[]).push(it);
  const ns=[];for(const k in by){const last=by[k].slice(-10);if(last.length<3)continue;const acc=last.filter(x=>x.ok).length/last.length,m=med(last.filter(x=>x.ok).map(x=>x.rt));const c=acc?(m||9e9)/acc:Infinity;if(acc<.8||c>all*1.3)ns.push([k,c])}
  return ns.sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}
+function ivPool(){const lv=D.level===1?2:D.level;return LEVELS[lv-1].pool}
+function pickPair(){const p=ivPool(),has=new Set(p.map(([c,i])=>c+i));for(let t=0;t<200;t++){const [c,i0]=p[Math.floor(Math.random()*p.length)];const d=1+Math.floor(Math.random()*4),i1=i0+(Math.random()<.5?d:-d);if(has.has(c+i1)&&!(Q&&Q.i0===i0&&Q.i===i1))return{c,i0,i:i1,d}}return{c:'t',i0:30,i:32,d:2}}
 function pick(){
+ if(S.mode){const pr=pickPair();Q={...pr,lv:D.level,t0:0};draw();Q.t0=performance.now();return}
  let c,i,lv;
  if(S.base){lv=S.plan[S.n];const p=LEVELS[lv-1].pool;do{[c,i]=p[Math.floor(Math.random()*p.length)]}while(Q&&Q.c===c&&Q.i===i&&p.length>1)}
  else if(S.drill){lv=D.level;const dr=S.drill;for(let t=0;t<20;t++){const arr=(dr.anchors.length&&Math.random()<.25)?dr.anchors:dr.slow;const k=arr[Math.floor(Math.random()*arr.length)];c=k[0];i=+k.slice(1);if(!(Q&&Q.c===c&&Q.i===i))break}}
@@ -182,78 +189,86 @@ function draw(){const V=window.VexFlow,el=$('staff');if(!V){el.textContent='Đan
  el.innerHTML='<div></div>';const W=200,H=150;const r=new V.Renderer(el.firstChild,V.Renderer.Backends.SVG);r.resize(W,H);const ctx=r.getContext();
  const sv=el.querySelector('svg');sv.setAttribute('viewBox','0 0 '+W+' '+H);const box=el.firstChild;box.style.width='100%';box.style.maxWidth='440px';box.style.height='auto';sv.style.width='100%';sv.style.height='auto';
  const st=new V.Stave(10,25,W-20).addClef(Q.c==='t'?'treble':'bass').setContext(ctx);st.draw();
- V.Formatter.FormatAndDraw(ctx,st,[new V.StaveNote({clef:Q.c==='t'?'treble':'bass',keys:[key(Q.i)],duration:'w'})])}
+ const cl=Q.c==='t'?'treble':'bass';
+ if(Q.i0!=null){const n0=new V.StaveNote({clef:cl,keys:[key(Q.i0)],duration:'w'}),n1=new V.StaveNote({clef:cl,keys:[key(Q.i)],duration:'w'});
+  if(S&&S.mode==='rel'){try{n0.addModifier(new V.Annotation(U(L[Q.i0%7])).setVerticalJustification(V.Annotation.VerticalJustify.BOTTOM),0)}catch(e){}}
+  V.Formatter.FormatAndDraw(ctx,st,[n0,n1]);return}
+ V.Formatter.FormatAndDraw(ctx,st,[new V.StaveNote({clef:cl,keys:[key(Q.i)],duration:'w'})])}
 
 // ---- session
-function start(base,drill){
+const IVTXT={2:'quãng 2: dòng sang khe kề bên (liền bậc)',3:'quãng 3: dòng sang dòng kế tiếp, hoặc khe sang khe kế tiếp',4:'quãng 4: dòng sang khe, cách một dòng',5:'quãng 5: dòng sang dòng, cách một dòng'};
+function setPad(mode){$('kbHint').textContent='Trên máy tính có thể gõ phím '+(mode==='iv'?'2 3 4 5.':'C D E F G A B.');$('letters').style.gridTemplateColumns=mode==='iv'?'repeat(4,minmax(0,1fr))':'';$('letters').innerHTML=(mode==='iv'?['2','3','4','5']:L.split('')).map(l=>`<button data-l="${l}">${mode==='iv'?'Quãng '+l:U(l)}</button>`).join('')}
+function start(base,drill,mode){
  const plan=[];if(base){for(let k=0;k<BASE_N;k++)plan.push(1+Math.floor(k/5))}
- S={id:Date.now(),start:Date.now(),base,drill:drill||null,plan,n:0,items:[],weak:base?[]:weakSet(D.level)};Q=null;
- $('pInfo').textContent=drill?('Nốt chậm: '+drill.slow.map(kName).join(', ')+(drill.anchors.length?'. Nốt mốc bên cạnh: '+drill.anchors.map(kName).join(', '):'')):base?'Đo mốc: 20 câu, từ dễ đến khó. Cứ trả lời theo tốc độ thật của bạn.':'Cấp '+D.level+': '+LEVELS[D.level-1].name;
+ S={id:Date.now(),start:Date.now(),base,drill:drill||null,mode:mode||null,plan,n:0,items:[],weak:base?[]:weakSet(D.level)};Q=null;setPad(mode);
+ $('pInfo').textContent=mode==='iv'?'Nhìn hình dạng, chọn quãng giữa hai nốt. Không cần gọi tên nốt.':mode==='rel'?'Nốt đầu đã có tên. Đọc nốt thứ hai bằng khoảng cách từ nốt đầu.':drill?('Nốt chậm: '+drill.slow.map(kName).join(', ')+(drill.anchors.length?'. Nốt mốc bên cạnh: '+drill.anchors.map(kName).join(', '):'')):base?'Đo mốc: 20 câu, từ dễ đến khó. Cứ trả lời theo tốc độ thật của bạn.':'Cấp '+D.level+': '+LEVELS[D.level-1].name;
  show('play');$('fb').textContent='';tick();pick()}
-function tick(){if(!S)return;const f=S.base?S.n/BASE_N:(Date.now()-S.start)/(S.drill?DRILL_MS:SESSION_MS);$('pBar').style.width=Math.min(100,f*100)+'%';if(!S.base&&f>=1)return finish();if(S)requestAnimationFrame(tick)}
+function tick(){if(!S)return;const f=S.base?S.n/BASE_N:(Date.now()-S.start)/(S.drill||S.mode?DRILL_MS:SESSION_MS);$('pBar').style.width=Math.min(100,f*100)+'%';if(!S.base&&f>=1)return finish();if(S)requestAnimationFrame(tick)}
 $('letters').innerHTML=L.split('').map(l=>`<button data-l="${l}">${U(l)}</button>`).join('');
 $('letters').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();if(D.sound&&!syn)audioInit();answer(b.dataset.l,b)}});
-document.addEventListener('keydown',e=>{if(!$('play').classList.contains('on'))return;const k=e.key.toLowerCase();if(k.length===1&&L.includes(k))answer(k,$('letters').querySelector(`[data-l="${k}"]`))});
+document.addEventListener('keydown',e=>{if(!$('play').classList.contains('on'))return;const k=e.key.toLowerCase();if(k.length===1&&(S&&S.mode==='iv'?'2345'.includes(k):L.includes(k)))answer(k,$('letters').querySelector(`[data-l="${k}"]`))});
 function stepDiff(a,b){let d=(L.indexOf(a)-L.indexOf(b)+7)%7;return Math.min(d,7-d)}
-function answer(l,btn){if(!S||!Q||lock)return;const rt=performance.now()-Q.t0,right=L[Q.i%7],ok=l===right;
- const it={t:Date.now(),s:S.id,c:Q.c,i:Q.i,lv:Q.lv,a:l,ok,rt:Math.round(rt),base:S.base};if(S.drill)it.drill=1;
- if(!ok){const d=stepDiff(l,right);it.err=d===1?'lech1':d===2?'lech2':'khac'}else if(rt>3000)it.slow=true;
+function answer(l,btn){if(!S||!Q||lock)return;const rt=performance.now()-Q.t0,iv=S.mode==='iv',right=iv?String(Q.d+1):L[Q.i%7],ok=l===right;
+ const it={t:Date.now(),s:S.id,c:Q.c,i:Q.i,lv:Q.lv,a:l,ok,rt:Math.round(rt),base:S.base};if(S.drill)it.drill=1;if(S.mode){it.mode=S.mode;it.i0=Q.i0;it.iv=Q.d+1;it.up=Q.i>Q.i0}
+ if(!ok&&!iv){const d=stepDiff(l,right);it.err=d===1?'lech1':d===2?'lech2':'khac'}else if(ok&&!S.mode&&rt>3000)it.slow=true;
  S.items.push(it);D.items.push(it);if(D.items.length>5000)D.items=D.items.slice(-5000);save();
- lock=true;playNote(Q.i);btn&&btn.classList.add(ok?'ok':'bad');let wait=180;
- if(!ok){const rb=$('letters').querySelector(`[data-l="${right}"]`);rb.classList.add('ok');$('fb').textContent='Đây là '+nm(Q.i)+' ('+CLEF[Q.c]+')';wait=700}else $('fb').textContent='';
+ lock=true;if(Q.i0!=null){playNote(Q.i0);setTimeout(()=>playNote(Q.i),250)}else playNote(Q.i);btn&&btn.classList.add(ok?'ok':'bad');let wait=180;
+ if(!ok){const rb=$('letters').querySelector(`[data-l="${right}"]`);rb.classList.add('ok');$('fb').textContent=iv?('Đây là '+IVTXT[Q.d+1]):S.mode==='rel'?('Đây là '+nm(Q.i)+': '+IVTXT[Q.d+1]+' '+(Q.i>Q.i0?'đi lên':'đi xuống')+' từ '+nm(Q.i0)):('Đây là '+nm(Q.i)+' ('+CLEF[Q.c]+')');wait=iv||S.mode?1400:700}else $('fb').textContent='';
  setTimeout(()=>{for(const b of $('letters').children)b.className='';lock=false;if(!S)return;S.n++;if(S.base&&S.n>=BASE_N)return finish();pick()},wait)}
 $('stop').onclick=()=>finish(true);
 
 function finish(early){if(!S)return;const s=S;S=null;
  if(!s.items.length){show('home');return}
  const its=s.items,acc=its.filter(x=>x.ok).length/its.length,m=med(its.filter(x=>x.ok).map(x=>x.rt));
- const prev=[...D.sessions].reverse().find(x=>!x.base&&x.lv===D.level&&!!x.drill===!!s.drill);
- const rec={id:s.id,start:s.start,end:Date.now(),base:s.base,drill:s.drill?1:0,lv:s.base?null:D.level,n:its.length,acc,med:m};
+ const prev=[...D.sessions].reverse().find(x=>!x.base&&x.lv===D.level&&!!x.drill===!!s.drill&&(x.mode||null)===s.mode);
+ const rec={id:s.id,start:s.start,end:Date.now(),base:s.base,drill:s.drill?1:0,mode:s.mode||undefined,lv:s.base?null:D.level,n:its.length,acc,med:m};
  let sugg=null;
  if(s.base){let hi=0;for(const lv of LEVELS){const g=its.filter(x=>x.lv===lv.n);const a=g.length?g.filter(x=>x.ok).length/g.length:0,m=med(g.filter(x=>x.ok).map(x=>x.rt));rec['acc'+lv.n]=a;rec['med'+lv.n]=m;if(a>=.8&&m!=null&&m<=2000)hi=lv.n}
   sugg=0;for(const lv of LEVELS){if(lv.n<=hi)continue;const a=rec['acc'+lv.n],m=rec['med'+lv.n];if(!(a>=.8&&m!=null&&m<=2000)){sugg=lv.n;break}}sugg=sugg||4;rec.suggest=sugg;D.level=sugg}
- D.sessions.push(rec);save();lastDrill=!!s.drill;renderRes(rec,its,prev,s.base,s.drill)}
+ D.sessions.push(rec);save();lastDrill=!!s.drill;lastMode=s.mode;renderRes(rec,its,prev,s.base,s.drill,s.mode)}
 
 function noteStats(its){const by={};for(const x of its){const k=x.c+x.i;(by[k]=by[k]||[]).push(x)}
  return Object.entries(by).map(([k,v])=>({k,c:k[0],i:+k.slice(1),n:v.length,acc:v.filter(x=>x.ok).length/v.length,m:med(v.filter(x=>x.ok).map(x=>x.rt))}))}
 const cost=x=>x.acc?(x.m||9e9)/x.acc:Infinity;
 function worst(ns){return ns.filter(x=>x.n>=3).sort((a,b)=>cost(b)-cost(a))[0]||null}
 
-function renderRes(rec,its,prev,base,drill){
- $('rTitle').textContent=base?'Kết quả đo mốc':drill?'Kết quả luyện nốt chậm':'Kết quả buổi luyện';
+function renderRes(rec,its,prev,base,drill,mode){
+ $('rTitle').textContent=mode==='iv'?'Kết quả nhận quãng':mode==='rel'?'Kết quả đọc từ nốt trước':base?'Kết quả đo mốc':drill?'Kết quả luyện nốt chậm':'Kết quả buổi luyện';
  let dl='';if(prev&&prev.med&&rec.med){const d=(rec.med-prev.med)/1000;dl=(d<=0?'nhanh hơn ':'chậm hơn ')+Math.abs(d).toFixed(1).replace('.',',')+' s so với lần trước'}else dl='thời gian trả lời điển hình';
- const w=worst(noteStats(its));
- $('rStats').innerHTML=`<div><b>${pct(rec.acc)}</b><small>đúng, ${its.length} câu</small></div><div><b>${sec(rec.med)}</b><small>${dl}</small></div><div><b>${w?nm(w.i):'–'}</b><small>${w?'nốt cần luyện nhất, '+CLEF[w.c]+': đúng '+Math.round(w.acc*w.n)+'/'+w.n+', '+sec(w.m):'nốt cần luyện nhất: cần ít nhất 3 lần gặp mỗi nốt'}</small></div>`;
+ const w=mode?null:worst(noteStats(its));
+ $('rStats').innerHTML=`<div><b>${pct(rec.acc)}</b><small>đúng, ${its.length} câu</small></div><div><b>${sec(rec.med)}</b><small>${dl}</small></div>${mode?'':`<div><b>${w?nm(w.i):'–'}</b><small>${w?'nốt cần luyện nhất, '+CLEF[w.c]+': đúng '+Math.round(w.acc*w.n)+'/'+w.n+', '+sec(w.m):'nốt cần luyện nhất: cần ít nhất 3 lần gặp mỗi nốt'}</small></div>`}`;
  const e1=its.filter(x=>x.err==='lech1').length,e2=its.filter(x=>x.err==='lech2').length,sl=its.filter(x=>x.slow).length;
  let h='';
  if(base){h+=`<div class="note"><b>Đề xuất: bắt đầu ở cấp ${rec.suggest}</b>, ${LEVELS[rec.suggest-1].name}.<br><span class="mut">${LEVELS.map(l=>'Cấp '+l.n+': '+pct(rec['acc'+l.n])+', '+sec(rec['med'+l.n])).join(' · ')}.<br>Qua một cấp khi đúng từ 80% và trả lời trong 2 giây. Bạn đổi cấp được trong màn Tiến độ.</span></div>`}
  const tips=[];if(e1)tips.push(e1+' lần chọn lệch 1 nốt, thường là do đếm nhầm');if(e2){const both=its.some(x=>x.c==='t')&&its.some(x=>x.c==='b');tips.push(e2+' lần lệch 2 nốt, tức nhầm sang dòng hoặc khe kề bên'+(both?', hoặc đọc nhầm khóa Sol với khóa Fa':''))}if(sl)tips.push(sl+' lần đúng nhưng mất hơn 3 giây, có thể bạn vẫn đang đếm từ C');
  if(tips.length)h+='<div class="note">'+tips.map(t=>'• '+t).join('<br>')+'</div>';
- if(drill){const keys=[...drill.slow,...drill.anchors];h+='<div class="note"><b>Từng nốt trong buổi này</b> <span class="mut">(so với trước buổi)</span><table>'+keys.map(k=>{const now=its.filter(x=>x.c+x.i===k),before=D.items.filter(x=>x.c+x.i===k&&x.s!==rec.id).slice(-20);const mn=med(now.filter(x=>x.ok).map(x=>x.rt)),mb=med(before.filter(x=>x.ok).map(x=>x.rt));return`<tr><td>${kName(k)}</td><td>${sec(mb)} → <b>${sec(mn)}</b></td><td>${now.length?pct(now.filter(x=>x.ok).length/now.length):'–'}</td></tr>`}).join('')+'</table></div>'}
- if(!base){const ready=levelReady(D.level);if(ready&&D.level<4)h+=`<div class="note"><b>Bạn đã đủ điều kiện lên cấp ${D.level+1}.</b><div class="row"><button id="up">Lên cấp ${D.level+1}</button></div></div>`}
+ if(mode){h+='<div class="note"><b>Theo từng quãng</b><table><tr><th>Quãng</th><th>Đi lên</th><th>Đi xuống</th></tr>'+[2,3,4,5].map(q=>{const f=up=>{const g=its.filter(x=>x.iv===q&&x.up===up);return g.length?pct(g.filter(x=>x.ok).length/g.length)+' · '+sec(med(g.filter(x=>x.ok).map(x=>x.rt))):'–'};return`<tr><td>${q}</td><td>${f(true)}</td><td>${f(false)}</td></tr>`}).join('')+'</table></div>'}
+ if(drill){const keys=[...drill.slow,...drill.anchors];h+='<div class="note"><b>Từng nốt trong buổi này</b> <span class="mut">(so với trước buổi)</span><table>'+keys.map(k=>{const now=its.filter(x=>x.c+x.i===k),before=NI().filter(x=>x.c+x.i===k&&x.s!==rec.id).slice(-20);const mn=med(now.filter(x=>x.ok).map(x=>x.rt)),mb=med(before.filter(x=>x.ok).map(x=>x.rt));return`<tr><td>${kName(k)}</td><td>${sec(mb)} → <b>${sec(mn)}</b></td><td>${now.length?pct(now.filter(x=>x.ok).length/now.length):'–'}</td></tr>`}).join('')+'</table></div>'}
+ if(!base&&!mode){const ready=levelReady(D.level);if(ready&&D.level<4)h+=`<div class="note"><b>Bạn đã đủ điều kiện lên cấp ${D.level+1}.</b><div class="row"><button id="up">Lên cấp ${D.level+1}</button></div></div>`}
  $('rNotes').innerHTML=h;const up=$('up');if(up)up.onclick=()=>{D.level++;save();show('home')};
  show('res')}
 let lastDrill=false;
-$('again').onclick=()=>{audioInit();const ds=lastDrill?drillSet():null;start(false,ds||undefined)};$('done').onclick=()=>show('home');
+let lastMode=null;
+$('again').onclick=()=>{audioInit();if(lastMode)return start(false,undefined,lastMode);const ds=lastDrill?drillSet():null;start(false,ds||undefined)};$('done').onclick=()=>show('home');
 
-function lastN(lv,n){return D.items.filter(x=>x.lv===lv&&!x.base&&!x.drill).slice(-n)}
+function lastN(lv,n){return NI().filter(x=>x.lv===lv&&!x.base&&!x.drill).slice(-n)}
 function levelReady(lv){const l=lastN(lv,30);if(l.length<30)return false;const a=l.filter(x=>x.ok).length/l.length,m=med(l.filter(x=>x.ok).map(x=>x.rt));return a>=.9&&m!=null&&m<1500}
 
 // ---- progress
-const SK=[['Khóa Sol',x=>x.c==='t'],['Khóa Fa',x=>x.c==='b'],['Nốt mốc',x=>x.lv===1],['Dòng kẻ phụ',x=>pos(x.c,x.i)==='ledger']];
+const SK=[['Khóa Sol',x=>!x.mode&&x.c==='t'],['Khóa Fa',x=>!x.mode&&x.c==='b'],['Nốt mốc',x=>!x.mode&&x.lv===1],['Dòng kẻ phụ',x=>!x.mode&&pos(x.c,x.i)==='ledger'],['Nhận quãng',x=>x.mode==='iv'],['Đọc từ nốt trước',x=>x.mode==='rel']];
 function renderProg(){
  let h='<div class="stats">';for(const [n,f] of SK){const l=D.items.filter(f).slice(-30);const a=l.length?l.filter(x=>x.ok).length/l.length:null,m=med(l.filter(x=>x.ok).map(x=>x.rt));
   h+=`<div><small>${n}</small><b>${a==null?'–':pct(a)}</b><small>${l.length?sec(m)+' · '+l.length+' câu gần nhất':'chưa luyện'}</small></div>`}
  $('skills').innerHTML=h+'</div>';
  $('levels').innerHTML=LEVELS.map(l=>`<button data-l="${l.n}" aria-pressed="${l.n===D.level}">Cấp ${l.n}: ${l.name}<small>${l.d}</small></button>`).join('');
- const ns=noteStats(D.items.slice(-600)).sort((a,b)=>(a.c<b.c?1:a.c>b.c?-1:b.i-a.i));
+ const ns=noteStats(NI().slice(-600)).sort((a,b)=>(a.c<b.c?1:a.c>b.c?-1:b.i-a.i));
  $('noteTbl').innerHTML=ns.length?'<h2 style="font-size:22px;margin-top:18px">Từng nốt</h2><table><thead><tr><th>Nốt</th><th>Đúng</th><th>Thời gian</th></tr></thead><tbody>'+ns.map(x=>`<tr><td>${nm(x.i)} <span class="mut">${x.c==='t'?'Sol':'Fa'}</span></td><td><div class="hbar"><i style="width:${x.acc*100}%"></i></div>${pct(x.acc)} · ${x.n}</td><td>${sec(x.m)}</td></tr>`).join('')+'</tbody></table>':'';
  $('wipeMsg').textContent='';bkInfo()}
 
 function exportText(){
  const t0=D.items.length?D.items[0].t:0;
- const ses=D.sessions.map(x=>[x.base?'domoc':(x.drill?'notcham':'cap')+x.lv,new Date(x.start).toLocaleString('vi-VN'),x.n,Math.round(x.acc*100)+'%',x.med==null?'':Math.round(x.med)].join(',')).join('\n');
- const its=D.items.map(x=>[x.s%100000,x.base?'M':(x.drill?'N':'')+x.lv,x.c==='t'?'Sol':'Fa',nm(x.i),U(x.a),x.ok?1:0,x.rt,x.err||(x.slow?'cham':'')].join(',')).join('\n');
+ const ses=D.sessions.map(x=>[x.base?'domoc':(x.mode==='iv'?'quang':x.mode==='rel'?'doctunot':x.drill?'notcham':'cap')+x.lv,new Date(x.start).toLocaleString('vi-VN'),x.n,Math.round(x.acc*100)+'%',x.med==null?'':Math.round(x.med)].join(',')).join('\n');
+ const its=D.items.map(x=>[x.s%100000,x.base?'M':(x.mode==='iv'?'Q':x.mode==='rel'?'R':x.drill?'N':'')+x.lv,x.c==='t'?'Sol':'Fa',(x.i0!=null?nm(x.i0)+'>':'')+nm(x.i),U(x.a),x.ok?1:0,x.rt,x.err||(x.slow?'cham':'')].join(',')).join('\n');
  return 'DOCNOT v1\n# buoi: loai,bat dau,so cau,dung,trung vi ms\n'+ses+'\n# cau: buoi,cap,khoa,not,tra loi,dung,ms,loi\n'+its}
 $('export').onclick=async()=>{const t=exportText();const box=$('expBox');box.value=t;box.style.display='block';
  try{await navigator.clipboard.writeText(t);$('expMsg').textContent='Đã chép '+D.items.length+' câu. Dán vào tin nhắn gửi Claude.'}catch(e){box.focus();box.select();$('expMsg').textContent='Không chép tự động được: chạm vào ô dưới, chọn hết rồi chép.'}};
