@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#FFF9F0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17142A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1C1612" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Clefinitely">
@@ -17,8 +17,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#FFF9F0,#17142A);--card:light-dark(#FFFFFF,#241F3D);--ink:light-dark(#2B2540,#F4F1FF);--mut:light-dark(#6B6580,#B7B0CF);--line:light-dark(#ECE3D3,#3A3458);--soft:light-dark(#F4EEE3,#2E2850);
---acc:#6C4CF5;--accd:#4A2FC4;--accs:light-dark(#EFE8FF,#332A63);--acci:light-dark(#4B2A99,#D7CBFF);
+--bg:light-dark(#FFF9F0,#1C1612);--card:light-dark(#FFFFFF,#2A211B);--ink:light-dark(#2E2520,#F7F0EA);--mut:light-dark(#74675C,#C2B4A8);--line:light-dark(#ECE3D3,#43362C);--soft:light-dark(#F4EEE3,#352A22);
+--acc:#FF8A3D;--accd:#D9601A;--acct:#2E2520;--accs:light-dark(#FFEBDC,#4A2C1C);--acci:light-dark(#A3420A,#FFC9A3);
 --ok:#12855A;--okd:#0B5E3F;--oks:light-dark(#DDF5DC,#1D3B2A);--oki:light-dark(#0B5E3F,#A8E6B9);
 --bad:#C8322A;--badd:#8E1F19;--bads:light-dark(#FFE1E1,#4A2125);--badi:light-dark(#8E1F19,#FFB4AE);
 --c1:light-dark(#FFE1E1,#45242B);--c2:light-dark(#F4A3A3,#8E3F48);--c3:light-dark(#9B1C1C,#FFC2C2);
@@ -47,9 +47,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ib{width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:14px;border-bottom-width:4px}
 .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #snd[aria-pressed=false] .on,#snd[aria-pressed=true] .off{display:none}
-.big{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:84px;border:none;border-radius:22px;background:var(--acc);box-shadow:0 6px 0 var(--accd);color:#fff;font-size:24px;font-weight:900;margin-bottom:6px}
+.big{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:84px;border:none;border-radius:22px;background:var(--acc);box-shadow:0 6px 0 var(--accd);color:var(--acct);font-size:24px;font-weight:900;margin-bottom:6px}
 .big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--accd)}
-.big svg{width:26px;height:26px;fill:#fff}
+.big svg{width:26px;height:26px;fill:var(--acct)}
 .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:800;background:var(--soft)}
 .pill svg{width:20px;height:20px;fill:none;stroke:#E2701B;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pill.fire{background:var(--d1);color:var(--d3)}.pill.ok{background:var(--f1);color:var(--f3)}.pill.pu{background:var(--b1);color:var(--b3)}
@@ -121,7 +121,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .note.up{background:var(--accs);border:3px solid var(--acc);border-bottom-width:6px;color:var(--acci)}
 .note.up b{font-size:19px;font-weight:900}
 .note.up .row{margin-top:10px}
-.note.up button{background:var(--acc);border:none;box-shadow:0 5px 0 var(--accd);color:#fff;font-size:18px;font-weight:900;min-height:54px}
+.note.up button{background:var(--acc);border:none;box-shadow:0 5px 0 var(--accd);color:var(--acct);font-size:18px;font-weight:900;min-height:54px}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:13px;color:var(--mut);font-weight:800}
 tr:last-child td{border-bottom:none}
 /* progress */
@@ -136,7 +136,7 @@ tr:last-child td{border-bottom:none}
 .lv button .n svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .lv button span.t{display:flex;flex-direction:column}
 .lv button[aria-pressed=true]{background:var(--accs);border:3px solid var(--acc);border-bottom-width:6px}
-.lv button[aria-pressed=true] .n{background:var(--acc);color:#fff}
+.lv button[aria-pressed=true] .n{background:var(--acc);color:var(--acct)}
 .lv small{display:block;color:var(--mut);font-weight:600;font-size:14px}
 #ivTbl{margin-top:18px}#lvBox{margin-top:18px}@media(min-width:900px){#ivTbl{margin-top:0}}#ivTbl .ivg{display:grid;gap:18px}#ivTbl h4{margin:12px 0 0;font-size:17px;font-weight:900}#ivTbl td{white-space:nowrap;padding:8px 6px}#ivTbl td.wk{background:#FDECEA;border-radius:10px}#ivTbl .tag{font-size:11px;font-weight:900;color:#C0392B;text-transform:uppercase;letter-spacing:.03em}
 #noteTbl table,#ivTbl table{background:var(--card);border:2px solid var(--line);border-radius:20px;border-collapse:separate;border-spacing:0;padding:4px 10px;margin-top:10px}
@@ -173,7 +173,7 @@ tr:last-child td{border-bottom:none}
 <div class="top"><span class="pill fire" id="streak"></span><span style="flex:1"></span><button class="ib" id="snd" aria-pressed="true" aria-label="Tiếng"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="ib" id="toProg" aria-label="Tiến độ"><svg viewBox="0 0 24 24"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg></button></div>
 <div class="hgrid" id="hgrid">
 <div style="display:flex;flex-direction:column;gap:18px">
-<div class="doodle" id="doodle" hidden><svg width="300" height="150" viewBox="0 0 300 150" aria-hidden="true"><circle cx="150" cy="75" r="72" fill="var(--accs)"/><g stroke="var(--b2)" stroke-width="2"><line x1="40" y1="50" x2="260" y2="50"/><line x1="40" y1="64" x2="260" y2="64"/><line x1="40" y1="78" x2="260" y2="78"/><line x1="40" y1="92" x2="260" y2="92"/><line x1="40" y1="106" x2="260" y2="106"/></g><ellipse cx="100" cy="99" rx="9" ry="6.6" transform="rotate(-20 100 99)" fill="#F28B8B"/><ellipse cx="140" cy="85" rx="9" ry="6.6" transform="rotate(-20 140 85)" fill="#F5B67A"/><ellipse cx="180" cy="71" rx="9" ry="6.6" transform="rotate(-20 180 71)" fill="#7FD0C9"/><ellipse cx="220" cy="57" rx="9" ry="6.6" transform="rotate(-20 220 57)" fill="#6C4CF5"/></svg></div>
+<div class="doodle" id="doodle" hidden><svg width="300" height="150" viewBox="0 0 300 150" aria-hidden="true"><circle cx="150" cy="75" r="72" fill="var(--accs)"/><g stroke="var(--b2)" stroke-width="2"><line x1="40" y1="50" x2="260" y2="50"/><line x1="40" y1="64" x2="260" y2="64"/><line x1="40" y1="78" x2="260" y2="78"/><line x1="40" y1="92" x2="260" y2="92"/><line x1="40" y1="106" x2="260" y2="106"/></g><ellipse cx="100" cy="99" rx="9" ry="6.6" transform="rotate(-20 100 99)" fill="#F28B8B"/><ellipse cx="140" cy="85" rx="9" ry="6.6" transform="rotate(-20 140 85)" fill="#F5B67A"/><ellipse cx="180" cy="71" rx="9" ry="6.6" transform="rotate(-20 180 71)" fill="#7FD0C9"/><ellipse cx="220" cy="57" rx="9" ry="6.6" transform="rotate(-20 220 57)" fill="var(--acc)"/></svg></div>
 <div id="hHead" style="display:flex;flex-direction:column;gap:4px"><h1 id="hTitle">Clefinitely</h1><p class="mut" id="hInfo">Mỗi ngày vài phút, nhìn nốt là gọi được tên.</p></div>
 <div class="card goal" id="goal"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle class="rbg" cx="36" cy="36" r="30" fill="none" stroke-width="10"/><circle class="ring" id="gRing" cx="36" cy="36" r="30" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 189" transform="rotate(-90 36 36)"/><text id="gTxt" x="36" y="42" text-anchor="middle">0/5</text></svg><div><div class="lbl">Mục tiêu hôm nay</div><b id="gMsg">Luyện 5 phút</b><span class="mut" id="hLevel">Cấp 1</span></div></div>
 <div class="card steps" id="steps" hidden><div><span>1</span>20 câu ngắn, khoảng 2 phút</div><div><span>2</span>Nhìn nốt, bấm chữ C–B</div><div><span>3</span>App đề xuất cấp hợp với bạn</div></div>
