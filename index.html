@@ -593,7 +593,7 @@ function start(base,drill,mode){
  const cb=mode==='ch'&&!D.sessions.some(x=>x.mode==='ch');
  S={id:Date.now(),start:Date.now(),base,cb,drill:drill||null,mode:mode||null,plan,n:0,items:[],weak:base?[]:weakSet(D.level),wiv:mode&&mode!=='ch'?weakIv(mode):[],wch:mode==='ch'&&!cb?weakCh():[]};Q=null;setPad(mode);
  $('pInfo').textContent=mode==='ch'?(cb?tr('play.infoChBase'):tr('play.infoCh')+(S.wch.length?tr('play.extra',{list:S.wch.join(', ')}):'')):mode==='iv'?tr('play.infoIv')+wivTxt():mode==='rel'?tr('play.infoRel')+wivTxt():drill?(tr('play.infoDrill',{notes:drill.slow.map(kName).join(', ')})+(drill.anchors.length?tr('play.infoAnchors',{notes:drill.anchors.map(kName).join(', ')}):'')):base?tr('play.infoBase'):tr('play.infoLevel',{n:D.level,name:LEVELS[D.level-1].name});
- track('session_start',{mode:aMode(S),level:mode==='ch'?null:D.level,is_baseline:!!(base||cb)});
+ track('session_start',{mode:aMode(S),level:mode==='ch'?null:D.level,is_baseline:!!(base||cb),...aFirstSrc()});
  show('play');$('fb').textContent='';$('fb').className='fb';pStats();tick();pick()}
 function pStats(){if(!S)return;const its=S.items;let r=0;for(let k=its.length-1;k>=0&&its[k].ok;k--)r++;$('pOk').textContent=its.length?tr('play.correct',{n:its.filter(x=>x.ok).length}):'';$('pRun').innerHTML=r>=3?FLAME+tr('play.run',{n:r}):''}
 function tick(){if(!S)return;const cnt=S.base||S.cb,f=cnt?S.n/BASE_N:(Date.now()-S.start)/(S.drill||S.mode?DRILL_MS:SESSION_MS);$('pBar').style.width=Math.min(100,f*100)+'%';const left=Math.max(0,Math.ceil(((S.drill||S.mode?DRILL_MS:SESSION_MS)-(Date.now()-S.start))/1000)),tt=cnt?S.n+'/'+BASE_N:Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if($('pTime').textContent!==tt)$('pTime').textContent=tt;if(!cnt&&f>=1)return finish();if(S)requestAnimationFrame(tick)}
@@ -816,7 +816,7 @@ renderAcct();
 
 // ---- analytics (PostHog, anonymous; see README "Số liệu sử dụng")
 // Only behaviour events, never email or account id. Events wait in localStorage when offline.
-const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v17';
+const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v18';
 let aid=null,aFirst=false,aQ=[],aBusy=false,aLast=Date.now(),aOff=false,aErrN=0,aFly=new Set();const AOFF_KEY='docnot.statsOff';
 try{aOff=localStorage.getItem(AOFF_KEY)==='1'}catch(e){}
 try{aid=localStorage.getItem(AID_KEY);aQ=JSON.parse(localStorage.getItem(AQ_KEY))||[]}catch(e){}
@@ -834,6 +834,18 @@ async function aFlush(){if(!PH_KEY||aBusy||!aQ.length||!navigator.onLine)return;
  aBusy=false;aFly.clear()}
 function aBeacon(){if(!PH_KEY||!aQ.length||!navigator.sendBeacon)return;const batch=aQ.filter(e=>!aFly.has(e.uuid)).slice(0,50);if(!batch.length)return;
  try{if(navigator.sendBeacon(PH_URL,new Blob([JSON.stringify({api_key:PH_KEY,batch})],{type:'text/plain'}))){const ids=new Set(batch.map(e=>e.uuid));aQ=aQ.filter(e=>!ids.has(e.uuid));aSave()}}catch(e){}}
+// Where the visitor came from: utm_* on the link + the referring site's domain (never the full referrer URL).
+// The first source ever seen is kept on this device (docnot.src1) so later visits still know how the person first arrived.
+const SRC1_KEY='docnot.src1';let aSrc={},aSrc1=null;
+try{const qs=new URLSearchParams(location.search),c=v=>v?String(v).trim().toLowerCase().slice(0,60):null;
+ aSrc={utm_source:c(qs.get('utm_source')),utm_medium:c(qs.get('utm_medium')),utm_campaign:c(qs.get('utm_campaign'))};
+ let rd=null;try{const h=document.referrer&&new URL(document.referrer).hostname;if(h&&h!==location.hostname)rd=h.replace(/^www\./,'')}catch(e){}
+ aSrc.$referring_domain=rd||'$direct';
+ try{aSrc1=JSON.parse(localStorage.getItem(SRC1_KEY))}catch(e){}
+ if(!aSrc1){aSrc1={source:aSrc.utm_source||(rd?rd:'$direct'),medium:aSrc.utm_medium,campaign:aSrc.utm_campaign,at:new Date().toISOString().slice(0,10)};try{localStorage.setItem(SRC1_KEY,JSON.stringify(aSrc1))}catch(e){}}
+ if([...qs.keys()].some(k=>k.startsWith('utm_'))){[...qs.keys()].filter(k=>k.startsWith('utm_')).forEach(k=>qs.delete(k));const q=qs.toString();history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}
+}catch(e){}
+const aFirstSrc=()=>aSrc1?{first_source:aSrc1.source,first_medium:aSrc1.medium||null,first_campaign:aSrc1.campaign||null}:{};
 const aMode=s=>s.mode==='ch'?'chord':s.mode==='iv'?'interval':s.mode==='rel'?'interval_from_note':s.drill?'slow_notes':'notes';
 window.addEventListener('online',aFlush);
 $('statsOn').checked=!aOff;$('statsOn').onchange=e=>{aOff=!e.target.checked;try{aOff?localStorage.setItem(AOFF_KEY,'1'):localStorage.removeItem(AOFF_KEY)}catch(x){}if(aOff){aQ=[];aSave()}else track('stats_on')};
@@ -841,7 +853,7 @@ const aClean=m=>String(m||'').replace(/\S+@\S+/g,'[email]').slice(0,100);
 window.addEventListener('error',e=>{if(aErrN++<5)track('app_error',{where:'error',message:aClean(e.message),line:e.lineno||null})});
 window.addEventListener('unhandledrejection',e=>{if(aErrN++<5)track('app_error',{where:'promise',message:aClean(e.reason&&e.reason.message||e.reason)})});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(S&&!S.ab){S.ab=1;track('session_abandon',{mode:aMode(S),n_questions:S.items.length,seconds_in:Math.round((Date.now()-S.start)/1000)})}aBeacon()}else{if(Date.now()-aLast>30*60*1000)track('app_open',{first_open:false,resumed:true});else aFlush()}});
-setTimeout(()=>track('app_open',{first_open:aFirst,resumed:false}),1500);
+setTimeout(()=>track('app_open',{first_open:aFirst,resumed:false,...aSrc,...aFirstSrc()}),1500);
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
