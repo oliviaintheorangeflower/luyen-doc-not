@@ -453,7 +453,7 @@ try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flow
 function toast(t){const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),3500)}
 function renderAcct(){const el=$('acct');if(!el)return;let h='';
  if(!sb)h='<p class="mut msg">Cần kết nối mạng để đăng nhập. Bạn vẫn luyện bình thường, dữ liệu lưu trên máy này.</p>';
- else if(user)h=`<div class="who"><span>Đã đăng nhập: <b>${esc(user.email||'')}</b></span></div><div class="row"><button id="aOut">Đăng xuất</button></div>`;
+ else if(user)h=`<div class="who"><span>Đã đăng nhập: <b>${esc(user.email||'')}</b></span></div><p class="msg${syncErr?' err':' mut'}" id="aSync">${esc(syncText())}</p><div class="row"><button id="aOut">Đăng xuất</button></div>`;
  else if(!acctSent)h=`<p class="mut msg">Đăng nhập để lưu tiến độ lên mạng và dùng trên cả iPhone lẫn máy tính. Không cần mật khẩu: app gửi link đăng nhập qua email.</p><input id="aEmail" type="email" autocomplete="email" inputmode="email" placeholder="email của bạn" aria-label="Email"><div class="row"><button class="pri" id="aSend">Gửi link đăng nhập</button></div>`;
  else h=`<p class="msg">Đã gửi link tới <b>${esc(acctSent)}</b>. Mở email và bấm link.</p><p class="mut msg">Nếu bạn dùng app đã thêm ra màn hình chính iPhone, link sẽ mở trong Safari chứ không mở trong app. Khi đó: giữ ngón tay trên link trong email, chọn <b>Sao chép liên kết</b>, rồi dán vào ô dưới.</p><input id="aLink" type="url" autocomplete="off" placeholder="dán link từ email" aria-label="Link đăng nhập từ email"><div class="row"><button class="pri" id="aUse">Đăng nhập bằng link</button><button id="aRe">Đổi email</button></div>`;
  if(acctMsg)h+=`<p class="msg${acctErr?' err':' mut'}" role="status">${esc(acctMsg)}</p>`;
@@ -473,9 +473,43 @@ async function useLink(){const raw=($('aLink').value||'').trim();let u;try{u=new
  let{error}=await sb.auth.verifyOtp({token_hash:token,type:ty}).catch(e=>({error:e}));
  if(error&&ty!=='email')({error}=await sb.auth.verifyOtp({token_hash:token,type:'email'}).catch(e=>({error:e})));
  acctBusy=false;if(error){acctMsg=sbErr(error);acctErr=true}else{acctSent=null;acctMsg=''}renderAcct()}
+// ---- cloud sync: upload local history to the signed-in account
+let syncing=false,syncErr='',syncAgain=false;
+const uid=()=>crypto.randomUUID();
+const iso=t=>t==null?null:new Date(t).toISOString();
+const sessMode=s=>s.base?'baseline':s.mode==='iv'?'interval':s.mode==='rel'?'from-prev':s.drill?'slow-notes':'practice';
+const strip=o=>{const c={...o};delete c.u;delete c.sy;return c};
+function syncText(){if(syncing)return 'Đang lưu lên tài khoản…';if(syncErr)return syncErr;
+ const ns=D.sessions.filter(s=>s.sy).length,ni=D.items.filter(x=>x.sy).length,left=D.items.filter(x=>!x.sy&&!(S&&x.s===S.id)).length;
+ if(!D.sessions.length&&!D.items.length)return 'Chưa có buổi luyện nào để lưu.';
+ return 'Đã lưu lên tài khoản: '+ns+' buổi, '+ni+' câu'+(left?' (còn '+left+' câu chưa lưu)':'')+'.'}
+function sessRow(s){return{id:s.u,mode:sessMode(s),started_at:iso(s.start),ended_at:iso(s.end),n_questions:s.n||0,accuracy:s.acc==null?null:s.acc,median_ms:s.med==null?null:Math.round(s.med),level:s.lv==null?null:s.lv,data:strip(s)}}
+function ansRow(x,su){return{id:x.u,session_id:su,kind:x.mode?'interval':'note',clef:x.c==='t'?'treble':'bass',note_or_interval:(x.i0!=null?nm(x.i0)+'>':'')+nm(x.i),answer:x.a==null?null:String(x.a),correct:!!x.ok,ms:x.rt==null?null:Math.round(x.rt),error_tag:x.err||(x.slow?'slow':null),level:x.lv==null?null:x.lv,data:strip(x)}}
+async function upsert(table,rows){for(let k=0;k<rows.length;k+=500){const{error}=await sb.from(table).upsert(rows.slice(k,k+500),{onConflict:'id',ignoreDuplicates:true});if(error)throw error}}
+async function syncUp(){if(!sb||!user)return;if(syncing){syncAgain=true;return}
+ if(D.owner&&D.owner!==user.id){syncErr='Dữ liệu trên máy này thuộc tài khoản khác nên chưa được lưu. Đăng xuất rồi đăng nhập đúng tài khoản.';return renderAcct()}
+ syncing=true;syncErr='';renderAcct();
+ try{
+  D.owner=user.id;D.orph=D.orph||{};
+  const live=S?S.id:null,byId=new Map(D.sessions.map(s=>[s.id,s]));
+  for(const s of D.sessions)if(!s.u)s.u=uid();
+  const items=D.items.filter(x=>!x.sy&&x.s!==live);
+  for(const x of items)if(!x.u)x.u=uid();
+  // answers whose session never finished get a stand-in session row
+  const orphRows=[];for(const sid of new Set(items.map(x=>x.s))){if(byId.has(sid))continue;if(!D.orph[sid])D.orph[sid]=uid();const g=items.filter(x=>x.s===sid);orphRows.push({id:D.orph[sid],mode:'unfinished',started_at:iso(g[0].t),n_questions:g.length,data:{id:sid,orphan:1}})}
+  save();
+  const ss=D.sessions.filter(s=>!s.sy);
+  await upsert('sessions',[...ss.map(sessRow),...orphRows]);
+  for(const s of ss)s.sy=1;save();
+  const su=x=>(byId.get(x.s)||{}).u||D.orph[x.s];
+  await upsert('answers',items.map(x=>ansRow(x,su(x))));
+  for(const x of items)x.sy=1;save();
+ }catch(e){syncErr='Chưa lưu được lên tài khoản ('+(/fetch|network/i.test((e&&e.message)||'')?'không có mạng':(e&&e.message)||'lỗi')+'). App sẽ thử lại lần sau.'}
+ syncing=false;renderAcct();if(syncAgain){syncAgain=false;syncUp()}}
+addEventListener('online',()=>{if(user)syncUp()});
 if(sb){sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;
  if(user&&!was&&!toasted&&(ev==='SIGNED_IN'||fromLink)){toasted=true;acctSent=null;acctMsg='';const em=user.email||'';setTimeout(()=>toast('Đã đăng nhập: '+em),0)}
- setTimeout(renderAcct,0)})}
+ setTimeout(()=>{renderAcct();if(user&&!was)syncUp()},0)})}
 renderAcct();
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
