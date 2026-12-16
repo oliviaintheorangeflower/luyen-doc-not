@@ -357,8 +357,8 @@ const STR={vi:{
 en:{
  'a.sound':'Sound','a.soundOn':'Sound: on','a.soundOff':'Sound: off','a.stop':'Stop','a.back':'Back','a.lang':'Tiếng Việt','loading':'Loading…',
  'home.tagline':'A few minutes a day, until you can name any note at a glance.','home.firstInfo':'First time: 20 quick questions so the app knows where you are.',
- 'home.welcome':'Welcome!','home.goalLbl':'Today’s goal','home.practise5':'Practise 5 min','home.startBase':'Start placement test',
- 'home.goalDone':'Goal done, well played!','home.goalLeft':p=>p.n==1?'1 more minute':p.n+' more minutes','home.streak':p=>p.n==1?'1-day streak':p.n+'-day streak',
+ 'home.welcome':'Welcome!','home.goalLbl':'Today’s goal','home.practice5':'Practice 5 min','home.startBase':'Start placement test',
+ 'home.goalDone':'Goal reached, nice work!','home.goalLeft':p=>p.n==1?'1 more minute':p.n+' more minutes','home.streak':p=>p.n==1?'1-day streak':p.n+'-day streak',
  'home.step1':'20 quick questions, about 2 minutes','home.step2':'Look at the note, tap its letter C–B','home.step3':'The app suggests the right level for you',
  'home.shortLbl':'3-minute drills','home.drillSub':'{notes} are your slowest',
  'mode.drill':'Slow-note drill','mode.iv':'Name the interval','mode.ivSub':'Read the shape, guess a 2nd to 5th','mode.rel':'Read from the last note','mode.relSub':'Know the first note, find the second',
@@ -372,22 +372,22 @@ en:{
  'iv.2':'a 2nd: line to the next space (a step)','iv.3':'a 3rd: line to the next line, or space to the next space','iv.4':'a 4th: line to space, skipping one line','iv.5':'a 5th: line to line, skipping one line',
  'iv.btn':'Interval','iv.up':'rising {q}','iv.down':'falling {q}','dir.up':'up','dir.down':'down',
  'play.kbHint':'On a computer you can type {keys}.',
- 'play.infoIv':'Read the shape and pick the interval between the two notes. No need to name them.','play.infoRel':'The first note is labelled. Read the second one by its distance from the first.',
+ 'play.infoIv':'Read the shape and pick the interval between the two notes. No need to name them.','play.infoRel':'The first note is labeled. Read the second one by its distance from the first.',
  'play.extra':' Extra practice: {list}.','play.infoDrill':'Slow notes: {notes}','play.infoAnchors':'. Nearby landmarks: {notes}',
  'play.infoBase':'Placement test: 20 questions, easy to hard. Just answer at your real speed.','play.infoLevel':'Level {n}: {name}',
  'play.correct':'{n} correct','play.run':'{n} in a row',
  'fb.iv':'That’s {iv}','fb.rel':'That’s {note}: {iv}, going {dir} from {from}','fb.note':'That’s {note} ({clef})',
- 'res.title':'Results','res.iv':'Interval results','res.rel':'Read-from-the-last-note results','res.base':'Placement test results','res.drill':'Slow-note drill results','res.practice':'Session results',
+ 'res.title':'Results','res.iv':'Interval results','res.rel':'Results: read from the last note','res.base':'Placement test results','res.drill':'Slow-note drill results','res.practice':'Session results',
  'res.faster':'{s} faster than last time','res.slower':'{s} slower than last time','res.typical':'typical answer time',
- 'res.accSub':p=>'correct, '+p.n+(p.n==1?' question':' questions'),'res.worst':'note to practise most, {clef}: {k}/{n} correct, {s}','res.worstNone':'note to practise most: needs at least 3 tries per note',
+ 'res.accSub':p=>'correct, '+p.n+(p.n==1?' question':' questions'),'res.worst':'note to practice most, {clef}: {k}/{n} correct, {s}','res.worstNone':'note to practice most: needs at least 3 tries per note',
  'res.suggest_h':'<b>Suggested: start at level {n}</b>, {name}.','res.rule':'You pass a level at 80% correct with answers under 2 seconds. You can change level on the Progress screen.',
  'tip.e1':p=>p.n+(p.n==1?' answer was':' answers were')+' one note off, usually a counting slip','tip.e2':p=>p.n+(p.n==1?' answer was':' answers were')+' two notes off, i.e. the next line or space over','tip.e2both':', or treble read as bass','tip.slow':p=>p.n+(p.n==1?' answer was':' answers were')+' right but took over 3 seconds; you may still be counting up from C',
  'res.byIv':'By interval','th.iv':'Interval','th.up':'Rising','th.down':'Falling','th.note':'Note','th.acc':'Correct','th.time':'Time',
  'res.byNote':'Each note this session','res.byNoteSub':'(before → now)','res.ready':'You’re ready for level {n}.','res.up':'Go to level {n}',
- 'res.again':'Practise again','res.done':'Done',
- 'prog.title':'Progress','prog.skills':'Skills','prog.skillsSub':'· last 30 answers','prog.levels':'Choose level','prog.recent':'{s} · last {n}','prog.none':'not practised yet',
+ 'res.again':'Practice again','res.done':'Done',
+ 'prog.title':'Progress','prog.skills':'Skills','prog.skillsSub':'· last 30 answers','prog.levels':'Choose level','prog.recent':'{s} · last {n}','prog.none':'not practiced yet',
  'prog.current':'Current · ','prog.total':p=>p.n+(p.n==1?' answer':' answers'),'prog.byNote':'Each note','prog.byNoteSub':'· slowest first','prog.all':'Show all {n} notes',
- 'prog.byIv':'Each interval','prog.byIvSub':'· last 20 tries, (number of tries)','prog.drillTag':'extra practice',
+ 'prog.byIv':'Each interval','prog.byIvSub':'· last 20 tries, count in parentheses','prog.drillTag':'extra practice',
  'bk.title':'Backup and data','bk.download':'Download backup','bk.restore':'Restore from file','bk.export':'Copy detailed data','bk.wipe':'Delete all data',
  'bk.local':'Data is stored on this device. Add the app to your Home Screen (Share → Add to Home Screen) so the data is kept long term.',
  'bk.copied':p=>'Copied '+p.n+(p.n==1?' answer':' answers')+'. Paste it into a message to Claude.','bk.copyFail':'Couldn’t copy automatically: tap the box below, select all and copy.',
@@ -395,7 +395,7 @@ en:{
  'bk.restored':p=>'Restored '+p.n+(p.n==1?' answer.':' answers.'),'bk.badFile':'That file isn’t a backup file.',
  'bk.wipeArmUser':'Tap again to delete all practice history on this device and in your account. This can’t be undone.','bk.wipeArm':'Tap again to delete all practice history.',
  'bk.confirm':'Confirm delete','bk.wiping':'Deleting from your account…','bk.wipeFail':'Couldn’t delete from your account (check your connection). Nothing was deleted.','bk.wiped':'Deleted.',
- 'acct.title':'Account','acct.offline':'Sign-in needs an internet connection. You can still practise; data is saved on this device.',
+ 'acct.title':'Account','acct.offline':'Sign-in needs an internet connection. You can still practice; data is saved on this device.',
  'acct.who_h':'Signed in as <b>{email}</b>','acct.syncNow':'Sync now','acct.signOut':'Sign out',
  'acct.intro':'Sign in to save your progress online and use it on both your phone and computer. No password: the app emails you a sign-in code.',
  'acct.emailPh':'your email','acct.send':'Send sign-in code',
@@ -416,15 +416,15 @@ en:{
  'chs3.name':'Inversions','chs3.d':'The top note of the 4th is the chord name.','chs4.name':'Bass clef, then both clefs','chs4.d':'Like steps 1–3 but in bass clef.',
  'play.kbCh':'On a computer: keys C F G for C F G, keys D E A for Dm Em Am.','play.infoChBase':'Chord placement test: 20 questions. The 3 stacked notes look like a snowman; the bottom note is the chord name.','play.infoCh':'Step 1 · Root position: the bottom note is the chord name.',
  'fb.ch':'That’s {ch}: the bottom note is {root}, and all 3 notes sit on lines or all in spaces.',
- 'res.chBase':'Chord placement results','res.ch':'Chord results','res.worstCh':'chord to practise most: {k}/{n} correct, {s}','res.worstChNone':'chord to practise most: needs at least 3 tries per chord',
+ 'res.chBase':'Chord placement results','res.ch':'Chord results','res.worstCh':'chord to practice most: {k}/{n} correct, {s}','res.worstChNone':'chord to practice most: needs at least 3 tries per chord',
  'res.chMark':'This is your starting point: {acc}, {s}.','res.chNext':'From the next session on, each session is 3 minutes of step 1 (root position). You pass step 1 at 90% correct with answers within 1.5 seconds, over your last 30 answers.',
- 'res.byCh':'By chord','th.ch':'Chord','th.root':'Root position','res.chPass_h':'<b>You’ve passed step 1.</b><br>Step 2 (chord flash) is coming in a later version. Keep practising step 1 to get even faster.',
+ 'res.byCh':'By chord','th.ch':'Chord','th.root':'Root position','res.chPass_h':'<b>You’ve passed step 1.</b><br>Step 2 (chord flash) is coming in a later version. Keep practicing step 1 to get even faster.',
  'tab.N':'Notes','tab.Q':'Intervals','tab.H':'Chords','prog.dataBtn':'Backup','prog.tabHint':'Tap a card to see its details.','prog.chStep':'Current step',
  'prog.chCurrent':'Current','prog.chPassed':', passed','prog.soon':'Coming soon · ','prog.chNone':'No chord practice yet. Tap "Name the chord" on the home screen to start.','prog.byCh':'Each chord',
  'a.backProg':'Back to Progress','data.title':'Account and backup',
  'prog.byChSub':'· last 20 tries, slowest first','sk.chRoot':'Root position','sk.chMaj':'Major (C F G)','sk.chMin':'Minor (Dm Em Am)'
 }};
-const LOCALE={vi:'vi-VN',en:'en-GB'};
+const LOCALE={vi:'vi-VN',en:'en-US'};
 // first visit: follow the device language (Vietnamese device → vi, anything else → en); the VI/EN button on Home overrides it
 const autoLang=()=>{try{return (navigator.languages||[navigator.language||'']).some(l=>/^vi\b/i.test(l))?'vi':'en'}catch(e){return 'vi'}};
 let LANG=autoLang();
@@ -763,13 +763,16 @@ async function syncDown(){if(!sb||!user||pulling)return;if(D.owner&&D.owner!==us
   for(const r of ra){if(r.created_at>max)max=r.created_at;const d=r.data;if(!d||haveI.has(r.id)||haveK.has(d.t+':'+d.s+':'+d.i))continue;D.items.push({...d,u:r.id,sy:1});ni++}
   if(ns)D.sessions.sort((a,b)=>a.start-b.start);if(ni){D.items.sort((a,b)=>a.t-b.t);if(D.items.length>5000)D.items=D.items.slice(-5000)}
   if(max)D.pullAt=max;
-  const{data:st}=await sb.from('settings').select('level,sound_on,updated_at').maybeSingle();
-  if(st){const t=Date.parse(st.updated_at);if(!D.setAt||t>D.setAt){if(st.level>=1&&st.level<=LEVELS.length)D.level=st.level;D.sound=!!st.sound_on;D.setAt=t;renderSnd()}else if(D.setAt>t)pushSettings()}else if(D.setAt||D.sessions.length)pushSettings();
+  const{data:st}=await sb.from('settings').select('*').maybeSingle();
+  if(st){const t=Date.parse(st.updated_at);if(!D.setAt||t>D.setAt){if(st.level>=1&&st.level<=LEVELS.length)D.level=st.level;D.sound=!!st.sound_on;if(st.lang&&STR[st.lang]&&st.lang!==D.lang){D.lang=st.lang;setLang(st.lang)}D.setAt=t;renderSnd()}else if(D.setAt>t)pushSettings()}else if(D.setAt||D.sessions.length)pushSettings();
   save();
   if(ns||ni||st){if($('home').classList.contains('on'))renderHome();if($('prog').classList.contains('on'))renderProg()}
  }catch(e){}
  pulling=false;renderAcct()}
-pushSettings=async()=>{if(!sb||!user||(D.owner&&D.owner!==user.id))return;try{await sb.from('settings').upsert({user_id:user.id,level:D.level,sound_on:!!D.sound,updated_at:iso(D.setAt||Date.now())},{onConflict:'user_id'})}catch(e){}};
+pushSettings=async()=>{if(!sb||!user||(D.owner&&D.owner!==user.id))return;const row={user_id:user.id,level:D.level,sound_on:!!D.sound,updated_at:iso(D.setAt||Date.now())};if(D.lang)row.lang=D.lang;
+ try{let{error}=await sb.from('settings').upsert(row,{onConflict:'user_id'});
+  // older database without the lang column: save the rest anyway
+  if(error&&row.lang&&/lang/i.test(error.message||'')){delete row.lang;await sb.from('settings').upsert(row,{onConflict:'user_id'})}}catch(e){}};
 function syncAfter(){if(user)syncUp()}
 async function wipeCloud(){for(const t of ['answers','sessions','settings']){const{error}=await sb.from(t).delete().eq('user_id',user.id);if(error)throw error}}
 async function syncAll(){await syncUp();await syncDown()}
