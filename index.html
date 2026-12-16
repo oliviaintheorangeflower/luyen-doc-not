@@ -75,10 +75,19 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .pill.fire{background:var(--d1);color:var(--d3)}.pill.ok{background:var(--f1);color:var(--f3)}.pill.pu{background:var(--b1);color:var(--b3)}
 .pill:empty{display:none}
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.goal{flex-direction:row;align-items:center;gap:16px}
 .goal svg{flex:none}.goal .ring{stroke:var(--acc);transition:stroke-dasharray .4s}.goal .rbg{stroke:var(--accs)}.goal text{fill:var(--ink);font:900 18px Nunito,ui-rounded,sans-serif}
 .goal b{display:block;font-size:19px;font-weight:800}
-.modes{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.hero{display:flex;flex-direction:column;gap:16px}.hero.card{padding:20px;border-radius:26px}.hero.card .big{margin-bottom:6px}
+.goal{display:flex;flex-direction:row;align-items:center;gap:16px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.modes .lbl{grid-column:1/-1}
+.modes .mode{flex-direction:column;align-items:flex-start;gap:8px;min-height:104px;padding:14px;border-radius:18px}
+.modes .mode .ic{width:40px;height:40px;border-radius:12px}.modes .mode .tx b{font-size:17px;line-height:1.2}.modes .mode .tx small{font-size:13px}
+.sheet{border:none;border-radius:24px;padding:16px;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-sizing:border-box}
+.sheet::backdrop{background:rgba(46,37,32,.55)}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.srow{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin-top:8px;text-align:left;font-size:17px}
+.srow svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.srow span{flex:1}.srow b{font-weight:800;color:var(--acci)}
 .mode{display:flex;align-items:center;gap:14px;text-align:left;min-height:72px;padding:12px 16px;border-radius:18px;color:var(--ink)}
 .mode .ic{width:44px;height:44px;border-radius:14px;background:var(--card);display:flex;align-items:center;justify-content:center;flex:none}
 .mode .ic svg{width:24px;height:24px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -86,7 +95,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mode.m-d{background:var(--d1);border-color:var(--d2)}.mode.m-d svg{stroke:var(--d3)}.mode.m-d small{color:var(--d3)}
 .mode.m-g{background:var(--g1);border-color:var(--g2)}.mode.m-g svg{stroke:var(--g3)}.mode.m-g small{color:var(--g3)}
 .mode.m-a{background:var(--a1);border-color:var(--a2)}.mode.m-a svg{stroke:var(--a3)}.mode.m-a small{color:var(--a3)}
-.mode.m-h{background:var(--c1);border-color:var(--c2)}.mode.m-h svg{stroke:var(--c3)}.mode.m-h small{color:var(--c3)}
+.mode.m-h{background:var(--b1);border-color:var(--b2)}.mode.m-h svg{stroke:var(--b3)}.mode.m-h small{color:var(--b3)}
 .steps{gap:14px}.steps div{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700}
 .steps span{width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:900}
 .steps div:nth-child(1) span{background:var(--a1);color:var(--a3)}.steps div:nth-child(2) span{background:var(--f1);color:var(--f3)}.steps div:nth-child(3) span{background:var(--d1);color:var(--d3)}
@@ -168,7 +177,7 @@ tr:last-child td{border-bottom:none}
 .ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ptabs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:18px;border:3px solid transparent;border-bottom-width:6px;text-align:left;min-height:0}
 .ptabs button span{font-size:14px;font-weight:900}.ptabs button b{font:900 26px/1.1 Nunito,ui-rounded,sans-serif}.ptabs button small{font-size:13px;font-weight:700}
-.ptabs .tN{background:var(--f1);color:var(--f3)}.ptabs .tQ{background:var(--g1);color:var(--g3)}.ptabs .tH{background:var(--c1);color:var(--c3)}
+.ptabs .tN{background:var(--f1);color:var(--f3)}.ptabs .tQ{background:var(--g1);color:var(--g3)}.ptabs .tH{background:var(--b1);color:var(--b3)}
 .ptabs button[aria-selected=true]{border-color:var(--acc)}
 .tabp{display:flex;flex-direction:column}
 #toData{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:14px;font-size:15px;font-weight:800}#toData svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
@@ -190,6 +199,38 @@ tr:last-child td{border-bottom:none}
 .acct input.code::placeholder{font:700 16px Nunito,ui-rounded,system-ui,sans-serif;letter-spacing:0}
 .acct details.alt summary{cursor:pointer;font-size:14px;color:var(--mut,inherit);padding:4px 0}.acct details.alt[open]>*+*{margin-top:10px}
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:800;z-index:9;max-width:90vw;text-align:center}
+.rushc{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 14px;border-radius:20px;border:none;background:light-dark(#2E2520,#3A2C22);color:#FFF9F0;box-shadow:0 5px 0 #120D0A;text-align:left}
+.rushc:active{transform:translateY(3px);box-shadow:0 2px 0 #120D0A}
+.rushc .ic{width:44px;height:44px;border-radius:14px;background:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}.rushc .ic svg{width:24px;height:24px;fill:#2E2520}
+.rushc .tx{flex:1;display:flex;flex-direction:column}.rushc .tx b{font-size:18px;font-weight:900}.rushc .tx small{font-size:14px;font-weight:700;color:#FFC9A3}
+.rushc .pb{display:flex;flex-direction:column;align-items:center;justify-content:center;width:60px;height:50px;border-radius:14px;background:#4A2C1C;flex:none}.rushc .pb small{font-size:11px;font-weight:800;color:#FFC9A3;text-transform:uppercase;letter-spacing:.5px;line-height:1.2}.rushc .pb b{font-size:22px;font-weight:900;line-height:1.1}
+.rush{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.hearts{display:flex;gap:6px}.hearts svg{width:34px;height:34px}.hearts path{stroke-width:1.8}.hearts .on path{fill:var(--bad);stroke:var(--badd)}.hearts .off path{fill:none;stroke:var(--mut);opacity:.5}
+.rsc{display:flex;flex-direction:column;align-items:flex-end}.rsc small{font-size:13px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}.rsc b{font-size:48px;font-weight:900;line-height:1}.rsc span{font-size:14px;font-weight:800;color:var(--acci)}
+.rtier{display:flex;flex-direction:column;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px}.rtier>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:800}.bar.thin{height:10px;flex:none}
+.qchip{align-self:center;border-radius:999px;padding:6px 16px;font-size:16px;font-weight:900;background:var(--soft);color:var(--ink)}.qchip.q-iv{background:var(--g1);color:var(--g3)}.qchip.q-rel{background:var(--a1);color:var(--a3)}.qchip.q-ch{background:var(--b1);color:var(--b3)}
+#res .stats.rushres{display:block}
+#rStats.rushres>.rbig{background:light-dark(#2E2520,#3A2C22);border:none;color:#FFF9F0;border-radius:24px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}#rStats.rushres>.rbig b{font:900 88px/1 Nunito,ui-rounded,sans-serif;letter-spacing:-2px}#rStats.rushres>.rbig small{font-size:17px;font-weight:700;color:#FFC9A3}
+.rbig .pbadge{background:var(--acc);color:var(--acct);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:900}
+.kinds{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.kinds div{border-radius:14px;padding:8px 4px;text-align:center;background:var(--soft)}.kinds b{display:block;font-size:19px;font-weight:900}.kinds small{font-size:12px;font-weight:800}
+.kinds .k-iv{background:var(--g1);color:var(--g3)}.kinds .k-rel{background:var(--a1);color:var(--a3)}.kinds .k-ch{background:var(--b1);color:var(--b3)}
+.mist{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.mist:first-of-type{border-top:none}.mist em{font-style:normal;font-weight:800;color:var(--badi);flex:none}
+.errc{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:20px;background:var(--bads);border:2px solid light-dark(#F4A3A3,#8E3F48);border-bottom-width:5px;text-align:left;color:var(--ink)}
+.errc .n{width:48px;height:48px;border-radius:14px;background:var(--card);display:flex;align-items:center;justify-content:center;flex:none;font-size:22px;font-weight:900;color:var(--badi)}
+.errc .tx{flex:1;display:flex;flex-direction:column}.errc .tx b{font-size:18px;font-weight:900}.errc .tx small{font-size:14px;font-weight:700;color:var(--badi)}.errc svg{width:22px;height:22px;fill:none;stroke:var(--badi);stroke-width:2.6;stroke-linecap:round;flex:none}
+.seg{align-self:flex-start;display:flex;gap:4px;background:var(--soft);border-radius:999px;padding:3px;flex:none}.seg button{min-height:36px;padding:0 10px;border:none;border-radius:999px;background:transparent;color:var(--mut);font-size:14px;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink)}.seg button:active{transform:none}
+.esum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.esum div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center}.esum b{display:block;font-size:24px;font-weight:900}.esum small{font-size:13px;font-weight:700;color:var(--mut)}
+.esum .e-open{background:var(--bads);border-color:light-dark(#F4A3A3,#8E3F48)}.esum .e-open b,.esum .e-open small{color:var(--badi)}.esum .e-fixed{background:var(--oks);border-color:light-dark(#8FD18C,#3F7A3D)}.esum .e-fixed b,.esum .e-fixed small{color:var(--oki)}
+.eh{display:block;font-size:18px;font-weight:900;margin-bottom:4px}
+.erow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.erow .qchip{flex:none;width:72px;box-sizing:border-box;text-align:center;font-size:13px;padding:4px 6px}.erow>div{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.et{display:flex;justify-content:space-between;gap:8px}.et b{font-size:17px}.et em{font-style:normal;font-weight:900;color:var(--badi);flex:none}.erow small{font-size:13px}.rel{font-style:normal;font-weight:800;color:var(--badi)}
+.linkb{width:100%;border:none;background:none;color:var(--acci);text-decoration:underline;min-height:44px;margin-top:4px}
+.ekind{display:flex;flex-direction:column;gap:4px;margin-top:10px}.ekind>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.bar i.k-lech1{background:var(--acc)}.bar i.k-lech2{background:var(--a2)}.bar i.k-slow{background:var(--e2)}.bar i.k-khac{background:var(--b2)}
+.ecta{position:sticky;bottom:0;z-index:2;margin-top:auto;background:var(--bg);padding:12px 0 max(6px,env(safe-area-inset-bottom));border-top:2px solid var(--line);display:flex;flex-direction:column;gap:6px;text-align:center}
+.ecta .big svg{fill:none;stroke:var(--acct);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.ecta .big:disabled{opacity:.5}
+.mist.col{flex-direction:column;gap:2px}.mist.col em{font-size:14px}
+button.wide{width:100%;min-height:56px}.mist em.okc{color:var(--oki)}
 /* desktop */
 @media(min-width:900px){
  .scr{max-width:1100px;padding:32px 40px 40px}
@@ -197,7 +238,7 @@ tr:last-child td{border-bottom:none}
  #home .hgrid.first{grid-template-columns:minmax(0,560px);justify-content:center}
  h1{font-size:52px}
  .big{min-height:104px;font-size:28px}
- .mode{min-height:96px;padding:16px 20px;border-radius:22px}.mode .tx b{font-size:21px}.mode .tx small{font-size:16px}.mode .ic{width:56px;height:56px}
+ .modes .mode{min-height:128px;padding:18px}.modes .mode .tx b{font-size:20px}.modes .mode .tx small{font-size:15px}.modes .mode .ic{width:48px;height:48px}
  #play{max-width:800px}
  .paper{padding:20px}
  .letters{gap:12px}.letters button{min-height:92px;font-size:32px}
@@ -214,14 +255,17 @@ tr:last-child td{border-bottom:none}
 <body>
 
 <section class="scr" id="home">
-<div class="top"><span class="pill fire" id="streak"></span><span style="flex:1"></span><button class="ib" id="lang" style="font-size:14px;font-weight:900" aria-label="English"></button><button class="ib" id="snd" aria-pressed="true" aria-label="Tiếng" data-i18n-aria="a.sound"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="ib" id="share" aria-label="Chia sẻ app" data-i18n-aria="a.share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button><button class="ib" id="toProg" aria-label="Tiến độ" data-i18n-aria="prog.title"><svg viewBox="0 0 24 24"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg></button></div>
+<div class="top"><span class="pill fire" id="streak"></span><span style="flex:1"></span><button class="ib" id="toProg" aria-label="Tiến độ" data-i18n-aria="prog.title"><svg viewBox="0 0 24 24"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg></button><button class="ib" id="setBtn" aria-label="Cài đặt" data-i18n-aria="a.settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button></div>
 <div class="hgrid" id="hgrid">
 <div style="display:flex;flex-direction:column;gap:18px">
 <div class="doodle" id="doodle" hidden><svg width="300" height="150" viewBox="0 0 300 150" aria-hidden="true"><circle cx="150" cy="75" r="72" fill="var(--accs)"/><g stroke="var(--b2)" stroke-width="2"><line x1="40" y1="50" x2="260" y2="50"/><line x1="40" y1="64" x2="260" y2="64"/><line x1="40" y1="78" x2="260" y2="78"/><line x1="40" y1="92" x2="260" y2="92"/><line x1="40" y1="106" x2="260" y2="106"/></g><ellipse cx="100" cy="99" rx="9" ry="6.6" transform="rotate(-20 100 99)" fill="#F28B8B"/><ellipse cx="140" cy="85" rx="9" ry="6.6" transform="rotate(-20 140 85)" fill="#F5B67A"/><ellipse cx="180" cy="71" rx="9" ry="6.6" transform="rotate(-20 180 71)" fill="#7FD0C9"/><ellipse cx="220" cy="57" rx="9" ry="6.6" transform="rotate(-20 220 57)" fill="var(--acc)"/></svg></div>
 <div id="hHead" style="display:flex;flex-direction:column;gap:4px"><h1 id="hTitle">Clefinitely</h1><p class="mut" id="hInfo">Mỗi ngày vài phút, nhìn nốt là gọi được tên.</p></div>
-<div class="card goal" id="goal"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle class="rbg" cx="36" cy="36" r="30" fill="none" stroke-width="10"/><circle class="ring" id="gRing" cx="36" cy="36" r="30" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 189" transform="rotate(-90 36 36)"/><text id="gTxt" x="36" y="42" text-anchor="middle">0/5</text></svg><div><div class="lbl" data-i18n="home.goalLbl">Mục tiêu hôm nay</div><b id="gMsg">Luyện 5 phút</b><span class="mut" id="hLevel">Cấp 1</span></div></div>
+<div class="hero" id="hero">
+<div class="goal" id="goal"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle class="rbg" cx="36" cy="36" r="30" fill="none" stroke-width="10"/><circle class="ring" id="gRing" cx="36" cy="36" r="30" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 189" transform="rotate(-90 36 36)"/><text id="gTxt" x="36" y="42" text-anchor="middle">0/5</text></svg><div><div class="lbl" data-i18n="home.goalLbl">Mục tiêu hôm nay</div><b id="gMsg">Luyện 5 phút</b><span class="mut" id="hLevel">Cấp 1</span></div></div>
 <div class="card steps" id="steps" hidden><div><span>1</span><i data-i18n="home.step1">20 câu ngắn, khoảng 2 phút</i></div><div><span>2</span><i data-i18n="home.step2">Nhìn nốt, bấm chữ C–B</i></div><div><span>3</span><i data-i18n="home.step3">App đề xuất cấp hợp với bạn</i></div></div>
 <button class="big" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><span id="goTxt">Luyện 5 phút</span></button>
+</div>
+<button class="rushc" id="rushBtn" hidden><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="tx"><b data-i18n="rush.name">Rush 5 phút</b><small data-i18n="rush.sub">3 mạng · trộn mọi loại câu</small></span><span class="pb"><small data-i18n="rush.pb">Kỷ lục</small><b id="rushPb">–</b></span></button>
 </div>
 <div class="modes" id="modes">
 <div class="lbl" data-i18n="home.shortLbl">Bài ngắn 3 phút</div>
@@ -231,12 +275,22 @@ tr:last-child td{border-bottom:none}
 <button class="mode m-h" id="chBtn"><span class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="18" rx="3.4" ry="2.4"/><ellipse cx="12" cy="12" rx="3.4" ry="2.4"/><ellipse cx="12" cy="6" rx="3.4" ry="2.4"/></svg></span><span class="tx"><b data-i18n="mode.ch">Nhận hợp âm</b><small id="chTxt">Bước 1 · thế gốc</small></span></button>
 </div>
 </div>
+<dialog id="setDlg" class="sheet" aria-labelledby="setTtl">
+<div class="shead"><h3 id="setTtl" data-i18n="set.title">Cài đặt</h3><button class="ib" id="setClose" aria-label="Đóng" data-i18n-aria="a.close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<button class="srow" id="snd" aria-pressed="true"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><span data-i18n="set.sound">Âm thanh</span><b id="sndVal"></b></button>
+<button class="srow" id="lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span data-i18n="set.lang">Ngôn ngữ</span><b id="langVal"></b></button>
+<button class="srow" id="share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i18n="a.share">Chia sẻ app</span><b></b></button>
+<button class="srow" id="setData"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="data.title">Tài khoản và sao lưu</span><b></b></button>
+</dialog>
 </section>
 
 <section class="scr" id="play">
 <div class="ptop"><button class="ib" id="stop" aria-label="Dừng" data-i18n-aria="a.stop"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bar"><i id="pBar"></i></div><span id="pTime"></span></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill ok" id="pOk"></span><span class="pill fire" id="pRun"></span></div>
+<div class="rush" id="rushTop" hidden><div class="hearts" id="hearts" role="img"></div><div class="rsc"><small data-i18n="rush.score">Câu đúng</small><b id="rScore">0</b><span id="rPbTx"></span></div></div>
+<div class="rtier" id="rTier" hidden><div><span id="rTierTx"></span><span class="mut" id="rTierNext"></span></div><div class="bar thin"><i id="rTierBar"></i></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap" id="pPills"><span class="pill ok" id="pOk"></span><span class="pill fire" id="pRun"></span></div>
 <p id="pInfo"></p>
+<span class="qchip" id="qChip" hidden></span>
 <div class="paper" id="staff"></div>
 <div class="fb" id="fb"></div>
 <div class="letters" id="letters"></div>
@@ -259,6 +313,7 @@ tr:last-child td{border-bottom:none}
 <section class="scr" id="prog">
 <div class="top" style="justify-content:flex-start"><button class="ib" id="back" aria-label="Về" data-i18n-aria="a.back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="flex:1" data-i18n="prog.title">Tiến độ</h2><button id="toData"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg><span data-i18n="prog.dataBtn">Sao lưu</span></button></div>
 <div class="sum"><span class="pill fire" id="pgStreak"></span><span class="pill pu" id="pgTotal"></span></div>
+<button class="errc" id="errBtn" hidden><span class="n" id="errN">0</span><span class="tx"><b data-i18n="err.title">Báo cáo lỗi</b><small id="errSub"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 <div class="ptabs" role="tablist" id="ptabs"></div>
 <p class="mut" style="font-size:13px;margin:-4px 0 0" data-i18n="prog.tabHint">Bấm một ô để xem chi tiết phần đó.</p>
 <div class="tabp" id="tabN" role="tabpanel">
@@ -280,6 +335,15 @@ tr:last-child td{border-bottom:none}
 <div class="row lv" id="chSteps" style="margin-top:10px"></div>
 <div id="chTbl"></div>
 </div>
+</section>
+<section class="scr" id="errs">
+<div class="top" style="justify-content:flex-start"><button class="ib" id="eBack" aria-label="Về Tiến độ" data-i18n-aria="a.backProg"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="flex:1" data-i18n="err.title">Báo cáo lỗi</h2></div>
+<div class="seg" id="eWin"><button data-w="7" data-i18n="err.w7">7 ngày</button><button data-w="30" data-i18n="err.w30">30 ngày</button></div>
+<div class="esum" id="eSum"></div>
+<div class="note" id="eList"></div>
+<div class="note" id="eKinds"></div>
+<p class="mut" style="font-size:14px;margin:0" data-i18n="err.rule">Một lỗi được tính là đã sửa khi bạn trả lời đúng ở 7 ngày khác nhau, có ít nhất 3 lần dưới 1,5 giây.</p>
+<div class="ecta"><button class="big" id="eFix"></button><small class="mut" id="eFixSub"></small></div>
 </section>
 
 <section class="scr" id="data">
@@ -310,14 +374,14 @@ const $=id=>document.getElementById(id);
 // ---- text: every on-screen string lives here. Add new keys to vi first; en falls back to vi if a key is missing.
 // A value is a string with {name} slots, or a function p=>string (for plurals). Values may contain HTML only where noted (_h keys).
 const STR={vi:{
- 'a.share':'Chia sẻ app','share.text':'Mình đang luyện đọc nốt nhạc mỗi ngày vài phút với Clefinitely, thử xem nhé:','share.copied':'Đã chép link, dán gửi bạn bè nhé.',
+ 'a.share':'Chia sẻ app','err.title':'Báo cáo lỗi','err.sub':'{n} lỗi cần luyện · hay sai nhất: {k}','err.subNone':'Chưa có lỗi nào cần luyện','err.w7':'7 ngày','err.w30':'30 ngày','err.total':'lỗi trong {w} ngày','err.open':'cần luyện','err.fixed':'đã sửa','err.most':'Hay sai nhất','err.all':'Xem tất cả {n} lỗi','err.kinds':'Kiểu lỗi','err.k.lech1':'Lệch 1 bậc','err.k.lech1s':'đếm sai','err.k.lech2':'Lệch 2 bậc','err.k.lech2s':'nhầm dòng/khe hoặc nhầm khóa','err.k.slow':'Đúng nhưng chậm','err.k.slows':'trên 3 giây','err.k.khac':'Khác','err.k.khacs':'chọn hẳn sang đáp án khác','err.confuse':'Hay nhầm thành {a}','err.confuseIv':'Hay trả lời quãng {a}','err.slowD':'Đúng nhưng chậm: {s}','err.times':'{n} lần','err.prog':'Tiến độ sửa: {d}/7 ngày · {f}/3 nhanh','err.relapse':'tái phát','err.rule':'Một lỗi là một câu bạn trả lời sai, hoặc đúng nhưng mất hơn 3 giây. Lỗi được tính là đã sửa khi bạn trả lời đúng ở 7 ngày khác nhau, có ít nhất 3 lần dưới 1,5 giây. Sai một lần thì đếm lại. Lỗi về nốt còn được trộn vào bài Luyện 5 phút.','err.none':'Chưa có lỗi nào cần luyện. Giỏi lắm!','fix.btn':'Luyện lại {n} lỗi','fix.sub':'3 phút · trộn nốt, quãng, hợp âm · không tính vào cấp','fix.rush':'Luyện lại các câu vừa sai','fix.again':'Luyện lại tiếp','fix.title':'Luyện lại lỗi','fix.info':'Luyện lại {n} lỗi, không tính vào cấp.','fix.done':'Đã sửa xong: {list}','fix.byKey':'Tiến độ từng lỗi','fix.right':'đúng {k}/{n} lần','rush.name':'Rush 5 phút','rush.sub':'3 mạng · trộn mọi loại câu','rush.pb':'Kỷ lục','rush.score':'Câu đúng','rush.lives':'Còn {n}/3 mạng','rush.tier':'Bậc {n}/4 · {name}','rush.t1':'Nốt mốc','rush.t2':'+ Quãng','rush.t3':'+ Đọc từ nốt trước','rush.t4':'Trộn tất cả','rush.next':'{n} câu nữa lên bậc {t}','rush.top':'Bậc cao nhất','rush.pbGap':'Kỷ lục {pb} · còn {n} câu','rush.pbBeat':'Đang vượt kỷ lục!','rush.pbNone':'Lượt đầu tiên','rush.q.note':'Gọi tên nốt','rush.q.iv':'Quãng mấy?','rush.q.rel':'Nốt sau là gì?','rush.q.ch':'Hợp âm gì?','rush.end.lives':'Rush · hết mạng','rush.end.time':'Rush · hết giờ','rush.end.quit':'Rush · đã dừng','rush.newPb':'Kỷ lục mới!','rush.unit':'câu đúng','rush.oldPb':'kỷ lục cũ {n}','rush.curPb':'kỷ lục {n}','rush.maxTier':'Bậc cao nhất {n}/4 · {s} mỗi câu đúng','rush.mist':'Câu sai','rush.none':'Không sai câu nào!','rush.you':'bạn chọn {a}','rush.quitNote':'Lượt dừng giữa chừng nên không tính kỷ lục.','rush.again':'Chơi lại','rush.kind.note':'Nốt','rush.kind.iv':'Quãng','rush.kind.rel':'Từ nốt','rush.kind.ch':'Hợp âm','rush.chord':'Hợp âm {ch}','a.settings':'Cài đặt','a.close':'Đóng','set.title':'Cài đặt','set.sound':'Âm thanh','set.lang':'Ngôn ngữ','set.on':'Bật','set.off':'Tắt','set.langName':'Tiếng Việt','share.text':'Mình đang luyện đọc nốt nhạc mỗi ngày vài phút với Clefinitely, thử xem nhé:','share.copied':'Đã chép link, dán gửi bạn bè nhé.',
  'a.sound':'Tiếng','a.soundOn':'Tiếng: bật','a.soundOff':'Tiếng: tắt','a.stop':'Dừng','a.back':'Về','a.lang':'English','loading':'Đang tải…',
  'home.tagline':'Mỗi ngày vài phút, nhìn nốt là gọi được tên.','home.firstInfo':'Lần đầu: 20 câu ngắn để app biết bạn đang ở đâu.',
  'home.welcome':'Chào mừng bạn!','home.goalLbl':'Mục tiêu hôm nay','home.practise5':'Luyện 5 phút','home.startBase':'Bắt đầu đo mốc',
  'home.goalDone':'Xong mục tiêu, giỏi lắm!','home.goalLeft':'Còn {n} phút nữa','home.streak':'{n} ngày liên tiếp',
  'home.step1':'20 câu ngắn, khoảng 2 phút','home.step2':'Nhìn nốt, bấm chữ C–B','home.step3':'App đề xuất cấp hợp với bạn',
- 'home.shortLbl':'Bài ngắn 3 phút','home.drillSub':'{notes} đang chậm nhất',
- 'mode.drill':'Luyện nốt chậm','mode.iv':'Nhận quãng','mode.ivSub':'Nhìn hình dáng, đoán quãng 2–5','mode.rel':'Đọc từ nốt trước','mode.relSub':'Biết nốt đầu, tìm nốt sau',
+ 'home.shortLbl':'Bài ngắn 3 phút','home.drillSub':'{notes}',
+ 'mode.drill':'Luyện nốt chậm','mode.iv':'Nhận quãng','mode.ivSub':'Quãng 2–5','mode.rel':'Đọc từ nốt trước','mode.relSub':'Biết nốt đầu',
  'lvl':'Cấp {n}',
  'lv1.name':'Nốt mốc','lv1.d':'C4, G4, C5 ở khóa Sol; F3, C3 ở khóa Fa',
  'lv2.name':'Khóa Sol trong khuông','lv2.d':'D4 đến G5, không dấu hóa',
@@ -367,7 +431,7 @@ const STR={vi:{
  'sync.busy':'Đang lưu lên tài khoản…','sync.empty':'Chưa có buổi luyện nào để lưu.','sync.done':'Đã lưu lên tài khoản: {s} buổi, {i} câu{left}.','sync.left':' (còn {n} câu chưa lưu)',
  'sync.otherAcct':'Dữ liệu trên máy này thuộc tài khoản khác nên chưa được lưu. Đăng xuất rồi đăng nhập đúng tài khoản.',
  'sync.fail':'Chưa lưu được lên tài khoản ({why}). App sẽ thử lại lần sau.','sync.noNet':'không có mạng','sync.err':'lỗi',
- 'mode.ch':'Nhận hợp âm','home.chSub':'Bước 1 · thế gốc, nốt dưới cùng là tên','home.chFirst':'Lần đầu: đo mốc 20 câu',
+ 'mode.ch':'Nhận hợp âm','home.chSub':'Bước 1 · thế gốc, nốt dưới cùng là tên','home.chFirst':'Lần đầu: đo mốc',
  'chs1.name':'Thế gốc','chs1.d':'3 nốt chồng nhau, khóa Sol. Nốt dưới cùng là tên hợp âm.','chs2.name':'Nháy hợp âm','chs2.d':'Hợp âm hiện ngắn rồi ẩn, nhìn cả khối thay vì đọc từng nốt.',
  'chs3.name':'Thế đảo','chs3.d':'Nốt trên của khoảng quãng 4 là tên hợp âm.','chs4.name':'Khóa Fa, rồi hai khóa','chs4.d':'Như bước 1–3 nhưng ở khóa Fa.',
  'play.kbCh':'Trên máy tính: phím C F G cho C F G, phím D E A cho Dm Em Am.','play.infoChBase':'Đo mốc hợp âm: 20 câu. Nhìn 3 nốt chồng nhau như người tuyết, nốt dưới cùng là tên hợp âm.','play.infoCh':'Bước 1 · Thế gốc: nốt dưới cùng là tên hợp âm.',
@@ -380,14 +444,14 @@ const STR={vi:{
  'a.backProg':'Về Tiến độ','data.title':'Tài khoản và sao lưu'
 },
 en:{
- 'a.share':'Share the app','share.text':'I’m practising reading music notes a few minutes a day with Clefinitely, give it a try:','share.copied':'Link copied. Paste it to a friend.',
+ 'a.share':'Share the app','err.title':'Mistake report','err.sub':'{n} to practise · most missed: {k}','err.subNone':'Nothing to practise','err.w7':'7 days','err.w30':'30 days','err.total':'mistakes in {w} days','err.open':'to practise','err.fixed':'fixed','err.most':'Most missed','err.all':'Show all {n}','err.kinds':'Kinds of mistakes','err.k.lech1':'One step off','err.k.lech1s':'a counting slip','err.k.lech2':'Two steps off','err.k.lech2s':'next line or space, or the wrong clef','err.k.slow':'Right but slow','err.k.slows':'over 3 seconds','err.k.khac':'Other','err.k.khacs':'a different answer','err.confuse':'Often answered {a}','err.confuseIv':'Often answered a {a}','err.slowD':'Right but slow: {s}','err.times':'{n}×','err.prog':'Fix progress: {d}/7 days · {f}/3 fast','err.relapse':'came back','err.rule':'A mistake is a question you got wrong, or got right but took over 3 seconds. It counts as fixed once you answer it right on 7 different days, at least 3 times under 1.5 seconds. One wrong answer starts the count again. Note mistakes are also mixed into the 5-minute practice.','err.none':'Nothing to practise. Nice work!','fix.btn':'Practise {n} mistakes','fix.sub':'3 minutes · notes, intervals, chords mixed · doesn’t affect your level','fix.rush':'Practise these mistakes','fix.again':'Practise again','fix.title':'Mistake practice','fix.info':'Practising {n} mistakes; doesn’t affect your level.','fix.done':'Fixed: {list}','fix.byKey':'Progress per mistake','fix.right':'{k}/{n} right','rush.name':'5-min Rush','rush.sub':'3 lives · every question type','rush.pb':'Best','rush.score':'Correct','rush.lives':'{n} of 3 lives left','rush.tier':'Tier {n}/4 · {name}','rush.t1':'Landmark notes','rush.t2':'+ Intervals','rush.t3':'+ From the last note','rush.t4':'Everything mixed','rush.next':'{n} more to tier {t}','rush.top':'Top tier','rush.pbGap':'Best {pb} · {n} to beat it','rush.pbBeat':'Beating your best!','rush.pbNone':'First run','rush.q.note':'Name the note','rush.q.iv':'Which interval?','rush.q.rel':'What is the second note?','rush.q.ch':'Which chord?','rush.end.lives':'Rush · out of lives','rush.end.time':'Rush · time is up','rush.end.quit':'Rush · stopped','rush.newPb':'New best!','rush.unit':'correct','rush.oldPb':'previous best {n}','rush.curPb':'best {n}','rush.maxTier':'Highest tier {n}/4 · {s} per correct answer','rush.mist':'Mistakes','rush.none':'No mistakes!','rush.you':'you chose {a}','rush.quitNote':'Stopped runs don’t count toward your best.','rush.again':'Play again','rush.kind.note':'Notes','rush.kind.iv':'Intervals','rush.kind.rel':'From note','rush.kind.ch':'Chords','rush.chord':'{ch} chord','a.settings':'Settings','a.close':'Close','set.title':'Settings','set.sound':'Sound','set.lang':'Language','set.on':'On','set.off':'Off','set.langName':'English','share.text':'I’m practising reading music notes a few minutes a day with Clefinitely, give it a try:','share.copied':'Link copied. Paste it to a friend.',
  'a.sound':'Sound','a.soundOn':'Sound: on','a.soundOff':'Sound: off','a.stop':'Stop','a.back':'Back','a.lang':'Tiếng Việt','loading':'Loading…',
  'home.tagline':'A few minutes a day, until you can name any note at a glance.','home.firstInfo':'First time: 20 quick questions so the app knows where you are.',
  'home.welcome':'Welcome!','home.goalLbl':'Today’s goal','home.practise5':'Practice 5 min','home.startBase':'Start placement test',
  'home.goalDone':'Goal reached, nice work!','home.goalLeft':p=>p.n==1?'1 more minute':p.n+' more minutes','home.streak':p=>p.n==1?'1-day streak':p.n+'-day streak',
  'home.step1':'20 quick questions, about 2 minutes','home.step2':'Look at the note, tap its letter C–B','home.step3':'The app suggests the right level for you',
- 'home.shortLbl':'3-minute drills','home.drillSub':'{notes} are your slowest',
- 'mode.drill':'Slow-note drill','mode.iv':'Name the interval','mode.ivSub':'Read the shape, guess a 2nd to 5th','mode.rel':'Read from the last note','mode.relSub':'Know the first note, find the second',
+ 'home.shortLbl':'3-minute drills','home.drillSub':'{notes}',
+ 'mode.drill':'Slow-note drill','mode.iv':'Name the interval','mode.ivSub':'2nd to 5th','mode.rel':'Read from the last note','mode.relSub':'First note given',
  'lvl':'Level {n}',
  'lv1.name':'Landmark notes','lv1.d':'C4, G4, C5 in treble clef; F3, C3 in bass clef',
  'lv2.name':'Treble clef on the staff','lv2.d':'D4 to G5, no accidentals',
@@ -437,7 +501,7 @@ en:{
  'sync.busy':'Saving to your account…','sync.empty':'No sessions to save yet.','sync.done':p=>'Saved to your account: '+p.s+(p.s==1?' session, ':' sessions, ')+p.i+(p.i==1?' answer':' answers')+p.left+'.','sync.left':' ({n} not saved yet)',
  'sync.otherAcct':'The data on this device belongs to another account, so it wasn’t saved. Sign out and sign in with the right account.',
  'sync.fail':'Couldn’t save to your account ({why}). The app will try again later.','sync.noNet':'no connection','sync.err':'error',
- 'mode.ch':'Name the chord','home.chSub':'Step 1 · root position, the bottom note is the name','home.chFirst':'First time: 20-question placement test',
+ 'mode.ch':'Name the chord','home.chSub':'Step 1 · root position, the bottom note is the name','home.chFirst':'First: placement test',
  'chs1.name':'Root position','chs1.d':'3 stacked notes, treble clef. The bottom note is the chord name.','chs2.name':'Chord flash','chs2.d':'The chord shows briefly then hides, so you see the whole shape instead of reading note by note.',
  'chs3.name':'Inversions','chs3.d':'The top note of the 4th is the chord name.','chs4.name':'Bass clef, then both clefs','chs4.d':'Like steps 1–3 but in bass clef.',
  'play.kbCh':'On a computer: keys C F G for C F G, keys D E A for Dm Em Am.','play.infoChBase':'Chord placement test: 20 questions. The 3 stacked notes look like a snowman; the bottom note is the chord name.','play.infoCh':'Step 1 · Root position: the bottom note is the chord name.',
@@ -497,7 +561,7 @@ const sec=ms=>ms==null?'–':dec((ms/1000).toFixed(1))+' s';
 const pct=x=>Math.round(x*100)+'%';
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 
-function show(id){for(const s of document.querySelectorAll('.scr'))s.classList.toggle('on',s.id===id);if(id!=='play'&&typeof track==='function')track('screen_view',{screen:id,tab:id==='prog'?TABN[pTab]:undefined});if(id==='home')renderHome();if(id==='prog')renderProg();if(id==='data'){bkInfo();$('wipeMsg').textContent=''}window.scrollTo(0,0)}
+function show(id){for(const s of document.querySelectorAll('.scr'))s.classList.toggle('on',s.id===id);if(id!=='play'&&typeof track==='function')track('screen_view',{screen:id,tab:id==='prog'?TABN[pTab]:undefined});if(id==='home')renderHome();if(id==='prog')renderProg();if(id==='errs'){eAll=false;renderErrs()}if(id==='data'){bkInfo();$('wipeMsg').textContent=''}window.scrollTo(0,0)}
 
 // ---- home
 function streak(){const days=new Set(D.sessions.map(s=>dayKey(s.start)));let n=0,d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -513,7 +577,7 @@ const kName=k=>nm(+k.slice(1));
 const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2.5-5 .5 1.5 1.5 2 2.5 2-.5-2.5-.5-4.5 0-7z"/></svg>';
 function todayMin(){const k=dayKey(Date.now());return Math.round(D.sessions.filter(s=>dayKey(s.start)===k).reduce((a,s)=>a+Math.max(0,(s.end||s.start)-s.start),0)/60000)}
 function renderHome(){const lv=LEVELS[D.level-1];$('hLevel').textContent=tr('lvl',{n:lv.n})+' · '+lv.name;
- const first=!D.sessions.length;$('modes').hidden=first;$('goal').hidden=first;$('steps').hidden=!first;$('doodle').hidden=!first;$('hgrid').classList.toggle('first',first);
+ const first=!D.sessions.length;$('modes').hidden=first;$('goal').hidden=first;$('steps').hidden=!first;$('doodle').hidden=!first;$('hgrid').classList.toggle('first',first);$('rushBtn').hidden=first;{const pb=rushPB();$('rushPb').textContent=pb==null?'–':pb}$('hero').classList.toggle('card',!first);$('hHead').hidden=!first;
  $('hTitle').textContent=first?tr('home.welcome'):'Clefinitely';$('goTxt').textContent=first?tr('home.startBase'):tr('home.practise5');
  const tm=Math.min(5,todayMin());$('gTxt').textContent=tm+'/5';$('gRing').setAttribute('stroke-dasharray',(189*tm/5)+' 189');$('gRing').style.opacity=tm?1:0;$('gMsg').textContent=tm>=5?tr('home.goalDone'):tm?tr('home.goalLeft',{n:5-tm}):tr('home.practise5');
  $('hInfo').textContent=first?tr('home.firstInfo'):tr('home.tagline');
@@ -521,11 +585,16 @@ function renderHome(){const lv=LEVELS[D.level-1];$('hLevel').textContent=tr('lvl
  $('chTxt').textContent=D.sessions.some(x=>x.mode==='ch')?tr('home.chSub'):tr('home.chFirst');
  const s=streak();$('streak').innerHTML=s?FLAME+tr('home.streak',{n:s}):''}
 $('go').onclick=()=>{audioInit();start(!D.sessions.length)};
+$('rushBtn').onclick=()=>{audioInit();start(false,undefined,'rush')};
 $('ivBtn').onclick=()=>{audioInit();start(false,undefined,'iv')};
 $('relBtn').onclick=()=>{audioInit();start(false,undefined,'rel')};
 $('chBtn').onclick=()=>{audioInit();start(false,undefined,'ch')};
 $('drill').onclick=()=>{audioInit();const ds=drillSet();if(ds)start(false,ds)};
 $('toProg').onclick=()=>show('prog');
+$('setBtn').onclick=()=>{$('setDlg').showModal();track('settings_open')};
+$('setClose').onclick=()=>$('setDlg').close();
+$('setDlg').addEventListener('click',e=>{if(e.target===$('setDlg'))$('setDlg').close()});
+$('setData').onclick=()=>{$('setDlg').close();show('data')};
 
 
 // ---- sound
@@ -536,10 +605,10 @@ async function audioInit(){if(!D.sound||syn||!window.Tone)return;try{Tone.getCon
  const pn=new Tone.Sampler({urls,baseUrl:'samples/',release:1,onload:()=>{syn=pn}}).toDestination()}catch(e){syn=null}}
 function playNote(i){if(!D.sound||!syn)return;try{syn.triggerAttackRelease(U(L[i%7])+Math.floor(i/7),1)}catch(e){}}
 function playChord(i){if(!D.sound||!syn)return;try{syn.triggerAttackRelease([i,i+2,i+4].map(j=>U(L[j%7])+Math.floor(j/7)),1.2)}catch(e){}}
-function renderSnd(){$('snd').setAttribute('aria-label',tr(D.sound?'a.soundOn':'a.soundOff'));$('snd').setAttribute('aria-pressed',D.sound)}
+function renderSnd(){$('snd').setAttribute('aria-pressed',D.sound);$('sndVal').textContent=tr(D.sound?'set.on':'set.off')}
 $('snd').onclick=()=>{D.sound=!D.sound;setChanged();renderSnd();if(D.sound)audioInit();track('setting_change',{setting:'sound',value:D.sound})};
 renderSnd();
-function renderLang(){$('lang').textContent=LANG==='vi'?'EN':'VI';$('lang').setAttribute('aria-label',tr('a.lang'))}
+function renderLang(){$('langVal').textContent=tr('set.langName')}
 function setLang(l){if(!STR[l])return;LANG=l;applyStatic();renderSnd();renderLang();const on=document.querySelector('.scr.on');if(on&&on.id==='home')renderHome();if(on&&on.id==='prog')renderProg();if(on&&on.id==='data')bkInfo();renderAcct()}
 $('lang').onclick=()=>{D.lang=LANG==='vi'?'en':'vi';setChanged();setLang(D.lang);track('setting_change',{setting:'lang',value:D.lang})};
 renderLang();
@@ -566,7 +635,28 @@ function pickChord(){const wk=S.wch.length&&Math.random()<.3?S.wch:null;let r;fo
 function wivTxt(){return S&&S.wiv.length?tr('play.extra',{list:S.wiv.map(ivName).join(', ')}):''}
 function ivName(k){return tr(k[1]==='u'?'iv.up':'iv.down',{q:k[0]})}
 function pickPair(){const p=ivPool(),has=new Set(p.map(([c,i])=>c+i)),wk=S&&S.wiv&&S.wiv.length&&Math.random()<.3?S.wiv[Math.floor(Math.random()*S.wiv.length)]:null;for(let t=0;t<200;t++){const [c,i0]=p[Math.floor(Math.random()*p.length)];let d=1+Math.floor(Math.random()*4),up=Math.random()<.5;if(wk&&t<150){d=+wk[0]-1;up=wk[1]==='u'}const i1=i0+(up?d:-d);if(has.has(c+i1)&&!(Q&&Q.i0===i0&&Q.i===i1))return{c,i0,i:i1,d}}return{c:'t',i0:30,i:32,d:2}}
+
+// ---- rush: 3 lives, 5 minutes, score = correct answers; question types unlock by tier (every 10 correct)
+const RUSH_W={1:[['note',1]],2:[['note',.6],['iv',.4]],3:[['note',.4],['iv',.3],['rel',.3]],4:[['note',.35],['iv',.2],['rel',.2],['ch',.25]]};
+const rushTier=()=>Math.min(4,Math.floor(S.score/10)+1);
+function rushPool(t){return t===1?LEVELS[0].pool:t===2?LEVELS[1].pool:t===3?[...LEVELS[1].pool,...LEVELS[2].pool]:LEVELS[3].pool}
+function rushPB(){let b=null;for(const x of D.sessions)if(x.mode==='rush'&&x.why!=='quit'&&x.score!=null&&(b==null||x.score>b))b=x.score;return b}
+function rushPair(p){const has=new Set(p.map(([c,i])=>c+i));for(let t=0;t<200;t++){const [c,i0]=p[Math.floor(Math.random()*p.length)],d=1+Math.floor(Math.random()*4),up=Math.random()<.5,i1=i0+(up?d:-d);if(has.has(c+i1)&&!(Q&&Q.i0===i0&&Q.i===i1))return{c,i0,i:i1,d}}return{c:'t',i0:30,i:32,d:2}}
+function rushPick(){const t=rushTier();let r=Math.random(),qt='note';for(const [k,w] of RUSH_W[t]){qt=k;if((r-=w)<=0)break}
+ const p=rushPool(t);let q;
+ if(qt==='ch')q=pickChord();else if(qt==='iv'||qt==='rel')q=rushPair(p);else{let c,i;for(let n=0;n<20;n++){[c,i]=p[Math.floor(Math.random()*p.length)];if(!(Q&&Q.c===c&&Q.i===i&&Q.i0==null))break}q={c,i}}
+ mixQ(q,qt)}
+function mixQ(q,qt){const pad=qt==='iv'?'iv':qt==='ch'?'ch':null;if(S.pad!==pad){setPad(pad);S.pad=pad}
+ $('qChip').textContent=tr('rush.q.'+qt);$('qChip').className='qchip q-'+qt;
+ Q={...q,t:qt,lv:null,t0:0};draw();Q.t0=performance.now()}
+function rushEl(){return Date.now()-S.start-S.pause-(S.ps?Date.now()-S.ps:0)}
+function renderRush(){if(!S||S.mode!=='rush')return;
+ $('hearts').innerHTML=[0,1,2].map(k=>`<span class="${k<S.lives?'on':'off'}">${HEART}</span>`).join('');$('hearts').setAttribute('aria-label',tr('rush.lives',{n:S.lives}));
+ $('rScore').textContent=S.score;const pb=S.pb0;$('rPbTx').textContent=pb==null?tr('rush.pbNone'):S.score>pb?tr('rush.pbBeat'):tr('rush.pbGap',{pb,n:pb-S.score+1});
+ const t=rushTier(),into=S.score%10;$('rTierTx').textContent=tr('rush.tier',{n:t,name:tr('rush.t'+t)});$('rTierNext').textContent=t<4?tr('rush.next',{n:10-into,t:t+1}):tr('rush.top');$('rTierBar').style.width=(t<4?into*10:100)+'%'}
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.9 1.3 5.2 3 1.3-1.7 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
 function pick(){
+ if(MIX(S.mode))return S.mode==="fix"?fixPick():rushPick();
  if(S.mode==='ch'){Q={...pickChord(),lv:null,t0:0};draw();Q.t0=performance.now();return}
  if(S.mode){const pr=pickPair();Q={...pr,lv:D.level,t0:0};draw();Q.t0=performance.now();return}
  let c,i,lv;
@@ -583,41 +673,45 @@ function draw(){const V=window.VexFlow,el=$('staff');if(!V){el.textContent=tr('l
  const cl=Q.c==='t'?'treble':'bass';
  if(Q.ch){V.Formatter.FormatAndDraw(ctx,st,[new V.StaveNote({clef:cl,keys:[key(Q.i),key(Q.i+2),key(Q.i+4)],duration:'w'})]);return}
  if(Q.i0!=null){const n0=new V.StaveNote({clef:cl,keys:[key(Q.i0)],duration:'w'}),n1=new V.StaveNote({clef:cl,keys:[key(Q.i)],duration:'w'});
-  if(S&&S.mode==='rel'){try{n0.addModifier(new V.Annotation(U(L[Q.i0%7])).setVerticalJustification(V.Annotation.VerticalJustify.BOTTOM),0)}catch(e){}}
+  if(S&&(S.mode==='rel'||Q.t==='rel')){try{n0.addModifier(new V.Annotation(U(L[Q.i0%7])).setVerticalJustification(V.Annotation.VerticalJustify.BOTTOM),0)}catch(e){}}
   V.Formatter.FormatAndDraw(ctx,st,[n0,n1]);return}
  V.Formatter.FormatAndDraw(ctx,st,[new V.StaveNote({clef:cl,keys:[key(Q.i)],duration:'w'})])}
 
 // ---- session
 const IVTXT={get 2(){return tr('iv.2')},get 3(){return tr('iv.3')},get 4(){return tr('iv.4')},get 5(){return tr('iv.5')}};
 function setPad(mode){$('letters').classList.toggle('ch',mode==='ch');if(mode==='ch'){$('kbHint').textContent=tr('play.kbCh');$('letters').style.gridTemplateColumns='';$('letters').innerHTML=['C','F','G','Dm','Em','Am'].map((n,k)=>`<button data-l="${n}" class="${k<3?'wm':'cl'}">${n}</button>`).join('');return}$('kbHint').textContent=tr('play.kbHint',{keys:mode==='iv'?'2 3 4 5':'C D E F G A B'});$('letters').style.gridTemplateColumns=mode==='iv'?'repeat(4,minmax(0,1fr))':'';$('letters').innerHTML=(mode==='iv'?['2','3','4','5']:L.split('')).map(l=>`<button data-l="${l}">${mode==='iv'?'<small style="display:block;font-size:13px">'+tr('iv.btn')+'</small>'+l:U(l)}</button>`).join('')}
-function start(base,drill,mode){
+function start(base,drill,mode,fixKeys){
  const plan=[];if(base){for(let k=0;k<BASE_N;k++)plan.push(1+Math.floor(k/5))}
  const cb=mode==='ch'&&!D.sessions.some(x=>x.mode==='ch');
- S={id:Date.now(),start:Date.now(),base,cb,drill:drill||null,mode:mode||null,plan,n:0,items:[],weak:base?[]:weakSet(D.level),wiv:mode&&mode!=='ch'?weakIv(mode):[],wch:mode==='ch'&&!cb?weakCh():[]};Q=null;setPad(mode);
- $('pInfo').textContent=mode==='ch'?(cb?tr('play.infoChBase'):tr('play.infoCh')+(S.wch.length?tr('play.extra',{list:S.wch.join(', ')}):'')):mode==='iv'?tr('play.infoIv')+wivTxt():mode==='rel'?tr('play.infoRel')+wivTxt():drill?(tr('play.infoDrill',{notes:drill.slow.map(kName).join(', ')})+(drill.anchors.length?tr('play.infoAnchors',{notes:drill.anchors.map(kName).join(', ')}):'')):base?tr('play.infoBase'):tr('play.infoLevel',{n:D.level,name:LEVELS[D.level-1].name});
- track('session_start',{mode:aMode(S),level:mode==='ch'?null:D.level,is_baseline:!!(base||cb),...aFirstSrc()});
- show('play');$('fb').textContent='';$('fb').className='fb';pStats();tick();pick()}
+ S={id:Date.now(),start:Date.now(),base,cb,drill:drill||null,mode:mode||null,plan,n:0,items:[],weak:base?[]:weakSet(D.level),wiv:mode&&mode!=='ch'?weakIv(mode):[],wch:mode==='ch'&&!cb?weakCh():[]};Q=null;const rush=mode==='rush',mix=MIX(mode);if(mix){Object.assign(S,{pad:undefined,wiv:[],wch:[]});if(rush)Object.assign(S,{lives:3,score:0,pause:0,ps:null,maxT:1,pb0:rushPB()});else S.fix=(fixKeys&&fixKeys.length?fixKeys:openErrs().slice(0,12).map(e=>e.k))}else setPad(mode);
+ if(!base&&!drill&&!mode){const pool=new Set(LEVELS[D.level-1].pool.map(([c,i])=>c+i));for(const e of openErrs())if(e.k[0]==='n'&&pool.has(e.k.slice(2))&&!S.weak.includes(e.k.slice(2))&&S.weak.length<6)S.weak.push(e.k.slice(2))}
+ for(const id of ['rushTop','rTier'])$(id).hidden=!rush;$('qChip').hidden=!mix;$('pPills').hidden=rush;$('pInfo').hidden=rush;
+ $('pInfo').textContent=rush?'':mode==='fix'?tr('fix.info',{n:S.fix.length}):mode==='ch'?(cb?tr('play.infoChBase'):tr('play.infoCh')+(S.wch.length?tr('play.extra',{list:S.wch.join(', ')}):'')):mode==='iv'?tr('play.infoIv')+wivTxt():mode==='rel'?tr('play.infoRel')+wivTxt():drill?(tr('play.infoDrill',{notes:drill.slow.map(kName).join(', ')})+(drill.anchors.length?tr('play.infoAnchors',{notes:drill.anchors.map(kName).join(', ')}):'')):base?tr('play.infoBase'):tr('play.infoLevel',{n:D.level,name:LEVELS[D.level-1].name});
+ track('session_start',{mode:aMode(S),level:mode==='ch'||mix?null:D.level,...(mode==='fix'?{n_errors:S.fix.length}:{}),...(rush?{rush_pb:S.pb0}:{}),is_baseline:!!(base||cb),...aFirstSrc()});
+ show('play');$('fb').textContent='';$('fb').className='fb';pStats();renderRush();tick();pick()}
 function pStats(){if(!S)return;const its=S.items;let r=0;for(let k=its.length-1;k>=0&&its[k].ok;k--)r++;$('pOk').textContent=its.length?tr('play.correct',{n:its.filter(x=>x.ok).length}):'';$('pRun').innerHTML=r>=3?FLAME+tr('play.run',{n:r}):''}
-function tick(){if(!S)return;const cnt=S.base||S.cb,f=cnt?S.n/BASE_N:(Date.now()-S.start)/(S.drill||S.mode?DRILL_MS:SESSION_MS);$('pBar').style.width=Math.min(100,f*100)+'%';const left=Math.max(0,Math.ceil(((S.drill||S.mode?DRILL_MS:SESSION_MS)-(Date.now()-S.start))/1000)),tt=cnt?S.n+'/'+BASE_N:Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if($('pTime').textContent!==tt)$('pTime').textContent=tt;if(!cnt&&f>=1)return finish();if(S)requestAnimationFrame(tick)}
+function tick(){if(!S)return;const cnt=S.base||S.cb,rush=S.mode==='rush',dur=rush?SESSION_MS:S.drill||S.mode?DRILL_MS:SESSION_MS,el=rush?rushEl():Date.now()-S.start,f=cnt?S.n/BASE_N:el/dur;$('pBar').style.width=Math.min(100,f*100)+'%';const left=Math.max(0,Math.ceil((dur-el)/1000)),tt=cnt?S.n+'/'+BASE_N:Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if($('pTime').textContent!==tt)$('pTime').textContent=tt;if(!cnt&&f>=1)return finish(false,rush?'time':undefined);if(S)requestAnimationFrame(tick)}
 $('letters').innerHTML=L.split('').map(l=>`<button data-l="${l}">${U(l)}</button>`).join('');
 $('letters').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();if(D.sound&&!syn)audioInit();answer(b.dataset.l,b)}});
-document.addEventListener('keydown',e=>{if(!$('play').classList.contains('on'))return;const k=e.key.toLowerCase();if(S&&S.mode==='ch'){const n=CH_KEY[k];if(n)answer(n,$('letters').querySelector(`[data-l="${n}"]`));return}if(k.length===1&&(S&&S.mode==='iv'?'2345'.includes(k):L.includes(k)))answer(k,$('letters').querySelector(`[data-l="${k}"]`))});
+document.addEventListener('keydown',e=>{if(!$('play').classList.contains('on'))return;const k=e.key.toLowerCase(),md=S&&MIX(S.mode)?(Q&&(Q.t==='ch'||Q.t==='iv')?Q.t:null):S&&S.mode;if(md==='ch'){const n=CH_KEY[k];if(n)answer(n,$('letters').querySelector(`[data-l="${n}"]`));return}if(k.length===1&&(md==='iv'?'2345'.includes(k):L.includes(k)))answer(k,$('letters').querySelector(`[data-l="${k}"]`))});
 function stepDiff(a,b){let d=(L.indexOf(a)-L.indexOf(b)+7)%7;return Math.min(d,7-d)}
-function answer(l,btn){if(!S||!Q||lock)return;const rt=performance.now()-Q.t0,iv=S.mode==='iv',ch=S.mode==='ch',right=ch?Q.ch:iv?String(Q.d+1):L[Q.i%7],ok=l===right;
- const it={t:Date.now(),s:S.id,c:Q.c,i:Q.i,lv:Q.lv,a:l,ok,rt:Math.round(rt),base:S.base};if(S.drill)it.drill=1;if(ch){it.mode='ch';it.ch=Q.ch;it.h=1;it.inv=0;delete it.lv;if(S.cb)it.cb=1}else if(S.mode){it.mode=S.mode;it.i0=Q.i0;it.iv=Q.d+1;it.up=Q.i>Q.i0}
+function answer(l,btn){if(!S||!Q||lock)return;const rt=performance.now()-Q.t0,rush=S.mode==='rush',mix=MIX(S.mode),iv=S.mode==='iv'||Q.t==='iv',ch=S.mode==='ch'||Q.t==='ch',rel=S.mode==='rel'||Q.t==='rel',right=ch?Q.ch:iv?String(Q.d+1):L[Q.i%7],ok=l===right;
+ const it={t:Date.now(),s:S.id,c:Q.c,i:Q.i,lv:Q.lv,a:l,ok,rt:Math.round(rt),base:S.base};if(S.drill)it.drill=1;if(mix){it.mode=S.mode;it.q=Q.t;delete it.lv;if(ch)it.ch=Q.ch;else if(Q.i0!=null){it.i0=Q.i0;it.iv=Q.d+1;it.up=Q.i>Q.i0}}else if(ch){it.mode='ch';it.ch=Q.ch;it.h=1;it.inv=0;delete it.lv;if(S.cb)it.cb=1}else if(S.mode){it.mode=S.mode;it.i0=Q.i0;it.iv=Q.d+1;it.up=Q.i>Q.i0}
  if(!ok&&!iv&&!ch){const d=stepDiff(l,right);it.err=d===1?'lech1':d===2?'lech2':'khac'}else if(ok&&!S.mode&&rt>3000)it.slow=true;
  S.items.push(it);D.items.push(it);if(D.items.length>5000)D.items=D.items.slice(-5000);save();
  lock=true;if(ch)playChord(Q.i);else if(Q.i0!=null){playNote(Q.i0);setTimeout(()=>playNote(Q.i),250)}else playNote(Q.i);btn&&btn.classList.add(ok?'ok':'bad');let wait=180;
- if(!ok){const rb=$('letters').querySelector(`[data-l="${right}"]`);rb.classList.add('ok');$('fb').textContent=ch?tr('fb.ch',{ch:Q.ch,root:U(L[Q.i%7])}):iv?tr('fb.iv',{iv:IVTXT[Q.d+1]}):S.mode==='rel'?tr('fb.rel',{note:nm(Q.i),iv:IVTXT[Q.d+1],dir:tr(Q.i>Q.i0?'dir.up':'dir.down'),from:nm(Q.i0)}):tr('fb.note',{note:nm(Q.i),clef:CLEF[Q.c]});wait=S.mode?1400:700;$('fb').className='fb bad'}else{$('fb').textContent='';$('fb').className='fb'}pStats();
- setTimeout(()=>{for(const b of $('letters').children)b.classList.remove('ok','bad');lock=false;if(!S)return;S.n++;if((S.base||S.cb)&&S.n>=BASE_N)return finish();pick()},wait)}
+ if(!ok){const rb=$('letters').querySelector(`[data-l="${right}"]`);rb.classList.add('ok');$('fb').textContent=ch?tr('fb.ch',{ch:Q.ch,root:U(L[Q.i%7])}):iv?tr('fb.iv',{iv:IVTXT[Q.d+1]}):rel?tr('fb.rel',{note:nm(Q.i),iv:IVTXT[Q.d+1],dir:tr(Q.i>Q.i0?'dir.up':'dir.down'),from:nm(Q.i0)}):tr('fb.note',{note:nm(Q.i),clef:CLEF[Q.c]});wait=rush?1100:S.mode?1400:700;$('fb').className='fb bad';if(rush){S.lives--;S.ps=Date.now()}}else{$('fb').textContent='';$('fb').className='fb';if(rush){S.score++;S.maxT=Math.max(S.maxT,rushTier())}}pStats();renderRush();
+ setTimeout(()=>{for(const b of $('letters').children)b.classList.remove('ok','bad');lock=false;if(!S)return;S.n++;if(rush){if(S.ps){S.pause+=Date.now()-S.ps;S.ps=null}if(S.lives<=0)return finish(false,'lives')}if((S.base||S.cb)&&S.n>=BASE_N)return finish();pick()},wait)}
 $('stop').onclick=()=>finish(true);
 
-function finish(early){if(!S)return;const s=S;S=null;
- {const ok=s.items.filter(x=>x.ok),mm=med(ok.map(x=>x.rt));track('session_end',{mode:aMode(s),level:s.mode==='ch'||s.base?null:D.level,is_baseline:!!(s.base||s.cb),stopped_early:!!early,n_questions:s.items.length,accuracy:s.items.length?Math.round(ok.length/s.items.length*100)/100:null,median_ms:mm==null?null:Math.round(mm),duration_s:Math.round((Date.now()-s.start)/1000)})}
+function finish(early,why){if(!S)return;const s=S;S=null;const rush=s.mode==='rush';if(rush){why=why||(early?'quit':'time');if(s.ps){s.pause+=Date.now()-s.ps;s.ps=null}}const newPb=rush&&why!=='quit'&&s.score>0&&(s.pb0==null||s.score>s.pb0);
+ {const ok=s.items.filter(x=>x.ok),mm=med(ok.map(x=>x.rt));track('session_end',{mode:aMode(s),level:s.mode==='ch'||s.base||MIX(s.mode)?null:D.level,is_baseline:!!(s.base||s.cb),stopped_early:!!early,n_questions:s.items.length,accuracy:s.items.length?Math.round(ok.length/s.items.length*100)/100:null,median_ms:mm==null?null:Math.round(mm),duration_s:Math.round((Date.now()-s.start)/1000),...(rush?{score:s.score,end_reason:why,is_new_pb:newPb,max_tier:s.maxT,lives_left:s.lives}:{})})}
  if(!s.items.length){show('home');return}
  const its=s.items,acc=its.filter(x=>x.ok).length/its.length,m=med(its.filter(x=>x.ok).map(x=>x.rt));
  const prev=s.mode==='ch'?[...D.sessions].reverse().find(x=>x.mode==='ch'):[...D.sessions].reverse().find(x=>!x.base&&x.lv===D.level&&!!x.drill===!!s.drill&&(x.mode||null)===s.mode);
  const rec={id:s.id,start:s.start,end:Date.now(),base:s.base,drill:s.drill?1:0,mode:s.mode||undefined,lv:s.base||s.mode==='ch'?null:D.level,n:its.length,acc,med:m};if(s.mode==='ch'){rec.h=1;if(s.cb)rec.cb=1}
+ if(s.mode==='fix'){rec.lv=null;rec.fix=s.fix}
+ if(rush){rec.lv=null;rec.score=s.score;rec.why=why;rec.tier=s.maxT;rec.pb0=s.pb0;rec.newPb=newPb}
  let sugg=null;
  if(s.base){let hi=0;for(const lv of LEVELS){const g=its.filter(x=>x.lv===lv.n);const a=g.length?g.filter(x=>x.ok).length/g.length:0,m=med(g.filter(x=>x.ok).map(x=>x.rt));rec['acc'+lv.n]=a;rec['med'+lv.n]=m;if(a>=.8&&m!=null&&m<=2000)hi=lv.n}
   sugg=0;for(const lv of LEVELS){if(lv.n<=hi)continue;const a=rec['acc'+lv.n],m=rec['med'+lv.n];if(!(a>=.8&&m!=null&&m<=2000)){sugg=lv.n;break}}sugg=sugg||4;rec.suggest=sugg;D.level=sugg}
@@ -628,7 +722,65 @@ function noteStats(its){const by={};for(const x of its){const k=x.c+x.i;(by[k]=b
 const cost=x=>x.acc?(x.m||9e9)/x.acc:Infinity;
 function worst(ns){return ns.filter(x=>x.n>=3).sort((a,b)=>cost(b)-cost(a))[0]||null}
 
+// ---- mistakes: one error = one item (note+clef, interval+direction, chord). Opens on a wrong answer or a correct one over 3 s.
+// Fixed when answered right on 7 different days with at least 3 answers under 1.5 s; a wrong answer starts the count again.
+const MIX=m=>m==='rush'||m==='fix';
+function errKey(x){const q=x.q||(x.mode==='ch'?'ch':x.mode==='iv'?'iv':x.mode==='rel'?'rel':x.mode?null:'note');if(!q)return null;
+ if(q==='ch')return x.ch?'c:'+x.ch:null;if(q==='iv'||q==='rel')return x.iv?(q==='iv'?'v:':'r:')+x.iv+(x.up?'u':'d'):null;return'n:'+x.c+x.i}
+function errModel(){const E={};for(const x of D.items){const k=errKey(x);if(!k)continue;const e=E[k]||(E[k]={k,open:false,days:new Set,fast:0,ev:[],wr:{},res:0,rel:false,slow:null});
+ const bad=!x.ok||x.rt>3000;
+ if(bad){if(!e.open){if(e.res)e.rel=true;e.ev=[];e.wr={}}e.open=true;e.days=new Set;e.fast=0;e.ev.push(x);if(!x.ok)e.wr[x.a]=(e.wr[x.a]||0)+1;else e.slow=x.rt}
+ else if(e.open){e.days.add(dayKey(x.t));if(x.rt<1500)e.fast++;if(e.days.size>=7&&e.fast>=3){e.open=false;e.res=x.t;e.rel=false}}}
+ return Object.values(E)}
+const errLast=e=>e.ev.length?e.ev[e.ev.length-1].t:0;
+function openErrs(){return errModel().filter(e=>e.open).sort((a,b)=>b.ev.length-a.ev.length||errLast(b)-errLast(a))}
+const errType=k=>k[0]==='n'?'note':k[0]==='v'?'iv':k[0]==='r'?'rel':'ch';
+function errTitle(e){const k=e.k,t=errType(k),b=k.slice(2);let s;if(t==='note')s=nm(+b.slice(1))+' · '+CLEF[b[0]];else if(t==='ch')s=tr('rush.chord',{ch:b});else s=ivName(b);return s.charAt(0).toUpperCase()+s.slice(1)}
+function errShort(e){const t=errType(e.k),b=e.k.slice(2);return t==='note'?nm(+b.slice(1)):t==='ch'?b:ivName(b)}
+function errKind(x){if(x.ok)return'slow';if(x.err)return x.err;if(x.iv&&!x.ch&&(x.q==='iv'||x.mode==='iv'))return Math.abs(+x.a-x.iv)===1?'lech1':'khac';return'khac'}
+function fixPick(){const ks=S.fix;let k=ks[0];for(let n=0;n<10;n++){k=ks[Math.floor(Math.random()*ks.length)];if(k!==S.lastK||ks.length<2)break}S.lastK=k;
+ const t=errType(k),b=k.slice(2);let q;
+ if(t==='note')q={c:b[0],i:+b.slice(1)};
+ else if(t==='ch'){const rs=CH_ROOTS.filter(i=>chName(i)===b);q={c:'t',i:rs[Math.floor(Math.random()*rs.length)]||28,ch:b}}
+ else{const d=+b[0]-1,up=b[1]==='u',p=[...LEVELS[3].pool].sort(()=>Math.random()-.5),has=new Set(p.map(([c,i])=>c+i));q={c:'t',i0:30,i:30+(up?d:-d),d};for(const [c,i0] of p){const i1=i0+(up?d:-d);if(has.has(c+i1)){q={c,i0,i:i1,d};break}}}
+ mixQ(q,t)}
+let eWin=7,eAll=false;
+function renderErrBtn(){const op=openErrs();$('errBtn').hidden=!D.items.length;$('errN').textContent=op.length;$('errSub').textContent=op.length?tr('err.sub',{n:op.length,k:errShort(op[0])}):tr('err.subNone')}
+function renderErrs(){const all=errModel(),op=all.filter(e=>e.open).sort((a,b)=>b.ev.length-a.ev.length||errLast(b)-errLast(a)),since=Date.now()-eWin*864e5;
+ for(const b of $('eWin').children)b.setAttribute('aria-pressed',+b.dataset.w===eWin);
+ const evs=D.items.filter(x=>x.t>=since&&errKey(x)&&(!x.ok||x.rt>3000)),fixed=all.filter(e=>!e.open&&e.res>=since).length;
+ $('eSum').innerHTML=`<div><b>${evs.length}</b><small>${tr('err.total',{w:eWin})}</small></div><div class="e-open"><b>${op.length}</b><small>${tr('err.open')}</small></div><div class="e-fixed"><b>${fixed}</b><small>${tr('err.fixed')}</small></div>`;
+ const lst=eAll?op:op.slice(0,5);
+ $('eList').innerHTML='<b class="eh">'+tr('err.most')+'</b>'+(op.length?lst.map(e=>{const t=errType(e.k),w=Object.entries(e.wr).sort((a,b)=>b[1]-a[1])[0];const det=w?tr(t==='iv'?'err.confuseIv':'err.confuse',{a:t==='note'||t==='rel'?U(w[0]):w[0]}):tr('err.slowD',{s:sec(e.slow)});
+  return`<div class="erow"><span class="qchip q-${t}">${tr('rush.kind.'+t)}</span><div><div class="et"><b>${errTitle(e)}</b><em>${tr('err.times',{n:e.ev.length})}</em></div><span>${det}${e.rel?' · <i class="rel">'+tr('err.relapse')+'</i>':''}</span><small class="mut">${tr('err.prog',{d:e.days.size,f:Math.min(e.fast,3)})}</small></div></div>`}).join('')+(op.length>5&&!eAll?`<button id="eMore" class="linkb">${tr('err.all',{n:op.length})}</button>`:''):'<p class="mut" style="margin:8px 0 0">'+tr('err.none')+'</p>');
+ const m=$('eMore');if(m)m.onclick=()=>{eAll=true;renderErrs()};
+ const kc={};for(const x of evs){const k=errKind(x);kc[k]=(kc[k]||0)+1}
+ const ks=['lech1','lech2','slow','khac'].filter(k=>kc[k]);$('eKinds').hidden=!ks.length;
+ $('eKinds').innerHTML='<b class="eh">'+tr('err.kinds')+'</b>'+ks.map(k=>{const p=Math.round(kc[k]/evs.length*100);return`<div class="ekind"><div><span><b>${tr('err.k.'+k)}</b> <span class="mut">· ${tr('err.k.'+k+'s')}</span></span><b>${p}%</b></div><div class="bar thin"><i class="k-${k}" style="width:${p}%"></i></div></div>`}).join('');
+ $('eFix').disabled=!op.length;$('eFix').innerHTML=REDO_SVG+'<span>'+tr('fix.btn',{n:Math.min(op.length,12)})+'</span>';$('eFixSub').textContent=tr('fix.sub')}
+const REDO_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+function renderFixRes(rec,its){$('rTitle').textContent=tr('fix.title');
+ $('rStats').innerHTML=`<div><b>${pct(rec.acc)}</b><small>${tr('res.accSub',{n:its.length})}</small></div><div><b>${sec(rec.med)}</b><small>${tr('res.typical')}</small></div>`;
+ const all=errModel(),by={};for(const e of all)by[e.k]=e;const ks=[...new Set(its.map(errKey).filter(Boolean))];
+ const done=ks.filter(k=>by[k]&&!by[k].open&&by[k].res>=rec.start);
+ let h='';if(done.length)h+='<div class="note up"><b>'+tr('fix.done',{list:done.map(k=>errShort(by[k])).join(', ')})+'</b></div>';
+ h+='<div class="note"><b>'+tr('fix.byKey')+'</b>'+ks.map(k=>{const e=by[k],g=its.filter(x=>errKey(x)===k);return`<div class="mist col"><span><b>${errTitle(e)}</b> <span class="mut">· ${tr('fix.right',{k:g.filter(x=>x.ok).length,n:g.length})}</span></span><em class="${e.open?'':'okc'}">${e.open?tr('err.prog',{d:e.days.size,f:Math.min(e.fast,3)}):tr('err.fixed')}</em></div>`}).join('')+'</div>';
+ $('rNotes').innerHTML=h;show('res')}
+function rushQ(x){const q=x.q;if(q==='ch')return[tr('rush.chord',{ch:x.ch}),''];if(q==='iv')return[ivName(x.iv+(x.up?'u':'d')),nm(x.i0)+' → '+nm(x.i)];if(q==='rel')return[nm(x.i0)+' → '+nm(x.i),ivName(x.iv+(x.up?'u':'d'))];return[nm(x.i),CLEF[x.c]]}
+function renderRushRes(rec,its){
+ $('rTitle').textContent=tr('rush.end.'+rec.why);
+ const sub=rec.newPb&&rec.pb0!=null?tr('rush.oldPb',{n:rec.pb0}):rec.pb0!=null?tr('rush.curPb',{n:Math.max(rec.pb0,rec.score)}):'';
+ $('rStats').innerHTML=`<div class="rbig">${rec.newPb?`<span class="pbadge">${tr('rush.newPb')}</span>`:''}<b>${rec.score}</b><small>${tr('rush.unit')}${sub?' · '+sub:''}</small></div>`;
+ const ks=['note','iv','rel','ch'].filter(k=>its.some(x=>x.q===k));let h='';
+ if(ks.length)h+='<div class="kinds">'+ks.map(k=>{const g=its.filter(x=>x.q===k);return`<div class="k-${k}"><b>${g.filter(x=>x.ok).length}/${g.length}</b><small>${tr('rush.kind.'+k)}</small></div>`}).join('')+'</div>';
+ h+=`<p class="mut" style="text-align:center;margin:0">${tr('rush.maxTier',{n:rec.tier||1,s:sec(rec.med)})}</p>`;
+ const bad=its.filter(x=>!x.ok);
+ h+='<div class="note"><b>'+tr('rush.mist')+'</b>'+(bad.length?bad.map(x=>{const [a,b]=rushQ(x);return`<div class="mist"><span><b>${a.charAt(0).toUpperCase()+a.slice(1)}</b>${b?' <span class="mut">· '+b+'</span>':''}</span><em>${tr('rush.you',{a:x.q==='ch'||x.q==='iv'?x.a:U(x.a)})}</em></div>`}).join(''):'<br><span class="mut">'+tr('rush.none')+'</span>')+'</div>';
+ if(bad.length)h+=`<button id="rFix" class="wide">${tr('fix.rush')}</button>`;
+ if(rec.why==='quit')h+='<p class="mut" style="margin:0">'+tr('rush.quitNote')+'</p>';
+ $('rNotes').innerHTML=h;const rf=$('rFix');if(rf)rf.onclick=()=>{const ks=[...new Set(bad.map(errKey).filter(Boolean))];track('fix_click',{from:'rush',n_errors:ks.length});audioInit();start(false,undefined,'fix',ks)};show('res')}
 function renderRes(rec,its,prev,base,drill,mode,cb){
+ $('again').textContent=tr(mode==='rush'?'rush.again':mode==='fix'?'fix.again':'res.again');$('rStats').className=mode==='rush'?'stats rushres':'stats';if(mode==='rush')return renderRushRes(rec,its);if(mode==='fix')return renderFixRes(rec,its);
  $('rTitle').textContent=tr(mode==='ch'?(cb?'res.chBase':'res.ch'):mode==='iv'?'res.iv':mode==='rel'?'res.rel':base?'res.base':drill?'res.drill':'res.practice');
  let dl='';if(prev&&prev.med&&rec.med){const d=(rec.med-prev.med)/1000;dl=tr(d<=0?'res.faster':'res.slower',{s:dec(Math.abs(d).toFixed(1))+' s'})}else dl=tr('res.typical');
  const w=mode?null:worst(noteStats(its));let wc=null;if(mode==='ch'){const by=chStats(its);for(const k in by){const v=by[k];if(v.length<3)continue;const o={k,n:v.length,acc:v.filter(x=>x.ok).length/v.length,m:med(v.filter(x=>x.ok).map(x=>x.rt))};if(!wc||cost(o)>cost(wc))wc=o}}
@@ -648,7 +800,7 @@ function renderRes(rec,its,prev,base,drill,mode,cb){
  show('res')}
 let lastDrill=false;
 let lastMode=null;
-$('again').onclick=()=>{audioInit();if(lastMode)return start(false,undefined,lastMode);const ds=lastDrill?drillSet():null;start(false,ds||undefined)};$('done').onclick=()=>show('home');
+$('again').onclick=()=>{audioInit();if(lastMode==='fix')return start(false,undefined,'fix');if(lastMode)return start(false,undefined,lastMode);const ds=lastDrill?drillSet():null;start(false,ds||undefined)};$('done').onclick=()=>show('home');
 
 function chReady(h){const l=CI().filter(x=>x.h===h&&!x.cb).slice(-30);if(l.length<30)return false;const a=l.filter(x=>x.ok).length/l.length,m=med(l.filter(x=>x.ok).map(x=>x.rt));return a>=.9&&m!=null&&m<=1500}
 function lastN(lv,n){return NI().filter(x=>x.lv===lv&&!x.base&&!x.drill).slice(-n)}
@@ -679,7 +831,7 @@ function renderProg(){
   h+=`<div><small>${tr(n)}</small><b>${a==null?'–':pct(a)}</b><small>${l.length?tr('prog.recent',{s:sec(m),n:l.length}):tr('prog.none')}</small></div>`}
  $('skills').innerHTML=h+'</div>';
  $('levels').innerHTML=LEVELS.map(l=>`<button data-l="${l.n}" aria-pressed="${l.n===D.level}"><span class="n${l.n<D.level?' done':''}">${l.n<D.level?'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>':l.n}</span><span class="t">${tr('lvl',{n:l.n})} · ${l.name}<small>${l.n===D.level?tr('prog.current'):''}${l.d}</small></span></button>`).join('');
- const st=streak();$('pgStreak').innerHTML=st?FLAME+tr('home.streak',{n:st}):'';$('pgTotal').textContent=D.items.length?tr('prog.total',{n:D.items.length}):'';
+ renderErrBtn();const st=streak();$('pgStreak').innerHTML=st?FLAME+tr('home.streak',{n:st}):'';$('pgTotal').textContent=D.items.length?tr('prog.total',{n:D.items.length}):'';
  const ns=noteStats(NI().slice(-600)).sort((a,b)=>cost(b)-cost(a)),NMAX=8;
  $('noteTbl').innerHTML=ns.length?'<h3>'+tr('prog.byNote')+' <span class="mut" style="font-size:14px;font-weight:600">'+tr('prog.byNoteSub')+'</span></h3><table><thead><tr><th>'+tr('th.note')+'</th><th>'+tr('th.acc')+'</th><th>'+tr('th.time')+'</th></tr></thead><tbody>'+ns.map((x,k)=>`<tr${k>=NMAX&&!allNotes?' hidden':''}><td><span class="nn ${L[x.i%7]}">${nm(x.i)}</span> <span class="mut" style="font-size:13px">${tr('clefS.'+x.c)}</span></td><td><div class="hbar"><i style="width:${x.acc*100}%;background:${x.acc>=.9?'var(--ok)':x.acc>=.8?'#E8B923':'#E0473C'}"></i></div>${pct(x.acc)} · ${x.n}</td><td><b>${sec(x.m)}</b></td></tr>`).join('')+'</tbody></table>'+(ns.length>NMAX&&!allNotes?'<div style="display:flex;justify-content:center;margin-top:10px"><button id="allNotes" style="border-radius:999px">'+tr('prog.all',{n:ns.length})+'</button></div>':''):'';
  $('ivTbl').innerHTML=[['iv',tr('mode.iv')],['rel',tr('mode.rel')]].map(([md,tt])=>{const its=D.items.filter(x=>x.mode===md&&x.iv);if(!its.length)return'';const wk=weakIv(md);
@@ -690,8 +842,8 @@ function renderProg(){
 
 function exportText(){
  const t0=D.items.length?D.items[0].t:0;
- const ses=D.sessions.map(x=>[x.base?'domoc':x.mode==='ch'?(x.cb?'domochopam':'hopam'):(x.mode==='iv'?'quang':x.mode==='rel'?'doctunot':x.drill?'notcham':'cap')+x.lv,new Date(x.start).toLocaleString('vi-VN'),x.n,Math.round(x.acc*100)+'%',x.med==null?'':Math.round(x.med)].join(',')).join('\n');
- const its=D.items.map(x=>[x.s%100000,x.mode==='ch'?(x.cb?'MH':'H1'):x.base?'M':(x.mode==='iv'?'Q':x.mode==='rel'?'R':x.drill?'N':'')+x.lv,x.c==='t'?'Sol':'Fa',x.ch?x.ch+'@'+nm(x.i):(x.i0!=null?nm(x.i0)+'>':'')+nm(x.i),x.ch?x.a:U(x.a),x.ok?1:0,x.rt,x.err||(x.slow?'cham':'')].join(',')).join('\n');
+ const ses=D.sessions.map(x=>[x.mode==='rush'?'rush'+(x.score!=null?x.score:''):x.mode==='fix'?'luyenloi':x.base?'domoc':x.mode==='ch'?(x.cb?'domochopam':'hopam'):(x.mode==='iv'?'quang':x.mode==='rel'?'doctunot':x.drill?'notcham':'cap')+x.lv,new Date(x.start).toLocaleString('vi-VN'),x.n,Math.round(x.acc*100)+'%',x.med==null?'':Math.round(x.med)].join(',')).join('\n');
+ const its=D.items.map(x=>[x.s%100000,x.mode==='rush'?'X'+x.q:x.mode==='fix'?'F'+x.q:x.mode==='ch'?(x.cb?'MH':'H1'):x.base?'M':(x.mode==='iv'?'Q':x.mode==='rel'?'R':x.drill?'N':'')+x.lv,x.c==='t'?'Sol':'Fa',x.ch?x.ch+'@'+nm(x.i):(x.i0!=null?nm(x.i0)+'>':'')+nm(x.i),x.ch?x.a:U(x.a),x.ok?1:0,x.rt,x.err||(x.slow?'cham':'')].join(',')).join('\n');
  return 'DOCNOT v1\n# buoi: loai,bat dau,so cau,dung,trung vi ms\n'+ses+'\n# cau: buoi,cap,khoa,not,tra loi,dung,ms,loi\n'+its}
 $('export').onclick=async()=>{track('data_copy');const t=exportText();const box=$('expBox');box.value=t;box.style.display='block';
  try{await navigator.clipboard.writeText(t);$('expMsg').textContent=tr('bk.copied',{n:D.items.length})}catch(e){box.focus();box.select();$('expMsg').textContent=tr('bk.copyFail')}};
@@ -705,6 +857,9 @@ $('restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const
 $('levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;const was=D.level;D.level=+b.dataset.l;setChanged();renderProg();if(was!==D.level)track('setting_change',{setting:'level',value:D.level,from:was})};
 $('back').onclick=()=>show('home');
 $('toData').onclick=()=>show('data');
+$('errBtn').onclick=()=>show('errs');$('eBack').onclick=()=>show('prog');
+$('eWin').onclick=e=>{const b=e.target.closest('button');if(!b)return;eWin=+b.dataset.w;renderErrs()};
+$('eFix').onclick=()=>{const n=openErrs().length;if(!n)return;track('fix_click',{from:'report',n_errors:n});audioInit();start(false,undefined,'fix')};
 $('dBack').onclick=()=>show('prog');
 let wipeArm=false;$('wipe').onclick=async()=>{if(!wipeArm){wipeArm=true;$('wipeMsg').textContent=tr(user?'bk.wipeArmUser':'bk.wipeArm');$('wipe').textContent=tr('bk.confirm');return}wipeArm=false;$('wipe').textContent=tr('bk.wipe');
  if(user&&sb){$('wipeMsg').textContent=tr('bk.wiping');try{await wipeCloud()}catch(e){$('wipeMsg').textContent=tr('bk.wipeFail');return}}
@@ -753,14 +908,14 @@ const uid=()=>crypto.randomUUID();
 // same record + same account -> same id on every device/tab, so a double upload can't create duplicates
 async function did(kind,key){try{const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(user.id+':'+kind+':'+key))).slice(0,16);h[6]=h[6]&15|80;h[8]=h[8]&63|128;const x=[...h].map(b=>b.toString(16).padStart(2,'0')).join('');return x.slice(0,8)+'-'+x.slice(8,12)+'-'+x.slice(12,16)+'-'+x.slice(16,20)+'-'+x.slice(20)}catch(e){return uid()}}
 const iso=t=>t==null?null:new Date(t).toISOString();
-const sessMode=s=>s.mode==='ch'?(s.cb?'chord-baseline':'chord'):s.base?'baseline':s.mode==='iv'?'interval':s.mode==='rel'?'from-prev':s.drill?'slow-notes':'practice';
+const sessMode=s=>s.mode==='rush'?'rush':s.mode==='fix'?'fix-errors':s.mode==='ch'?(s.cb?'chord-baseline':'chord'):s.base?'baseline':s.mode==='iv'?'interval':s.mode==='rel'?'from-prev':s.drill?'slow-notes':'practice';
 const strip=o=>{const c={...o};delete c.u;delete c.sy;return c};
 function syncText(){if(syncing)return tr('sync.busy');if(syncErr)return syncErr;
  const ns=D.sessions.filter(s=>s.sy).length,ni=D.items.filter(x=>x.sy).length,left=D.items.filter(x=>!x.sy&&!(S&&x.s===S.id)).length;
  if(!D.sessions.length&&!D.items.length)return tr('sync.empty');
  return tr('sync.done',{s:ns,i:ni,left:left?tr('sync.left',{n:left}):''})}
 function sessRow(s){return{id:s.u,mode:sessMode(s),started_at:iso(s.start),ended_at:iso(s.end),n_questions:s.n||0,accuracy:s.acc==null?null:s.acc,median_ms:s.med==null?null:Math.round(s.med),level:s.lv==null?null:s.lv,data:strip(s)}}
-function ansRow(x,su){return{id:x.u,session_id:su,kind:x.mode==='ch'?'chord':x.mode?'interval':'note',clef:x.c==='t'?'treble':'bass',note_or_interval:x.ch?x.ch+'@'+nm(x.i):(x.i0!=null?nm(x.i0)+'>':'')+nm(x.i),answer:x.a==null?null:String(x.a),correct:!!x.ok,ms:x.rt==null?null:Math.round(x.rt),error_tag:x.err||(x.slow?'slow':null),level:x.lv==null?null:x.lv,data:strip(x)}}
+function ansRow(x,su){return{id:x.u,session_id:su,kind:MIX(x.mode)?(x.q==='ch'?'chord':x.q==='note'?'note':'interval'):x.mode==='ch'?'chord':x.mode?'interval':'note',clef:x.c==='t'?'treble':'bass',note_or_interval:x.ch?x.ch+'@'+nm(x.i):(x.i0!=null?nm(x.i0)+'>':'')+nm(x.i),answer:x.a==null?null:String(x.a),correct:!!x.ok,ms:x.rt==null?null:Math.round(x.rt),error_tag:x.err||(x.slow?'slow':null),level:x.lv==null?null:x.lv,data:strip(x)}}
 async function upsert(table,rows){for(let k=0;k<rows.length;k+=500){const{error}=await sb.from(table).upsert(rows.slice(k,k+500),{onConflict:'id',ignoreDuplicates:true});if(error)throw error}}
 async function syncUp(){if(!sb||!user)return;if(syncing){syncAgain=true;return}
  if(D.owner&&D.owner!==user.id){syncErr=tr('sync.otherAcct');return renderAcct()}
@@ -818,7 +973,7 @@ renderAcct();
 
 // ---- analytics (PostHog, anonymous; see README "Số liệu sử dụng")
 // Only behaviour events, never email or account id. Events wait in localStorage when offline.
-const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v19';
+const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v22';
 let aid=null,aFirst=false,aQ=[],aBusy=false,aLast=Date.now(),aOff=false,aErrN=0,aFly=new Set();const AOFF_KEY='docnot.statsOff';
 try{aOff=localStorage.getItem(AOFF_KEY)==='1'}catch(e){}
 try{aid=localStorage.getItem(AID_KEY);aQ=JSON.parse(localStorage.getItem(AQ_KEY))||[]}catch(e){}
@@ -848,7 +1003,7 @@ try{const qs=new URLSearchParams(location.search),c=v=>v?String(v).trim().toLowe
  if([...qs.keys()].some(k=>k.startsWith('utm_'))){[...qs.keys()].filter(k=>k.startsWith('utm_')).forEach(k=>qs.delete(k));const q=qs.toString();history.replaceState(history.state,'',location.pathname+(q?'?'+q:'')+location.hash)}
 }catch(e){}
 const aFirstSrc=()=>aSrc1?{first_source:aSrc1.source,first_medium:aSrc1.medium||null,first_campaign:aSrc1.campaign||null}:{};
-const aMode=s=>s.mode==='ch'?'chord':s.mode==='iv'?'interval':s.mode==='rel'?'interval_from_note':s.drill?'slow_notes':'notes';
+const aMode=s=>s.mode==='rush'?'rush':s.mode==='fix'?'fix_errors':s.mode==='ch'?'chord':s.mode==='iv'?'interval':s.mode==='rel'?'interval_from_note':s.drill?'slow_notes':'notes';
 window.addEventListener('online',aFlush);
 $('statsOn').checked=!aOff;$('statsOn').onchange=e=>{aOff=!e.target.checked;try{aOff?localStorage.setItem(AOFF_KEY,'1'):localStorage.removeItem(AOFF_KEY)}catch(x){}if(aOff){aQ=[];aSave()}else track('stats_on')};
 const aClean=m=>String(m||'').replace(/\S+@\S+/g,'[email]').slice(0,100);
