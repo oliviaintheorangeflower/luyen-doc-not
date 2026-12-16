@@ -136,7 +136,7 @@ tr:last-child td{border-bottom:none}
 .lv button[aria-pressed=true]{background:var(--accs);border:3px solid var(--acc);border-bottom-width:6px}
 .lv button[aria-pressed=true] .n{background:var(--acc);color:#fff}
 .lv small{display:block;color:var(--mut);font-weight:600;font-size:14px}
-#noteTbl table{background:var(--card);border:2px solid var(--line);border-radius:20px;border-collapse:separate;border-spacing:0;padding:4px 10px;margin-top:10px}
+#noteTbl table,#ivTbl table{background:var(--card);border:2px solid var(--line);border-radius:20px;border-collapse:separate;border-spacing:0;padding:4px 10px;margin-top:10px}
 .hbar{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;margin-bottom:3px}.hbar i{display:block;height:100%;background:var(--ok);border-radius:999px}
 .nn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;border-radius:10px;font-weight:900;background:var(--soft)}
 .nn.c{background:var(--c1);color:var(--c3)}.nn.d{background:var(--d1);color:var(--d3)}.nn.e{background:var(--e1);color:var(--e3)}.nn.f{background:var(--f1);color:var(--f3)}.nn.g{background:var(--g1);color:var(--g3)}.nn.a{background:var(--a1);color:var(--a3)}.nn.b{background:var(--b1);color:var(--b3)}
@@ -216,6 +216,7 @@ tr:last-child td{border-bottom:none}
 <div><h3>Chọn cấp</h3>
 <div class="row lv" id="levels" style="margin-top:10px"></div></div>
 <div id="noteTbl"></div>
+<div id="ivTbl"></div>
 </div>
 <div class="card bk">
 <h3>Sao lưu và dữ liệu</h3>
@@ -408,6 +409,9 @@ function renderProg(){
  const st=streak();$('pgStreak').innerHTML=st?FLAME+st+' ngày liên tiếp':'';$('pgTotal').textContent=D.items.length?D.items.length+' câu đã trả lời':'';
  const ns=noteStats(NI().slice(-600)).sort((a,b)=>cost(b)-cost(a)),NMAX=8;
  $('noteTbl').innerHTML=ns.length?'<h3>Từng nốt <span class="mut" style="font-size:14px;font-weight:600">· chậm nhất lên đầu</span></h3><table><thead><tr><th>Nốt</th><th>Đúng</th><th>Thời gian</th></tr></thead><tbody>'+ns.map((x,k)=>`<tr${k>=NMAX&&!allNotes?' hidden':''}><td><span class="nn ${L[x.i%7]}">${nm(x.i)}</span> <span class="mut" style="font-size:13px">${x.c==='t'?'Sol':'Fa'}</span></td><td><div class="hbar"><i style="width:${x.acc*100}%;background:${x.acc>=.9?'var(--ok)':x.acc>=.8?'#E8B923':'#E0473C'}"></i></div>${pct(x.acc)} · ${x.n}</td><td><b>${sec(x.m)}</b></td></tr>`).join('')+'</tbody></table>'+(ns.length>NMAX&&!allNotes?'<div style="display:flex;justify-content:center;margin-top:10px"><button id="allNotes" style="border-radius:999px">Xem tất cả '+ns.length+' nốt</button></div>':''):'';
+ $('ivTbl').innerHTML=[['iv','Nhận quãng'],['rel','Đọc từ nốt trước']].map(([md,tt])=>{const its=D.items.filter(x=>x.mode===md&&x.iv);if(!its.length)return'';const wk=weakIv(md);
+  const cell=(q,up)=>{const g=its.filter(x=>x.iv===q&&x.up===up).slice(-20);if(!g.length)return'<td class="mut">–</td>';const a=g.filter(x=>x.ok).length/g.length;return`<td><b>${pct(a)}</b> · ${sec(med(g.filter(x=>x.ok).map(x=>x.rt)))}<br><span class="mut" style="font-size:12px">${g.length} lần${wk.includes(q+(up?'u':'d'))?' · <b style="color:#E0473C">đang luyện thêm</b>':''}</span></td>`};
+  return`<h3 style="margin-top:22px">Từng quãng: ${tt} <span class="mut" style="font-size:14px;font-weight:600">· 20 lần gần nhất</span></h3><table><thead><tr><th>Quãng</th><th>Đi lên</th><th>Đi xuống</th></tr></thead><tbody>`+[2,3,4,5].map(q=>`<tr><td><b>${q}</b></td>${cell(q,true)}${cell(q,false)}</tr>`).join('')+'</tbody></table>'}).join('');
  const an=$('allNotes');if(an)an.onclick=()=>{allNotes=true;renderProg()};
  $('wipeMsg').textContent='';bkInfo()}
 
