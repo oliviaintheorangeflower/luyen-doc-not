@@ -214,7 +214,7 @@ tr:last-child td{border-bottom:none}
 <body>
 
 <section class="scr" id="home">
-<div class="top"><span class="pill fire" id="streak"></span><span style="flex:1"></span><button class="ib" id="lang" style="font-size:14px;font-weight:900" aria-label="English"></button><button class="ib" id="snd" aria-pressed="true" aria-label="Tiếng" data-i18n-aria="a.sound"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="ib" id="toProg" aria-label="Tiến độ" data-i18n-aria="prog.title"><svg viewBox="0 0 24 24"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg></button></div>
+<div class="top"><span class="pill fire" id="streak"></span><span style="flex:1"></span><button class="ib" id="lang" style="font-size:14px;font-weight:900" aria-label="English"></button><button class="ib" id="snd" aria-pressed="true" aria-label="Tiếng" data-i18n-aria="a.sound"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="ib" id="share" aria-label="Chia sẻ app" data-i18n-aria="a.share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button><button class="ib" id="toProg" aria-label="Tiến độ" data-i18n-aria="prog.title"><svg viewBox="0 0 24 24"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg></button></div>
 <div class="hgrid" id="hgrid">
 <div style="display:flex;flex-direction:column;gap:18px">
 <div class="doodle" id="doodle" hidden><svg width="300" height="150" viewBox="0 0 300 150" aria-hidden="true"><circle cx="150" cy="75" r="72" fill="var(--accs)"/><g stroke="var(--b2)" stroke-width="2"><line x1="40" y1="50" x2="260" y2="50"/><line x1="40" y1="64" x2="260" y2="64"/><line x1="40" y1="78" x2="260" y2="78"/><line x1="40" y1="92" x2="260" y2="92"/><line x1="40" y1="106" x2="260" y2="106"/></g><ellipse cx="100" cy="99" rx="9" ry="6.6" transform="rotate(-20 100 99)" fill="#F28B8B"/><ellipse cx="140" cy="85" rx="9" ry="6.6" transform="rotate(-20 140 85)" fill="#F5B67A"/><ellipse cx="180" cy="71" rx="9" ry="6.6" transform="rotate(-20 180 71)" fill="#7FD0C9"/><ellipse cx="220" cy="57" rx="9" ry="6.6" transform="rotate(-20 220 57)" fill="var(--acc)"/></svg></div>
@@ -310,6 +310,7 @@ const $=id=>document.getElementById(id);
 // ---- text: every on-screen string lives here. Add new keys to vi first; en falls back to vi if a key is missing.
 // A value is a string with {name} slots, or a function p=>string (for plurals). Values may contain HTML only where noted (_h keys).
 const STR={vi:{
+ 'a.share':'Chia sẻ app','share.text':'Mình đang luyện đọc nốt nhạc mỗi ngày vài phút với Clefinitely, thử xem nhé:','share.copied':'Đã chép link, dán gửi bạn bè nhé.',
  'a.sound':'Tiếng','a.soundOn':'Tiếng: bật','a.soundOff':'Tiếng: tắt','a.stop':'Dừng','a.back':'Về','a.lang':'English','loading':'Đang tải…',
  'home.tagline':'Mỗi ngày vài phút, nhìn nốt là gọi được tên.','home.firstInfo':'Lần đầu: 20 câu ngắn để app biết bạn đang ở đâu.',
  'home.welcome':'Chào mừng bạn!','home.goalLbl':'Mục tiêu hôm nay','home.practise5':'Luyện 5 phút','home.startBase':'Bắt đầu đo mốc',
@@ -379,6 +380,7 @@ const STR={vi:{
  'a.backProg':'Về Tiến độ','data.title':'Tài khoản và sao lưu'
 },
 en:{
+ 'a.share':'Share the app','share.text':'I’m practising reading music notes a few minutes a day with Clefinitely, give it a try:','share.copied':'Link copied. Paste it to a friend.',
  'a.sound':'Sound','a.soundOn':'Sound: on','a.soundOff':'Sound: off','a.stop':'Stop','a.back':'Back','a.lang':'Tiếng Việt','loading':'Loading…',
  'home.tagline':'A few minutes a day, until you can name any note at a glance.','home.firstInfo':'First time: 20 quick questions so the app knows where you are.',
  'home.welcome':'Welcome!','home.goalLbl':'Today’s goal','home.practise5':'Practice 5 min','home.startBase':'Start placement test',
@@ -816,7 +818,7 @@ renderAcct();
 
 // ---- analytics (PostHog, anonymous; see README "Số liệu sử dụng")
 // Only behaviour events, never email or account id. Events wait in localStorage when offline.
-const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v18';
+const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v19';
 let aid=null,aFirst=false,aQ=[],aBusy=false,aLast=Date.now(),aOff=false,aErrN=0,aFly=new Set();const AOFF_KEY='docnot.statsOff';
 try{aOff=localStorage.getItem(AOFF_KEY)==='1'}catch(e){}
 try{aid=localStorage.getItem(AID_KEY);aQ=JSON.parse(localStorage.getItem(AQ_KEY))||[]}catch(e){}
@@ -853,6 +855,11 @@ const aClean=m=>String(m||'').replace(/\S+@\S+/g,'[email]').slice(0,100);
 window.addEventListener('error',e=>{if(aErrN++<5)track('app_error',{where:'error',message:aClean(e.message),line:e.lineno||null})});
 window.addEventListener('unhandledrejection',e=>{if(aErrN++<5)track('app_error',{where:'promise',message:aClean(e.reason&&e.reason.message||e.reason)})});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(S&&!S.ab){S.ab=1;track('session_abandon',{mode:aMode(S),n_questions:S.items.length,seconds_in:Math.round((Date.now()-S.start)/1000)})}aBeacon()}else{if(Date.now()-aLast>30*60*1000)track('app_open',{first_open:false,resumed:true});else aFlush()}});
+// Share button: link carries utm_source=share so visits from friends can be counted.
+$('share').onclick=async()=>{const url=location.origin+'/?utm_source=share',text=tr('share.text');let how='none';
+ try{if(navigator.share){await navigator.share({title:'Clefinitely',text,url});how='native'}else{await navigator.clipboard.writeText(text+' '+url);how='copy';toast(tr('share.copied'))}}
+ catch(e){if(e&&e.name==='AbortError')how='cancel';else{try{await navigator.clipboard.writeText(text+' '+url);how='copy';toast(tr('share.copied'))}catch(x){}}}
+ track('share_click',{how})};
 setTimeout(()=>track('app_open',{first_open:aFirst,resumed:false,...aSrc,...aFirstSrc()}),1500);
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
