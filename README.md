@@ -12,3 +12,12 @@ Mọi chữ hiển thị nằm trong bảng `STR` ở đầu phần script của
 - Trong JS dùng `tr('khoa',{n:3})`; chỗ trống viết `{n}`. Khóa có đuôi `_h` được phép chứa HTML.
 - Chữ tĩnh trong HTML: thêm `data-i18n="khoa"` (hoặc `data-i18n-aria` cho aria-label).
 - Số thập phân dùng `dec()`, ngày giờ dùng `dt()`.
+
+## Số liệu sử dụng (PostHog)
+
+App gửi vài event ẩn danh lên PostHog (máy chủ US, đã bật bỏ IP) để biết người dùng mở app, bắt đầu và luyện xong phiên ra sao. Mọi thứ nằm ở khối `// ---- analytics` gần cuối `index.html`.
+
+- Gửi bằng `track('ten_event',{...})`. Event vào hàng đợi `docnot.evq` trong localStorage (tối đa 500), gửi lô 50 cái khi online, khi mở app và khi app chuyển xuống nền. Mỗi event có `uuid` nên gửi lại không bị đếm đôi.
+- Mã người dùng là `docnot.aid`, ngẫu nhiên, không gắn với email hay tài khoản. Không gửi email, id tài khoản hay nội dung trả lời.
+- `PH_KEY` là project token công khai (chỉ ghi được). Để rỗng thì app chỉ xếp hàng, không gửi gì.
+- Event hiện có: `app_open`, `session_start`, `session_end`.
