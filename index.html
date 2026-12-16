@@ -152,6 +152,9 @@ tr:last-child td{border-bottom:none}
 .bk .acct .row .pri{background:var(--acc);border-color:var(--accd);color:var(--acct)}
 .acct .msg{font-size:14px}.acct .msg.err{color:var(--bad)}
 .acct .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.acct .who b{word-break:break-all}
+.acct input.code{font:800 26px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:6px;text-align:center}
+.acct input.code::placeholder{font:700 16px Nunito,ui-rounded,system-ui,sans-serif;letter-spacing:0}
+.acct details.alt summary{cursor:pointer;font-size:14px;color:var(--mut,inherit);padding:4px 0}.acct details.alt[open]>*+*{margin-top:10px}
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:800;z-index:9;max-width:90vw;text-align:center}
 /* desktop */
 @media(min-width:900px){
@@ -456,32 +459,41 @@ const SB_URL='https://dvbqkwlihgrmhamjwbfd.supabase.co',SB_KEY='sb_publishable_u
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fromLink=/access_token=/.test(location.hash);let sb=null,user=null,toasted=false,acctSent=null,acctMsg='',acctErr=false,acctBusy=false;
 try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}})}catch(e){sb=null}
+const SENT_KEY='docnot.sent';try{const o=JSON.parse(localStorage.getItem(SENT_KEY)||'null');if(o&&Date.now()-o.t<36e5)acctSent=o.e}catch(e){}
+function setSent(e){acctSent=e;try{e?localStorage.setItem(SENT_KEY,JSON.stringify({e,t:Date.now()})):localStorage.removeItem(SENT_KEY)}catch(x){}}
 function toast(t){const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),3500)}
 function renderAcct(){const el=$('acct');if(!el)return;let h='';
  if(!sb)h='<p class="mut msg">Cần kết nối mạng để đăng nhập. Bạn vẫn luyện bình thường, dữ liệu lưu trên máy này.</p>';
- else if(user)h=`<div class="who"><span>Đã đăng nhập: <b>${esc(user.email||'')}</b></span></div><p class="msg${syncErr?' err':' mut'}" id="aSync">${esc(syncText())}</p><div class="row"><button id="aOut">Đăng xuất</button></div>`;
- else if(!acctSent)h=`<p class="mut msg">Đăng nhập để lưu tiến độ lên mạng và dùng trên cả iPhone lẫn máy tính. Không cần mật khẩu: app gửi link đăng nhập qua email.</p><input id="aEmail" type="email" autocomplete="email" inputmode="email" placeholder="email của bạn" aria-label="Email"><div class="row"><button class="pri" id="aSend">Gửi link đăng nhập</button></div>`;
- else h=`<p class="msg">Đã gửi link tới <b>${esc(acctSent)}</b>. Mở email và bấm link.</p><p class="mut msg">Nếu bạn dùng app đã thêm ra màn hình chính iPhone, link sẽ mở trong Safari chứ không mở trong app. Khi đó: giữ ngón tay trên link trong email, chọn <b>Sao chép liên kết</b>, rồi dán vào ô dưới.</p><input id="aLink" type="url" autocomplete="off" placeholder="dán link từ email" aria-label="Link đăng nhập từ email"><div class="row"><button class="pri" id="aUse">Đăng nhập bằng link</button><button id="aRe">Đổi email</button></div>`;
+ else if(user)h=`<div class="who"><span>Đã đăng nhập: <b>${esc(user.email||'')}</b></span></div><p class="msg${syncErr?' err':' mut'}" id="aSync">${esc(syncText())}</p><div class="row"><button id="aNow">Đồng bộ ngay</button><button id="aOut">Đăng xuất</button></div>`;
+ else if(!acctSent)h=`<p class="mut msg">Đăng nhập để lưu tiến độ lên mạng và dùng trên cả iPhone lẫn máy tính. Không cần mật khẩu: app gửi mã đăng nhập qua email.</p><input id="aEmail" type="email" autocomplete="email" inputmode="email" placeholder="email của bạn" aria-label="Email"><div class="row"><button class="pri" id="aSend">Gửi mã đăng nhập</button></div>`;
+ else h=`<p class="msg">Đã gửi mã tới <b>${esc(acctSent)}</b>. Mở email rồi nhập mã vào đây (iPhone và Mac thường tự gợi ý mã trên bàn phím).</p><input id="aCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="12" placeholder="mã trong email" aria-label="Mã đăng nhập" class="code"><div class="row"><button class="pri" id="aVer">Đăng nhập bằng mã</button><button id="aRe">Đổi email</button></div><details class="alt"><summary>Hoặc dán link từ email</summary><p class="mut msg">Giữ ngón tay trên nút Đăng nhập trong email, chọn <b>Sao chép liên kết</b>, rồi dán vào ô dưới.</p><input id="aLink" type="url" autocomplete="off" placeholder="dán link từ email" aria-label="Link đăng nhập từ email"><div class="row"><button id="aUse">Đăng nhập bằng link</button></div></details>`;
  if(acctMsg)h+=`<p class="msg${acctErr?' err':' mut'}" role="status">${esc(acctMsg)}</p>`;
  el.innerHTML=h;
  const b=(id,f)=>{const x=$(id);if(x){x.onclick=f;x.disabled=acctBusy}};
- b('aSend',sendLink);b('aUse',useLink);b('aRe',()=>{acctSent=null;acctMsg='';renderAcct()});b('aOut',async()=>{acctBusy=true;renderAcct();try{await sb.auth.signOut()}catch(e){}acctBusy=false;user=null;toasted=false;acctMsg='Đã đăng xuất. Dữ liệu trên máy này vẫn còn.';acctErr=false;renderAcct()});
- const em=$('aEmail');if(em)em.onkeydown=e=>{if(e.key==='Enter')sendLink()};const lk=$('aLink');if(lk)lk.onkeydown=e=>{if(e.key==='Enter')useLink()}}
-function sbErr(e){const m=(e&&e.message)||'';if(/rate|security purposes|too many/i.test(m))return 'Gửi quá nhiều lần. Đợi một lúc rồi thử lại.';if(/expired|invalid/i.test(m))return 'Link đã hết hạn hoặc đã dùng rồi. Bấm "Đổi email" để gửi link mới.';if(/fetch|network/i.test(m))return 'Không kết nối được. Kiểm tra mạng rồi thử lại.';return 'Có lỗi: '+m}
+ b('aSend',sendLink);b('aNow',async()=>{lastPull=Date.now();await syncAll();toast(syncErr||'Đã đồng bộ')});b('aUse',useLink);b('aVer',()=>useCode());b('aRe',()=>{setSent(null);acctMsg='';renderAcct()});b('aOut',async()=>{acctBusy=true;renderAcct();try{await sb.auth.signOut()}catch(e){}acctBusy=false;user=null;toasted=false;acctMsg='Đã đăng xuất. Dữ liệu trên máy này vẫn còn.';acctErr=false;renderAcct()});
+ const em=$('aEmail');if(em)em.onkeydown=e=>{if(e.key==='Enter')sendLink()};const lk=$('aLink');if(lk)lk.onkeydown=e=>{if(e.key==='Enter')useLink()};
+ const cd=$('aCode');if(cd){cd.onkeydown=e=>{if(e.key==='Enter')useCode()};let prev='';cd.oninput=()=>{const d=cd.value.replace(/\D/g,'');if(d!==cd.value)cd.value=d;const jump=d.length-prev.length;prev=d;if(!acctBusy&&d.length>=6&&(jump>1||d.length>=8))useCode()}}}
+function sbErr(e){const m=(e&&e.message)||'';if(/rate|security purposes|too many/i.test(m))return 'Gửi quá nhiều lần. Đợi một lúc rồi thử lại.';if(/expired|invalid/i.test(m))return 'Mã hoặc link sai, đã hết hạn hoặc đã dùng rồi. Kiểm tra lại, hoặc bấm "Đổi email" để gửi mã mới.';if(/fetch|network/i.test(m))return 'Không kết nối được. Kiểm tra mạng rồi thử lại.';return 'Có lỗi: '+m}
 async function sendLink(){const email=($('aEmail').value||'').trim();if(!/^\S+@\S+\.\S+$/.test(email)){acctMsg='Email chưa đúng.';acctErr=true;return renderAcct()}
  acctBusy=true;acctMsg='Đang gửi…';acctErr=false;renderAcct();
  const{error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}}).catch(e=>({error:e}));
- acctBusy=false;if(error){acctMsg=sbErr(error);acctErr=true}else{acctSent=email;acctMsg='';acctErr=false}renderAcct()}
+ acctBusy=false;if(error){acctMsg=sbErr(error);acctErr=true}else{setSent(email);acctMsg='';acctErr=false;setTimeout(()=>{const c=$('aCode');if(c)c.focus()},0)}renderAcct()}
+async function useCode(){const c=$('aCode');const token=((c&&c.value)||'').replace(/\D/g,'');if(token.length<6){acctMsg='Mã chưa đủ số. Xem lại email.';acctErr=true;return renderAcct()}
+ acctBusy=true;acctMsg='Đang đăng nhập…';acctErr=false;renderAcct();
+ const{error}=await sb.auth.verifyOtp({email:acctSent,token,type:'email'}).catch(e=>({error:e}));
+ acctBusy=false;if(error){acctMsg=sbErr(error);acctErr=true;renderAcct();const c2=$('aCode');if(c2){c2.value=token;c2.select()}}else{setSent(null);acctMsg='';renderAcct()}}
 async function useLink(){const raw=($('aLink').value||'').trim();let u;try{u=new URL(raw)}catch(e){acctMsg='Đây không phải link. Hãy dán nguyên link từ email.';acctErr=true;return renderAcct()}
  const token=u.searchParams.get('token');if(!token){acctMsg='Link không có mã đăng nhập. Hãy dán nguyên link từ email.';acctErr=true;return renderAcct()}
  acctBusy=true;acctMsg='Đang đăng nhập…';acctErr=false;renderAcct();
  const ty=u.searchParams.get('type')||'email';
  let{error}=await sb.auth.verifyOtp({token_hash:token,type:ty}).catch(e=>({error:e}));
  if(error&&ty!=='email')({error}=await sb.auth.verifyOtp({token_hash:token,type:'email'}).catch(e=>({error:e})));
- acctBusy=false;if(error){acctMsg=sbErr(error);acctErr=true}else{acctSent=null;acctMsg=''}renderAcct()}
+ acctBusy=false;if(error){acctMsg=sbErr(error);acctErr=true}else{setSent(null);acctMsg=''}renderAcct()}
 // ---- cloud sync: upload local history to the signed-in account
 let syncing=false,syncErr='',syncAgain=false;
 const uid=()=>crypto.randomUUID();
+// same record + same account -> same id on every device/tab, so a double upload can't create duplicates
+async function did(kind,key){try{const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(user.id+':'+kind+':'+key))).slice(0,16);h[6]=h[6]&15|80;h[8]=h[8]&63|128;const x=[...h].map(b=>b.toString(16).padStart(2,'0')).join('');return x.slice(0,8)+'-'+x.slice(8,12)+'-'+x.slice(12,16)+'-'+x.slice(16,20)+'-'+x.slice(20)}catch(e){return uid()}}
 const iso=t=>t==null?null:new Date(t).toISOString();
 const sessMode=s=>s.base?'baseline':s.mode==='iv'?'interval':s.mode==='rel'?'from-prev':s.drill?'slow-notes':'practice';
 const strip=o=>{const c={...o};delete c.u;delete c.sy;return c};
@@ -498,11 +510,11 @@ async function syncUp(){if(!sb||!user)return;if(syncing){syncAgain=true;return}
  try{
   D.owner=user.id;D.orph=D.orph||{};
   const live=S?S.id:null,byId=new Map(D.sessions.map(s=>[s.id,s]));
-  for(const s of D.sessions)if(!s.u)s.u=uid();
+  for(const s of D.sessions)if(!s.u)s.u=await did('s',s.id);
   const items=D.items.filter(x=>!x.sy&&x.s!==live);
-  for(const x of items)if(!x.u)x.u=uid();
+  for(const x of items)if(!x.u)x.u=await did('a',x.t+':'+x.s+':'+x.i);
   // answers whose session never finished get a stand-in session row
-  const orphRows=[];for(const sid of new Set(items.map(x=>x.s))){if(byId.has(sid))continue;if(!D.orph[sid])D.orph[sid]=uid();const g=items.filter(x=>x.s===sid);orphRows.push({id:D.orph[sid],mode:'unfinished',started_at:iso(g[0].t),n_questions:g.length,data:{id:sid,orphan:1}})}
+  const orphRows=[];for(const sid of new Set(items.map(x=>x.s))){if(byId.has(sid))continue;if(!D.orph[sid])D.orph[sid]=await did('o',sid);const g=items.filter(x=>x.s===sid);orphRows.push({id:D.orph[sid],mode:'unfinished',started_at:iso(g[0].t),n_questions:g.length,data:{id:sid,orphan:1}})}
   save();
   const ss=D.sessions.filter(s=>!s.sy);
   await upsert('sessions',[...ss.map(sessRow),...orphRows]);
@@ -535,10 +547,10 @@ pushSettings=async()=>{if(!sb||!user||(D.owner&&D.owner!==user.id))return;try{aw
 function syncAfter(){if(user)syncUp()}
 async function wipeCloud(){for(const t of ['answers','sessions','settings']){const{error}=await sb.from(t).delete().eq('user_id',user.id);if(error)throw error}}
 async function syncAll(){await syncUp();await syncDown()}
-let lastPull=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user&&Date.now()-lastPull>60000){lastPull=Date.now();syncAll()}});
+let lastPull=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user&&Date.now()-lastPull>10000){lastPull=Date.now();syncAll()}});
 
 if(sb){sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;
- if(user&&!was&&!toasted&&(ev==='SIGNED_IN'||fromLink)){toasted=true;acctSent=null;acctMsg='';const em=user.email||'';setTimeout(()=>toast('Đã đăng nhập: '+em),0)}
+ if(user&&!was&&!toasted&&(ev==='SIGNED_IN'||fromLink)){toasted=true;setSent(null);acctMsg='';const em=user.email||'';setTimeout(()=>toast('Đã đăng nhập: '+em),0)}
  setTimeout(()=>{renderAcct();if(user&&!was){lastPull=Date.now();syncAll()}},0)})}
 renderAcct();
 
