@@ -763,13 +763,16 @@ async function syncDown(){if(!sb||!user||pulling)return;if(D.owner&&D.owner!==us
   for(const r of ra){if(r.created_at>max)max=r.created_at;const d=r.data;if(!d||haveI.has(r.id)||haveK.has(d.t+':'+d.s+':'+d.i))continue;D.items.push({...d,u:r.id,sy:1});ni++}
   if(ns)D.sessions.sort((a,b)=>a.start-b.start);if(ni){D.items.sort((a,b)=>a.t-b.t);if(D.items.length>5000)D.items=D.items.slice(-5000)}
   if(max)D.pullAt=max;
-  const{data:st}=await sb.from('settings').select('level,sound_on,updated_at').maybeSingle();
-  if(st){const t=Date.parse(st.updated_at);if(!D.setAt||t>D.setAt){if(st.level>=1&&st.level<=LEVELS.length)D.level=st.level;D.sound=!!st.sound_on;D.setAt=t;renderSnd()}else if(D.setAt>t)pushSettings()}else if(D.setAt||D.sessions.length)pushSettings();
+  const{data:st}=await sb.from('settings').select('*').maybeSingle();
+  if(st){const t=Date.parse(st.updated_at);if(!D.setAt||t>D.setAt){if(st.level>=1&&st.level<=LEVELS.length)D.level=st.level;D.sound=!!st.sound_on;if(st.lang&&STR[st.lang]&&st.lang!==D.lang){D.lang=st.lang;setLang(st.lang)}D.setAt=t;renderSnd()}else if(D.setAt>t)pushSettings()}else if(D.setAt||D.sessions.length)pushSettings();
   save();
   if(ns||ni||st){if($('home').classList.contains('on'))renderHome();if($('prog').classList.contains('on'))renderProg()}
  }catch(e){}
  pulling=false;renderAcct()}
-pushSettings=async()=>{if(!sb||!user||(D.owner&&D.owner!==user.id))return;try{await sb.from('settings').upsert({user_id:user.id,level:D.level,sound_on:!!D.sound,updated_at:iso(D.setAt||Date.now())},{onConflict:'user_id'})}catch(e){}};
+pushSettings=async()=>{if(!sb||!user||(D.owner&&D.owner!==user.id))return;const row={user_id:user.id,level:D.level,sound_on:!!D.sound,updated_at:iso(D.setAt||Date.now())};if(D.lang)row.lang=D.lang;
+ try{let{error}=await sb.from('settings').upsert(row,{onConflict:'user_id'});
+  // older database without the lang column: save the rest anyway
+  if(error&&row.lang&&/lang/i.test(error.message||'')){delete row.lang;await sb.from('settings').upsert(row,{onConflict:'user_id'})}}catch(e){}};
 function syncAfter(){if(user)syncUp()}
 async function wipeCloud(){for(const t of ['answers','sessions','settings']){const{error}=await sb.from(t).delete().eq('user_id',user.id);if(error)throw error}}
 async function syncAll(){await syncUp();await syncDown()}
