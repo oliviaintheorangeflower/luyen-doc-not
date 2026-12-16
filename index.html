@@ -146,6 +146,13 @@ tr:last-child td{border-bottom:none}
 .bk{margin-top:10px}
 .bk .row button{min-height:48px;font-size:15px;background:var(--bg);border-radius:14px}
 #wipe{border-color:var(--c2);color:var(--c3)}
+.acct{display:flex;flex-direction:column;gap:10px}
+.acct input{font:700 16px Nunito,ui-rounded,system-ui,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.acct input:focus{outline:3px solid var(--acc);outline-offset:1px}
+.bk .acct .row .pri{background:var(--acc);border-color:var(--accd);color:#fff}
+.acct .msg{font-size:14px}.acct .msg.err{color:var(--bad)}
+.acct .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.acct .who b{word-break:break-all}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:800;z-index:9;max-width:90vw;text-align:center}
 /* desktop */
 @media(min-width:900px){
  .scr{max-width:1100px;padding:32px 40px 40px}
@@ -222,7 +229,9 @@ tr:last-child td{border-bottom:none}
 <div id="lvBox"><h3>Chọn cấp</h3>
 <div class="row lv" id="levels" style="margin-top:10px"></div></div>
 <div class="card bk">
-<h3>Sao lưu và dữ liệu</h3>
+<h3>Tài khoản</h3>
+<div id="acct" class="acct"></div>
+<h3 style="margin-top:8px">Sao lưu và dữ liệu</h3>
 <p class="mut" style="font-size:14px" id="bkInfo"></p>
 <div class="row"><button id="backup">Tải file sao lưu</button><button id="restoreBtn">Khôi phục từ file</button><input type="file" id="restore" accept=".json,application/json" hidden></div>
 <div class="row"><button id="export">Chép dữ liệu chi tiết</button><button id="wipe">Xóa toàn bộ dữ liệu</button></div>
@@ -236,6 +245,7 @@ tr:last-child td{border-bottom:none}
 
 <script src="vendor/vexflow-bravura.js"></script>
 <script src="vendor/Tone.js"></script>
+<script src="vendor/supabase.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -261,6 +271,8 @@ const blank=()=>({items:[],sessions:[],level:1,sound:true});
 function load(){try{D=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){D=blank()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
 load();if(D.sound===undefined)D.sound=true;
+let pushSettings=()=>{};
+function setChanged(){D.setAt=Date.now();save();pushSettings()}
 
 const med=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const sec=ms=>ms==null?'–':(ms/1000).toFixed(1).replace('.',',')+' s';
@@ -304,7 +316,7 @@ async function audioInit(){if(!D.sound||syn||!window.Tone)return;try{Tone.getCon
  const pn=new Tone.Sampler({urls,baseUrl:'samples/',release:1,onload:()=>{syn=pn}}).toDestination()}catch(e){syn=null}}
 function playNote(i){if(!D.sound||!syn)return;try{syn.triggerAttackRelease(U(L[i%7])+Math.floor(i/7),1)}catch(e){}}
 function renderSnd(){$('snd').setAttribute('aria-label','Tiếng: '+(D.sound?'bật':'tắt'));$('snd').setAttribute('aria-pressed',D.sound)}
-$('snd').onclick=()=>{D.sound=!D.sound;save();renderSnd();if(D.sound)audioInit()};
+$('snd').onclick=()=>{D.sound=!D.sound;setChanged();renderSnd();if(D.sound)audioInit()};
 renderSnd();
 
 // ---- question picking
@@ -373,7 +385,7 @@ function finish(early){if(!S)return;const s=S;S=null;
  let sugg=null;
  if(s.base){let hi=0;for(const lv of LEVELS){const g=its.filter(x=>x.lv===lv.n);const a=g.length?g.filter(x=>x.ok).length/g.length:0,m=med(g.filter(x=>x.ok).map(x=>x.rt));rec['acc'+lv.n]=a;rec['med'+lv.n]=m;if(a>=.8&&m!=null&&m<=2000)hi=lv.n}
   sugg=0;for(const lv of LEVELS){if(lv.n<=hi)continue;const a=rec['acc'+lv.n],m=rec['med'+lv.n];if(!(a>=.8&&m!=null&&m<=2000)){sugg=lv.n;break}}sugg=sugg||4;rec.suggest=sugg;D.level=sugg}
- D.sessions.push(rec);save();lastDrill=!!s.drill;lastMode=s.mode;renderRes(rec,its,prev,s.base,s.drill,s.mode)}
+ D.sessions.push(rec);save();if(s.base)setChanged();if(typeof syncAfter==='function')syncAfter();lastDrill=!!s.drill;lastMode=s.mode;renderRes(rec,its,prev,s.base,s.drill,s.mode)}
 
 function noteStats(its){const by={};for(const x of its){const k=x.c+x.i;(by[k]=by[k]||[]).push(x)}
  return Object.entries(by).map(([k,v])=>({k,c:k[0],i:+k.slice(1),n:v.length,acc:v.filter(x=>x.ok).length/v.length,m:med(v.filter(x=>x.ok).map(x=>x.rt))}))}
@@ -393,7 +405,7 @@ function renderRes(rec,its,prev,base,drill,mode){
  if(mode){h+='<div class="note"><b>Theo từng quãng</b><table><tr><th>Quãng</th><th>Đi lên</th><th>Đi xuống</th></tr>'+[2,3,4,5].map(q=>{const f=up=>{const g=its.filter(x=>x.iv===q&&x.up===up);return g.length?pct(g.filter(x=>x.ok).length/g.length)+' · '+sec(med(g.filter(x=>x.ok).map(x=>x.rt))):'–'};return`<tr><td>${q}</td><td>${f(true)}</td><td>${f(false)}</td></tr>`}).join('')+'</table></div>'}
  if(drill){const keys=[...drill.slow,...drill.anchors];h+='<div class="note"><b>Từng nốt trong buổi này</b> <span class="mut">(so với trước buổi)</span><table>'+keys.map(k=>{const now=its.filter(x=>x.c+x.i===k),before=NI().filter(x=>x.c+x.i===k&&x.s!==rec.id).slice(-20);const mn=med(now.filter(x=>x.ok).map(x=>x.rt)),mb=med(before.filter(x=>x.ok).map(x=>x.rt));return`<tr><td>${kName(k)}</td><td>${sec(mb)} → <b>${sec(mn)}</b></td><td>${now.length?pct(now.filter(x=>x.ok).length/now.length):'–'}</td></tr>`}).join('')+'</table></div>'}
  if(!base&&!mode){const ready=levelReady(D.level);if(ready&&D.level<4)h+=`<div class="note up"><b>Bạn đã đủ điều kiện lên cấp ${D.level+1}.</b><div class="row"><button id="up">Lên cấp ${D.level+1}</button></div></div>`}
- $('rNotes').innerHTML=h;const up=$('up');if(up)up.onclick=()=>{D.level++;save();show('home')};
+ $('rNotes').innerHTML=h;const up=$('up');if(up)up.onclick=()=>{D.level++;setChanged();show('home')};
  show('res')}
 let lastDrill=false;
 let lastMode=null;
@@ -433,9 +445,102 @@ $('restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const
  const seen=new Set(D.items.map(i=>i.t+':'+i.i));let n=0;for(const it of x.items){if(!seen.has(it.t+':'+it.i)){D.items.push(it);n++}}D.items.sort((a,b)=>a.t-b.t);
  const ss=new Set(D.sessions.map(s=>s.id));for(const s2 of x.sessions)if(!ss.has(s2.id))D.sessions.push(s2);D.sessions.sort((a,b)=>a.start-b.start);
  if(x.level&&!D.sessions.length)D.level=x.level;save();renderProg();$('wipeMsg').textContent='Đã khôi phục '+n+' câu.'}catch(err){$('wipeMsg').textContent='File không đúng định dạng sao lưu.'}e.target.value=''};
-$('levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.level=+b.dataset.l;save();renderProg()};
+$('levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.level=+b.dataset.l;setChanged();renderProg()};
 $('back').onclick=()=>show('home');
-let wipeArm=false;$('wipe').onclick=()=>{if(!wipeArm){wipeArm=true;$('wipeMsg').textContent='Bấm lần nữa để xóa hết lịch sử luyện.';$('wipe').textContent='Xác nhận xóa';return}wipeArm=false;D=blank();save();$('wipe').textContent='Xóa toàn bộ dữ liệu';renderProg();$('wipeMsg').textContent='Đã xóa.'};
+let wipeArm=false;$('wipe').onclick=async()=>{if(!wipeArm){wipeArm=true;$('wipeMsg').textContent=user?'Bấm lần nữa để xóa hết lịch sử luyện trên máy này và trên tài khoản. Không khôi phục được.':'Bấm lần nữa để xóa hết lịch sử luyện.';$('wipe').textContent='Xác nhận xóa';return}wipeArm=false;$('wipe').textContent='Xóa toàn bộ dữ liệu';
+ if(user&&sb){$('wipeMsg').textContent='Đang xóa trên tài khoản…';try{await wipeCloud()}catch(e){$('wipeMsg').textContent='Chưa xóa được trên tài khoản (kiểm tra mạng). Dữ liệu chưa bị xóa.';return}}
+ D=blank();if(user)D.owner=user.id;save();renderProg();$('wipeMsg').textContent='Đã xóa.'};
+
+// ---- account (Supabase, email link sign-in)
+const SB_URL='https://dvbqkwlihgrmhamjwbfd.supabase.co',SB_KEY='sb_publishable_u14Eii3A1CFdSN6RWfe5Bw_rbW7Z5MW';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fromLink=/access_token=/.test(location.hash);let sb=null,user=null,toasted=false,acctSent=null,acctMsg='',acctErr=false,acctBusy=false;
+try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}})}catch(e){sb=null}
+function toast(t){const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),3500)}
+function renderAcct(){const el=$('acct');if(!el)return;let h='';
+ if(!sb)h='<p class="mut msg">Cần kết nối mạng để đăng nhập. Bạn vẫn luyện bình thường, dữ liệu lưu trên máy này.</p>';
+ else if(user)h=`<div class="who"><span>Đã đăng nhập: <b>${esc(user.email||'')}</b></span></div><p class="msg${syncErr?' err':' mut'}" id="aSync">${esc(syncText())}</p><div class="row"><button id="aOut">Đăng xuất</button></div>`;
+ else if(!acctSent)h=`<p class="mut msg">Đăng nhập để lưu tiến độ lên mạng và dùng trên cả iPhone lẫn máy tính. Không cần mật khẩu: app gửi link đăng nhập qua email.</p><input id="aEmail" type="email" autocomplete="email" inputmode="email" placeholder="email của bạn" aria-label="Email"><div class="row"><button class="pri" id="aSend">Gửi link đăng nhập</button></div>`;
+ else h=`<p class="msg">Đã gửi link tới <b>${esc(acctSent)}</b>. Mở email và bấm link.</p><p class="mut msg">Nếu bạn dùng app đã thêm ra màn hình chính iPhone, link sẽ mở trong Safari chứ không mở trong app. Khi đó: giữ ngón tay trên link trong email, chọn <b>Sao chép liên kết</b>, rồi dán vào ô dưới.</p><input id="aLink" type="url" autocomplete="off" placeholder="dán link từ email" aria-label="Link đăng nhập từ email"><div class="row"><button class="pri" id="aUse">Đăng nhập bằng link</button><button id="aRe">Đổi email</button></div>`;
+ if(acctMsg)h+=`<p class="msg${acctErr?' err':' mut'}" role="status">${esc(acctMsg)}</p>`;
+ el.innerHTML=h;
+ const b=(id,f)=>{const x=$(id);if(x){x.onclick=f;x.disabled=acctBusy}};
+ b('aSend',sendLink);b('aUse',useLink);b('aRe',()=>{acctSent=null;acctMsg='';renderAcct()});b('aOut',async()=>{acctBusy=true;renderAcct();try{await sb.auth.signOut()}catch(e){}acctBusy=false;user=null;toasted=false;acctMsg='Đã đăng xuất. Dữ liệu trên máy này vẫn còn.';acctErr=false;renderAcct()});
+ const em=$('aEmail');if(em)em.onkeydown=e=>{if(e.key==='Enter')sendLink()};const lk=$('aLink');if(lk)lk.onkeydown=e=>{if(e.key==='Enter')useLink()}}
+function sbErr(e){const m=(e&&e.message)||'';if(/rate|security purposes|too many/i.test(m))return 'Gửi quá nhiều lần. Đợi một lúc rồi thử lại.';if(/expired|invalid/i.test(m))return 'Link đã hết hạn hoặc đã dùng rồi. Bấm "Đổi email" để gửi link mới.';if(/fetch|network/i.test(m))return 'Không kết nối được. Kiểm tra mạng rồi thử lại.';return 'Có lỗi: '+m}
+async function sendLink(){const email=($('aEmail').value||'').trim();if(!/^\S+@\S+\.\S+$/.test(email)){acctMsg='Email chưa đúng.';acctErr=true;return renderAcct()}
+ acctBusy=true;acctMsg='Đang gửi…';acctErr=false;renderAcct();
+ const{error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}}).catch(e=>({error:e}));
+ acctBusy=false;if(error){acctMsg=sbErr(error);acctErr=true}else{acctSent=email;acctMsg='';acctErr=false}renderAcct()}
+async function useLink(){const raw=($('aLink').value||'').trim();let u;try{u=new URL(raw)}catch(e){acctMsg='Đây không phải link. Hãy dán nguyên link từ email.';acctErr=true;return renderAcct()}
+ const token=u.searchParams.get('token');if(!token){acctMsg='Link không có mã đăng nhập. Hãy dán nguyên link từ email.';acctErr=true;return renderAcct()}
+ acctBusy=true;acctMsg='Đang đăng nhập…';acctErr=false;renderAcct();
+ const ty=u.searchParams.get('type')||'email';
+ let{error}=await sb.auth.verifyOtp({token_hash:token,type:ty}).catch(e=>({error:e}));
+ if(error&&ty!=='email')({error}=await sb.auth.verifyOtp({token_hash:token,type:'email'}).catch(e=>({error:e})));
+ acctBusy=false;if(error){acctMsg=sbErr(error);acctErr=true}else{acctSent=null;acctMsg=''}renderAcct()}
+// ---- cloud sync: upload local history to the signed-in account
+let syncing=false,syncErr='',syncAgain=false;
+const uid=()=>crypto.randomUUID();
+const iso=t=>t==null?null:new Date(t).toISOString();
+const sessMode=s=>s.base?'baseline':s.mode==='iv'?'interval':s.mode==='rel'?'from-prev':s.drill?'slow-notes':'practice';
+const strip=o=>{const c={...o};delete c.u;delete c.sy;return c};
+function syncText(){if(syncing)return 'Đang lưu lên tài khoản…';if(syncErr)return syncErr;
+ const ns=D.sessions.filter(s=>s.sy).length,ni=D.items.filter(x=>x.sy).length,left=D.items.filter(x=>!x.sy&&!(S&&x.s===S.id)).length;
+ if(!D.sessions.length&&!D.items.length)return 'Chưa có buổi luyện nào để lưu.';
+ return 'Đã lưu lên tài khoản: '+ns+' buổi, '+ni+' câu'+(left?' (còn '+left+' câu chưa lưu)':'')+'.'}
+function sessRow(s){return{id:s.u,mode:sessMode(s),started_at:iso(s.start),ended_at:iso(s.end),n_questions:s.n||0,accuracy:s.acc==null?null:s.acc,median_ms:s.med==null?null:Math.round(s.med),level:s.lv==null?null:s.lv,data:strip(s)}}
+function ansRow(x,su){return{id:x.u,session_id:su,kind:x.mode?'interval':'note',clef:x.c==='t'?'treble':'bass',note_or_interval:(x.i0!=null?nm(x.i0)+'>':'')+nm(x.i),answer:x.a==null?null:String(x.a),correct:!!x.ok,ms:x.rt==null?null:Math.round(x.rt),error_tag:x.err||(x.slow?'slow':null),level:x.lv==null?null:x.lv,data:strip(x)}}
+async function upsert(table,rows){for(let k=0;k<rows.length;k+=500){const{error}=await sb.from(table).upsert(rows.slice(k,k+500),{onConflict:'id',ignoreDuplicates:true});if(error)throw error}}
+async function syncUp(){if(!sb||!user)return;if(syncing){syncAgain=true;return}
+ if(D.owner&&D.owner!==user.id){syncErr='Dữ liệu trên máy này thuộc tài khoản khác nên chưa được lưu. Đăng xuất rồi đăng nhập đúng tài khoản.';return renderAcct()}
+ syncing=true;syncErr='';renderAcct();
+ try{
+  D.owner=user.id;D.orph=D.orph||{};
+  const live=S?S.id:null,byId=new Map(D.sessions.map(s=>[s.id,s]));
+  for(const s of D.sessions)if(!s.u)s.u=uid();
+  const items=D.items.filter(x=>!x.sy&&x.s!==live);
+  for(const x of items)if(!x.u)x.u=uid();
+  // answers whose session never finished get a stand-in session row
+  const orphRows=[];for(const sid of new Set(items.map(x=>x.s))){if(byId.has(sid))continue;if(!D.orph[sid])D.orph[sid]=uid();const g=items.filter(x=>x.s===sid);orphRows.push({id:D.orph[sid],mode:'unfinished',started_at:iso(g[0].t),n_questions:g.length,data:{id:sid,orphan:1}})}
+  save();
+  const ss=D.sessions.filter(s=>!s.sy);
+  await upsert('sessions',[...ss.map(sessRow),...orphRows]);
+  for(const s of ss)s.sy=1;save();
+  const su=x=>(byId.get(x.s)||{}).u||D.orph[x.s];
+  await upsert('answers',items.map(x=>ansRow(x,su(x))));
+  for(const x of items)x.sy=1;save();
+ }catch(e){syncErr='Chưa lưu được lên tài khoản ('+(/fetch|network/i.test((e&&e.message)||'')?'không có mạng':(e&&e.message)||'lỗi')+'). App sẽ thử lại lần sau.'}
+ syncing=false;renderAcct();if(syncAgain){syncAgain=false;syncUp()}}
+addEventListener('online',()=>{if(user)syncUp()});
+// ---- step 3: pull from the account, keep settings in step, sync after each session
+async function fetchAll(table,since){const out=[];for(let from=0;;from+=1000){let q=sb.from(table).select('id,created_at,data').order('created_at',{ascending:true}).range(from,from+999);if(since)q=q.gte('created_at',since);const{data,error}=await q;if(error)throw error;out.push(...data);if(data.length<1000)break}return out}
+let pulling=false;
+async function syncDown(){if(!sb||!user||pulling)return;if(D.owner&&D.owner!==user.id)return;pulling=true;
+ try{const since=D.pullAt?new Date(Date.parse(D.pullAt)-5*60000).toISOString():null;
+  const[rs,ra]=await Promise.all([fetchAll('sessions',since),fetchAll('answers',since)]);
+  const haveS=new Set(D.sessions.map(x=>x.u)),haveSid=new Set(D.sessions.map(x=>x.id)),haveI=new Set(D.items.map(x=>x.u)),haveK=new Set(D.items.map(x=>x.t+':'+x.s+':'+x.i));
+  let ns=0,ni=0,max=D.pullAt||'';
+  for(const r of rs){if(r.created_at>max)max=r.created_at;const d=r.data;if(!d||d.orphan||haveS.has(r.id)||haveSid.has(d.id))continue;D.sessions.push({...d,u:r.id,sy:1});ns++}
+  for(const r of ra){if(r.created_at>max)max=r.created_at;const d=r.data;if(!d||haveI.has(r.id)||haveK.has(d.t+':'+d.s+':'+d.i))continue;D.items.push({...d,u:r.id,sy:1});ni++}
+  if(ns)D.sessions.sort((a,b)=>a.start-b.start);if(ni){D.items.sort((a,b)=>a.t-b.t);if(D.items.length>5000)D.items=D.items.slice(-5000)}
+  if(max)D.pullAt=max;
+  const{data:st}=await sb.from('settings').select('level,sound_on,updated_at').maybeSingle();
+  if(st){const t=Date.parse(st.updated_at);if(!D.setAt||t>D.setAt){if(st.level>=1&&st.level<=LEVELS.length)D.level=st.level;D.sound=!!st.sound_on;D.setAt=t;renderSnd()}else if(D.setAt>t)pushSettings()}else if(D.setAt||D.sessions.length)pushSettings();
+  save();
+  if(ns||ni||st){if($('home').classList.contains('on'))renderHome();if($('prog').classList.contains('on'))renderProg()}
+ }catch(e){}
+ pulling=false;renderAcct()}
+pushSettings=async()=>{if(!sb||!user||(D.owner&&D.owner!==user.id))return;try{await sb.from('settings').upsert({user_id:user.id,level:D.level,sound_on:!!D.sound,updated_at:iso(D.setAt||Date.now())},{onConflict:'user_id'})}catch(e){}};
+function syncAfter(){if(user)syncUp()}
+async function wipeCloud(){for(const t of ['answers','sessions','settings']){const{error}=await sb.from(t).delete().eq('user_id',user.id);if(error)throw error}}
+async function syncAll(){await syncUp();await syncDown()}
+let lastPull=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user&&Date.now()-lastPull>60000){lastPull=Date.now();syncAll()}});
+
+if(sb){sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;
+ if(user&&!was&&!toasted&&(ev==='SIGNED_IN'||fromLink)){toasted=true;acctSent=null;acctMsg='';const em=user.email||'';setTimeout(()=>toast('Đã đăng nhập: '+em),0)}
+ setTimeout(()=>{renderAcct();if(user&&!was){lastPull=Date.now();syncAll()}},0)})}
+renderAcct();
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
