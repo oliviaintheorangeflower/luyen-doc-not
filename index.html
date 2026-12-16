@@ -567,6 +567,7 @@ function start(base,drill,mode){
  const cb=mode==='ch'&&!D.sessions.some(x=>x.mode==='ch');
  S={id:Date.now(),start:Date.now(),base,cb,drill:drill||null,mode:mode||null,plan,n:0,items:[],weak:base?[]:weakSet(D.level),wiv:mode&&mode!=='ch'?weakIv(mode):[],wch:mode==='ch'&&!cb?weakCh():[]};Q=null;setPad(mode);
  $('pInfo').textContent=mode==='ch'?(cb?tr('play.infoChBase'):tr('play.infoCh')+(S.wch.length?tr('play.extra',{list:S.wch.join(', ')}):'')):mode==='iv'?tr('play.infoIv')+wivTxt():mode==='rel'?tr('play.infoRel')+wivTxt():drill?(tr('play.infoDrill',{notes:drill.slow.map(kName).join(', ')})+(drill.anchors.length?tr('play.infoAnchors',{notes:drill.anchors.map(kName).join(', ')}):'')):base?tr('play.infoBase'):tr('play.infoLevel',{n:D.level,name:LEVELS[D.level-1].name});
+ track('session_start',{mode:aMode(S),level:mode==='ch'?null:D.level,is_baseline:!!(base||cb)});
  show('play');$('fb').textContent='';$('fb').className='fb';pStats();tick();pick()}
 function pStats(){if(!S)return;const its=S.items;let r=0;for(let k=its.length-1;k>=0&&its[k].ok;k--)r++;$('pOk').textContent=its.length?tr('play.correct',{n:its.filter(x=>x.ok).length}):'';$('pRun').innerHTML=r>=3?FLAME+tr('play.run',{n:r}):''}
 function tick(){if(!S)return;const cnt=S.base||S.cb,f=cnt?S.n/BASE_N:(Date.now()-S.start)/(S.drill||S.mode?DRILL_MS:SESSION_MS);$('pBar').style.width=Math.min(100,f*100)+'%';const left=Math.max(0,Math.ceil(((S.drill||S.mode?DRILL_MS:SESSION_MS)-(Date.now()-S.start))/1000)),tt=cnt?S.n+'/'+BASE_N:Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if($('pTime').textContent!==tt)$('pTime').textContent=tt;if(!cnt&&f>=1)return finish();if(S)requestAnimationFrame(tick)}
@@ -584,6 +585,7 @@ function answer(l,btn){if(!S||!Q||lock)return;const rt=performance.now()-Q.t0,iv
 $('stop').onclick=()=>finish(true);
 
 function finish(early){if(!S)return;const s=S;S=null;
+ {const ok=s.items.filter(x=>x.ok),mm=med(ok.map(x=>x.rt));track('session_end',{mode:aMode(s),level:s.mode==='ch'||s.base?null:D.level,is_baseline:!!(s.base||s.cb),stopped_early:!!early,n_questions:s.items.length,accuracy:s.items.length?Math.round(ok.length/s.items.length*100)/100:null,median_ms:mm==null?null:Math.round(mm),duration_s:Math.round((Date.now()-s.start)/1000)})}
  if(!s.items.length){show('home');return}
  const its=s.items,acc=its.filter(x=>x.ok).length/its.length,m=med(its.filter(x=>x.ok).map(x=>x.rt));
  const prev=s.mode==='ch'?[...D.sessions].reverse().find(x=>x.mode==='ch'):[...D.sessions].reverse().find(x=>!x.base&&x.lv===D.level&&!!x.drill===!!s.drill&&(x.mode||null)===s.mode);
@@ -782,6 +784,30 @@ if(sb){sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?sess
  if(user&&!was&&!toasted&&(ev==='SIGNED_IN'||fromLink)){toasted=true;setSent(null);acctMsg='';const em=user.email||'';setTimeout(()=>toast(tr('acct.toastIn',{email:em})),0)}
  setTimeout(()=>{renderAcct();if(user&&!was){lastPull=Date.now();syncAll()}},0)})}
 renderAcct();
+
+// ---- analytics (PostHog, anonymous; see README "Số liệu sử dụng")
+// Only behaviour events, never email or account id. Events wait in localStorage when offline.
+const PH_KEY='',PH_URL='https://eu.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v15';
+let aid=null,aFirst=false,aQ=[],aBusy=false,aLast=Date.now();
+try{aid=localStorage.getItem(AID_KEY);aQ=JSON.parse(localStorage.getItem(AQ_KEY))||[]}catch(e){}
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+if(!aid){aid=uuid();aFirst=!D.sessions.length;try{localStorage.setItem(AID_KEY,aid)}catch(e){}}
+const aPlat=()=>{const u=navigator.userAgent;return/iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Mac/.test(u)?'mac':/Win/.test(u)?'windows':'other'};
+const aStandalone=()=>!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+function aSave(){try{localStorage.setItem(AQ_KEY,JSON.stringify(aQ))}catch(e){}}
+function track(name,props){try{
+ aQ.push({event:name,uuid:uuid(),timestamp:new Date().toISOString(),properties:{distinct_id:aid,$process_person_profile:false,$lib:'clefinitely',app_version:APP_VER,lang:LANG,platform:aPlat(),standalone:aStandalone(),signed_in:!!user,online:navigator.onLine,...props}});
+ if(aQ.length>500)aQ=aQ.slice(-500);aSave();aLast=Date.now();aFlush()}catch(e){}}
+async function aFlush(){if(!PH_KEY||aBusy||!aQ.length||!navigator.onLine)return;aBusy=true;const batch=aQ.slice(0,50);
+ try{const r=await fetch(PH_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:PH_KEY,batch})});
+  if(r.ok){const ids=new Set(batch.map(e=>e.uuid));aQ=aQ.filter(e=>!ids.has(e.uuid));aSave();aBusy=false;if(aQ.length)setTimeout(aFlush,500);return}}catch(e){}
+ aBusy=false}
+function aBeacon(){if(!PH_KEY||!aQ.length||!navigator.sendBeacon)return;const batch=aQ.slice(0,50);
+ try{if(navigator.sendBeacon(PH_URL,new Blob([JSON.stringify({api_key:PH_KEY,batch})],{type:'text/plain'}))){const ids=new Set(batch.map(e=>e.uuid));aQ=aQ.filter(e=>!ids.has(e.uuid));aSave()}}catch(e){}}
+const aMode=s=>s.mode==='ch'?'chord':s.mode==='iv'?'interval':s.mode==='rel'?'interval_from_note':s.drill?'slow_notes':'notes';
+window.addEventListener('online',aFlush);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')aBeacon();else{if(Date.now()-aLast>30*60*1000)track('app_open',{first_open:false,resumed:true});else aFlush()}});
+setTimeout(()=>track('app_open',{first_open:aFirst,resumed:false}),1500);
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
