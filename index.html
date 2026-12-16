@@ -271,6 +271,8 @@ const blank=()=>({items:[],sessions:[],level:1,sound:true});
 function load(){try{D=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){D=blank()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
 load();if(D.sound===undefined)D.sound=true;
+let pushSettings=()=>{};
+function setChanged(){D.setAt=Date.now();save();pushSettings()}
 
 const med=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const sec=ms=>ms==null?'–':(ms/1000).toFixed(1).replace('.',',')+' s';
@@ -314,7 +316,7 @@ async function audioInit(){if(!D.sound||syn||!window.Tone)return;try{Tone.getCon
  const pn=new Tone.Sampler({urls,baseUrl:'samples/',release:1,onload:()=>{syn=pn}}).toDestination()}catch(e){syn=null}}
 function playNote(i){if(!D.sound||!syn)return;try{syn.triggerAttackRelease(U(L[i%7])+Math.floor(i/7),1)}catch(e){}}
 function renderSnd(){$('snd').setAttribute('aria-label','Tiếng: '+(D.sound?'bật':'tắt'));$('snd').setAttribute('aria-pressed',D.sound)}
-$('snd').onclick=()=>{D.sound=!D.sound;save();renderSnd();if(D.sound)audioInit()};
+$('snd').onclick=()=>{D.sound=!D.sound;setChanged();renderSnd();if(D.sound)audioInit()};
 renderSnd();
 
 // ---- question picking
@@ -383,7 +385,7 @@ function finish(early){if(!S)return;const s=S;S=null;
  let sugg=null;
  if(s.base){let hi=0;for(const lv of LEVELS){const g=its.filter(x=>x.lv===lv.n);const a=g.length?g.filter(x=>x.ok).length/g.length:0,m=med(g.filter(x=>x.ok).map(x=>x.rt));rec['acc'+lv.n]=a;rec['med'+lv.n]=m;if(a>=.8&&m!=null&&m<=2000)hi=lv.n}
   sugg=0;for(const lv of LEVELS){if(lv.n<=hi)continue;const a=rec['acc'+lv.n],m=rec['med'+lv.n];if(!(a>=.8&&m!=null&&m<=2000)){sugg=lv.n;break}}sugg=sugg||4;rec.suggest=sugg;D.level=sugg}
- D.sessions.push(rec);save();lastDrill=!!s.drill;lastMode=s.mode;renderRes(rec,its,prev,s.base,s.drill,s.mode)}
+ D.sessions.push(rec);save();if(s.base)setChanged();if(typeof syncAfter==='function')syncAfter();lastDrill=!!s.drill;lastMode=s.mode;renderRes(rec,its,prev,s.base,s.drill,s.mode)}
 
 function noteStats(its){const by={};for(const x of its){const k=x.c+x.i;(by[k]=by[k]||[]).push(x)}
  return Object.entries(by).map(([k,v])=>({k,c:k[0],i:+k.slice(1),n:v.length,acc:v.filter(x=>x.ok).length/v.length,m:med(v.filter(x=>x.ok).map(x=>x.rt))}))}
@@ -403,7 +405,7 @@ function renderRes(rec,its,prev,base,drill,mode){
  if(mode){h+='<div class="note"><b>Theo từng quãng</b><table><tr><th>Quãng</th><th>Đi lên</th><th>Đi xuống</th></tr>'+[2,3,4,5].map(q=>{const f=up=>{const g=its.filter(x=>x.iv===q&&x.up===up);return g.length?pct(g.filter(x=>x.ok).length/g.length)+' · '+sec(med(g.filter(x=>x.ok).map(x=>x.rt))):'–'};return`<tr><td>${q}</td><td>${f(true)}</td><td>${f(false)}</td></tr>`}).join('')+'</table></div>'}
  if(drill){const keys=[...drill.slow,...drill.anchors];h+='<div class="note"><b>Từng nốt trong buổi này</b> <span class="mut">(so với trước buổi)</span><table>'+keys.map(k=>{const now=its.filter(x=>x.c+x.i===k),before=NI().filter(x=>x.c+x.i===k&&x.s!==rec.id).slice(-20);const mn=med(now.filter(x=>x.ok).map(x=>x.rt)),mb=med(before.filter(x=>x.ok).map(x=>x.rt));return`<tr><td>${kName(k)}</td><td>${sec(mb)} → <b>${sec(mn)}</b></td><td>${now.length?pct(now.filter(x=>x.ok).length/now.length):'–'}</td></tr>`}).join('')+'</table></div>'}
  if(!base&&!mode){const ready=levelReady(D.level);if(ready&&D.level<4)h+=`<div class="note up"><b>Bạn đã đủ điều kiện lên cấp ${D.level+1}.</b><div class="row"><button id="up">Lên cấp ${D.level+1}</button></div></div>`}
- $('rNotes').innerHTML=h;const up=$('up');if(up)up.onclick=()=>{D.level++;save();show('home')};
+ $('rNotes').innerHTML=h;const up=$('up');if(up)up.onclick=()=>{D.level++;setChanged();show('home')};
  show('res')}
 let lastDrill=false;
 let lastMode=null;
@@ -443,9 +445,11 @@ $('restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const
  const seen=new Set(D.items.map(i=>i.t+':'+i.i));let n=0;for(const it of x.items){if(!seen.has(it.t+':'+it.i)){D.items.push(it);n++}}D.items.sort((a,b)=>a.t-b.t);
  const ss=new Set(D.sessions.map(s=>s.id));for(const s2 of x.sessions)if(!ss.has(s2.id))D.sessions.push(s2);D.sessions.sort((a,b)=>a.start-b.start);
  if(x.level&&!D.sessions.length)D.level=x.level;save();renderProg();$('wipeMsg').textContent='Đã khôi phục '+n+' câu.'}catch(err){$('wipeMsg').textContent='File không đúng định dạng sao lưu.'}e.target.value=''};
-$('levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.level=+b.dataset.l;save();renderProg()};
+$('levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.level=+b.dataset.l;setChanged();renderProg()};
 $('back').onclick=()=>show('home');
-let wipeArm=false;$('wipe').onclick=()=>{if(!wipeArm){wipeArm=true;$('wipeMsg').textContent='Bấm lần nữa để xóa hết lịch sử luyện.';$('wipe').textContent='Xác nhận xóa';return}wipeArm=false;D=blank();save();$('wipe').textContent='Xóa toàn bộ dữ liệu';renderProg();$('wipeMsg').textContent='Đã xóa.'};
+let wipeArm=false;$('wipe').onclick=async()=>{if(!wipeArm){wipeArm=true;$('wipeMsg').textContent=user?'Bấm lần nữa để xóa hết lịch sử luyện trên máy này và trên tài khoản. Không khôi phục được.':'Bấm lần nữa để xóa hết lịch sử luyện.';$('wipe').textContent='Xác nhận xóa';return}wipeArm=false;$('wipe').textContent='Xóa toàn bộ dữ liệu';
+ if(user&&sb){$('wipeMsg').textContent='Đang xóa trên tài khoản…';try{await wipeCloud()}catch(e){$('wipeMsg').textContent='Chưa xóa được trên tài khoản (kiểm tra mạng). Dữ liệu chưa bị xóa.';return}}
+ D=blank();if(user)D.owner=user.id;save();renderProg();$('wipeMsg').textContent='Đã xóa.'};
 
 // ---- account (Supabase, email link sign-in)
 const SB_URL='https://dvbqkwlihgrmhamjwbfd.supabase.co',SB_KEY='sb_publishable_u14Eii3A1CFdSN6RWfe5Bw_rbW7Z5MW';
@@ -509,9 +513,33 @@ async function syncUp(){if(!sb||!user)return;if(syncing){syncAgain=true;return}
  }catch(e){syncErr='Chưa lưu được lên tài khoản ('+(/fetch|network/i.test((e&&e.message)||'')?'không có mạng':(e&&e.message)||'lỗi')+'). App sẽ thử lại lần sau.'}
  syncing=false;renderAcct();if(syncAgain){syncAgain=false;syncUp()}}
 addEventListener('online',()=>{if(user)syncUp()});
+// ---- step 3: pull from the account, keep settings in step, sync after each session
+async function fetchAll(table,since){const out=[];for(let from=0;;from+=1000){let q=sb.from(table).select('id,created_at,data').order('created_at',{ascending:true}).range(from,from+999);if(since)q=q.gte('created_at',since);const{data,error}=await q;if(error)throw error;out.push(...data);if(data.length<1000)break}return out}
+let pulling=false;
+async function syncDown(){if(!sb||!user||pulling)return;if(D.owner&&D.owner!==user.id)return;pulling=true;
+ try{const since=D.pullAt?new Date(Date.parse(D.pullAt)-5*60000).toISOString():null;
+  const[rs,ra]=await Promise.all([fetchAll('sessions',since),fetchAll('answers',since)]);
+  const haveS=new Set(D.sessions.map(x=>x.u)),haveSid=new Set(D.sessions.map(x=>x.id)),haveI=new Set(D.items.map(x=>x.u)),haveK=new Set(D.items.map(x=>x.t+':'+x.s+':'+x.i));
+  let ns=0,ni=0,max=D.pullAt||'';
+  for(const r of rs){if(r.created_at>max)max=r.created_at;const d=r.data;if(!d||d.orphan||haveS.has(r.id)||haveSid.has(d.id))continue;D.sessions.push({...d,u:r.id,sy:1});ns++}
+  for(const r of ra){if(r.created_at>max)max=r.created_at;const d=r.data;if(!d||haveI.has(r.id)||haveK.has(d.t+':'+d.s+':'+d.i))continue;D.items.push({...d,u:r.id,sy:1});ni++}
+  if(ns)D.sessions.sort((a,b)=>a.start-b.start);if(ni){D.items.sort((a,b)=>a.t-b.t);if(D.items.length>5000)D.items=D.items.slice(-5000)}
+  if(max)D.pullAt=max;
+  const{data:st}=await sb.from('settings').select('level,sound_on,updated_at').maybeSingle();
+  if(st){const t=Date.parse(st.updated_at);if(!D.setAt||t>D.setAt){if(st.level>=1&&st.level<=LEVELS.length)D.level=st.level;D.sound=!!st.sound_on;D.setAt=t;renderSnd()}else if(D.setAt>t)pushSettings()}else if(D.setAt||D.sessions.length)pushSettings();
+  save();
+  if(ns||ni||st){if($('home').classList.contains('on'))renderHome();if($('prog').classList.contains('on'))renderProg()}
+ }catch(e){}
+ pulling=false;renderAcct()}
+pushSettings=async()=>{if(!sb||!user||(D.owner&&D.owner!==user.id))return;try{await sb.from('settings').upsert({user_id:user.id,level:D.level,sound_on:!!D.sound,updated_at:iso(D.setAt||Date.now())},{onConflict:'user_id'})}catch(e){}};
+function syncAfter(){if(user)syncUp()}
+async function wipeCloud(){for(const t of ['answers','sessions','settings']){const{error}=await sb.from(t).delete().eq('user_id',user.id);if(error)throw error}}
+async function syncAll(){await syncUp();await syncDown()}
+let lastPull=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user&&Date.now()-lastPull>60000){lastPull=Date.now();syncAll()}});
+
 if(sb){sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;
  if(user&&!was&&!toasted&&(ev==='SIGNED_IN'||fromLink)){toasted=true;acctSent=null;acctMsg='';const em=user.email||'';setTimeout(()=>toast('Đã đăng nhập: '+em),0)}
- setTimeout(()=>{renderAcct();if(user&&!was)syncUp()},0)})}
+ setTimeout(()=>{renderAcct();if(user&&!was){lastPull=Date.now();syncAll()}},0)})}
 renderAcct();
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
