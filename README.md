@@ -20,4 +20,5 @@ App gửi vài event ẩn danh lên PostHog (máy chủ US, đã bật bỏ IP) 
 - Gửi bằng `track('ten_event',{...})`. Event vào hàng đợi `docnot.evq` trong localStorage (tối đa 500), gửi lô 50 cái khi online, khi mở app và khi app chuyển xuống nền. Mỗi event có `uuid` nên gửi lại không bị đếm đôi.
 - Mã người dùng là `docnot.aid`, ngẫu nhiên, không gắn với email hay tài khoản. Không gửi email, id tài khoản hay nội dung trả lời.
 - `PH_KEY` là project token công khai (chỉ ghi được). Để rỗng thì app chỉ xếp hàng, không gửi gì.
-- Event hiện có: `app_open`, `session_start`, `session_end`.
+- Event hiện có: `app_open`, `screen_view`, `progress_tab`, `session_start`, `session_end`, `session_abandon` (rời app giữa phiên; nếu quay lại làm tiếp vẫn có `session_end`), `level_up`, `setting_change`, `signin_start` / `signin_success` / `signin_fail` / `sign_out`, `backup_export`, `backup_import`, `data_copy`, `data_wipe`, `stats_on`, `app_error` (tối đa 5 lần mỗi lần mở, email bị che).
+- Nút tắt ở màn Tài khoản và sao lưu, lưu ở `docnot.statsOff` (riêng từng máy). Tắt là xoá hàng đợi và ngừng gửi.
