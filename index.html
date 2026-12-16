@@ -361,7 +361,7 @@ const STR={vi:{
 en:{
  'a.sound':'Sound','a.soundOn':'Sound: on','a.soundOff':'Sound: off','a.stop':'Stop','a.back':'Back','a.lang':'Tiếng Việt','loading':'Loading…',
  'home.tagline':'A few minutes a day, until you can name any note at a glance.','home.firstInfo':'First time: 20 quick questions so the app knows where you are.',
- 'home.welcome':'Welcome!','home.goalLbl':'Today’s goal','home.practice5':'Practice 5 min','home.startBase':'Start placement test',
+ 'home.welcome':'Welcome!','home.goalLbl':'Today’s goal','home.practise5':'Practice 5 min','home.startBase':'Start placement test',
  'home.goalDone':'Goal reached, nice work!','home.goalLeft':p=>p.n==1?'1 more minute':p.n+' more minutes','home.streak':p=>p.n==1?'1-day streak':p.n+'-day streak',
  'home.step1':'20 quick questions, about 2 minutes','home.step2':'Look at the note, tap its letter C–B','home.step3':'The app suggests the right level for you',
  'home.shortLbl':'3-minute drills','home.drillSub':'{notes} are your slowest',
@@ -429,6 +429,8 @@ en:{
  'prog.byChSub':'· last 20 tries, slowest first','sk.chRoot':'Root position','sk.chMaj':'Major (C F G)','sk.chMin':'Minor (Dm Em Am)'
 }};
 const LOCALE={vi:'vi-VN',en:'en-US'};
+// guard: every language must use exactly the keys of STR.vi (a renamed key silently falls back to Vietnamese)
+for(const lg in STR)if(lg!=='vi'){const miss=Object.keys(STR.vi).filter(k=>!(k in STR[lg])),extra=Object.keys(STR[lg]).filter(k=>!(k in STR.vi));if(miss.length||extra.length)console.warn('i18n '+lg+': missing',miss,'unknown',extra)}
 // first visit: follow the device language (Vietnamese device → vi, anything else → en); the VI/EN button on Home overrides it
 const autoLang=()=>{try{return (navigator.languages||[navigator.language||'']).some(l=>/^vi\b/i.test(l))?'vi':'en'}catch(e){return 'vi'}};
 let LANG=autoLang();
@@ -794,7 +796,7 @@ renderAcct();
 
 // ---- analytics (PostHog, anonymous; see README "Số liệu sử dụng")
 // Only behaviour events, never email or account id. Events wait in localStorage when offline.
-const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v16';
+const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v17';
 let aid=null,aFirst=false,aQ=[],aBusy=false,aLast=Date.now(),aOff=false,aErrN=0,aFly=new Set();const AOFF_KEY='docnot.statsOff';
 try{aOff=localStorage.getItem(AOFF_KEY)==='1'}catch(e){}
 try{aid=localStorage.getItem(AID_KEY);aQ=JSON.parse(localStorage.getItem(AQ_KEY))||[]}catch(e){}
