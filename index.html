@@ -75,10 +75,19 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .pill.fire{background:var(--d1);color:var(--d3)}.pill.ok{background:var(--f1);color:var(--f3)}.pill.pu{background:var(--b1);color:var(--b3)}
 .pill:empty{display:none}
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.goal{flex-direction:row;align-items:center;gap:16px}
 .goal svg{flex:none}.goal .ring{stroke:var(--acc);transition:stroke-dasharray .4s}.goal .rbg{stroke:var(--accs)}.goal text{fill:var(--ink);font:900 18px Nunito,ui-rounded,sans-serif}
 .goal b{display:block;font-size:19px;font-weight:800}
-.modes{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.hero{display:flex;flex-direction:column;gap:16px}.hero.card{padding:20px;border-radius:26px}.hero.card .big{margin-bottom:6px}
+.goal{display:flex;flex-direction:row;align-items:center;gap:16px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}.modes .lbl{grid-column:1/-1}
+.modes .mode{flex-direction:column;align-items:flex-start;gap:8px;min-height:104px;padding:14px;border-radius:18px}
+.modes .mode .ic{width:40px;height:40px;border-radius:12px}.modes .mode .tx b{font-size:17px;line-height:1.2}.modes .mode .tx small{font-size:13px}
+.sheet{border:none;border-radius:24px;padding:16px;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-sizing:border-box}
+.sheet::backdrop{background:rgba(46,37,32,.55)}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.srow{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin-top:8px;text-align:left;font-size:17px}
+.srow svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.srow span{flex:1}.srow b{font-weight:800;color:var(--acci)}
 .mode{display:flex;align-items:center;gap:14px;text-align:left;min-height:72px;padding:12px 16px;border-radius:18px;color:var(--ink)}
 .mode .ic{width:44px;height:44px;border-radius:14px;background:var(--card);display:flex;align-items:center;justify-content:center;flex:none}
 .mode .ic svg{width:24px;height:24px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -86,7 +95,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mode.m-d{background:var(--d1);border-color:var(--d2)}.mode.m-d svg{stroke:var(--d3)}.mode.m-d small{color:var(--d3)}
 .mode.m-g{background:var(--g1);border-color:var(--g2)}.mode.m-g svg{stroke:var(--g3)}.mode.m-g small{color:var(--g3)}
 .mode.m-a{background:var(--a1);border-color:var(--a2)}.mode.m-a svg{stroke:var(--a3)}.mode.m-a small{color:var(--a3)}
-.mode.m-h{background:var(--c1);border-color:var(--c2)}.mode.m-h svg{stroke:var(--c3)}.mode.m-h small{color:var(--c3)}
+.mode.m-h{background:var(--b1);border-color:var(--b2)}.mode.m-h svg{stroke:var(--b3)}.mode.m-h small{color:var(--b3)}
 .steps{gap:14px}.steps div{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700}
 .steps span{width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:900}
 .steps div:nth-child(1) span{background:var(--a1);color:var(--a3)}.steps div:nth-child(2) span{background:var(--f1);color:var(--f3)}.steps div:nth-child(3) span{background:var(--d1);color:var(--d3)}
@@ -168,7 +177,7 @@ tr:last-child td{border-bottom:none}
 .ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ptabs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:18px;border:3px solid transparent;border-bottom-width:6px;text-align:left;min-height:0}
 .ptabs button span{font-size:14px;font-weight:900}.ptabs button b{font:900 26px/1.1 Nunito,ui-rounded,sans-serif}.ptabs button small{font-size:13px;font-weight:700}
-.ptabs .tN{background:var(--f1);color:var(--f3)}.ptabs .tQ{background:var(--g1);color:var(--g3)}.ptabs .tH{background:var(--c1);color:var(--c3)}
+.ptabs .tN{background:var(--f1);color:var(--f3)}.ptabs .tQ{background:var(--g1);color:var(--g3)}.ptabs .tH{background:var(--b1);color:var(--b3)}
 .ptabs button[aria-selected=true]{border-color:var(--acc)}
 .tabp{display:flex;flex-direction:column}
 #toData{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:14px;font-size:15px;font-weight:800}#toData svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
@@ -197,7 +206,7 @@ tr:last-child td{border-bottom:none}
  #home .hgrid.first{grid-template-columns:minmax(0,560px);justify-content:center}
  h1{font-size:52px}
  .big{min-height:104px;font-size:28px}
- .mode{min-height:96px;padding:16px 20px;border-radius:22px}.mode .tx b{font-size:21px}.mode .tx small{font-size:16px}.mode .ic{width:56px;height:56px}
+ .modes .mode{min-height:128px;padding:18px}.modes .mode .tx b{font-size:20px}.modes .mode .tx small{font-size:15px}.modes .mode .ic{width:48px;height:48px}
  #play{max-width:800px}
  .paper{padding:20px}
  .letters{gap:12px}.letters button{min-height:92px;font-size:32px}
@@ -214,14 +223,16 @@ tr:last-child td{border-bottom:none}
 <body>
 
 <section class="scr" id="home">
-<div class="top"><span class="pill fire" id="streak"></span><span style="flex:1"></span><button class="ib" id="lang" style="font-size:14px;font-weight:900" aria-label="English"></button><button class="ib" id="snd" aria-pressed="true" aria-label="Tiếng" data-i18n-aria="a.sound"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="ib" id="share" aria-label="Chia sẻ app" data-i18n-aria="a.share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button><button class="ib" id="toProg" aria-label="Tiến độ" data-i18n-aria="prog.title"><svg viewBox="0 0 24 24"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg></button></div>
+<div class="top"><span class="pill fire" id="streak"></span><span style="flex:1"></span><button class="ib" id="toProg" aria-label="Tiến độ" data-i18n-aria="prog.title"><svg viewBox="0 0 24 24"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg></button><button class="ib" id="setBtn" aria-label="Cài đặt" data-i18n-aria="a.settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button></div>
 <div class="hgrid" id="hgrid">
 <div style="display:flex;flex-direction:column;gap:18px">
 <div class="doodle" id="doodle" hidden><svg width="300" height="150" viewBox="0 0 300 150" aria-hidden="true"><circle cx="150" cy="75" r="72" fill="var(--accs)"/><g stroke="var(--b2)" stroke-width="2"><line x1="40" y1="50" x2="260" y2="50"/><line x1="40" y1="64" x2="260" y2="64"/><line x1="40" y1="78" x2="260" y2="78"/><line x1="40" y1="92" x2="260" y2="92"/><line x1="40" y1="106" x2="260" y2="106"/></g><ellipse cx="100" cy="99" rx="9" ry="6.6" transform="rotate(-20 100 99)" fill="#F28B8B"/><ellipse cx="140" cy="85" rx="9" ry="6.6" transform="rotate(-20 140 85)" fill="#F5B67A"/><ellipse cx="180" cy="71" rx="9" ry="6.6" transform="rotate(-20 180 71)" fill="#7FD0C9"/><ellipse cx="220" cy="57" rx="9" ry="6.6" transform="rotate(-20 220 57)" fill="var(--acc)"/></svg></div>
 <div id="hHead" style="display:flex;flex-direction:column;gap:4px"><h1 id="hTitle">Clefinitely</h1><p class="mut" id="hInfo">Mỗi ngày vài phút, nhìn nốt là gọi được tên.</p></div>
-<div class="card goal" id="goal"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle class="rbg" cx="36" cy="36" r="30" fill="none" stroke-width="10"/><circle class="ring" id="gRing" cx="36" cy="36" r="30" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 189" transform="rotate(-90 36 36)"/><text id="gTxt" x="36" y="42" text-anchor="middle">0/5</text></svg><div><div class="lbl" data-i18n="home.goalLbl">Mục tiêu hôm nay</div><b id="gMsg">Luyện 5 phút</b><span class="mut" id="hLevel">Cấp 1</span></div></div>
+<div class="hero" id="hero">
+<div class="goal" id="goal"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle class="rbg" cx="36" cy="36" r="30" fill="none" stroke-width="10"/><circle class="ring" id="gRing" cx="36" cy="36" r="30" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 189" transform="rotate(-90 36 36)"/><text id="gTxt" x="36" y="42" text-anchor="middle">0/5</text></svg><div><div class="lbl" data-i18n="home.goalLbl">Mục tiêu hôm nay</div><b id="gMsg">Luyện 5 phút</b><span class="mut" id="hLevel">Cấp 1</span></div></div>
 <div class="card steps" id="steps" hidden><div><span>1</span><i data-i18n="home.step1">20 câu ngắn, khoảng 2 phút</i></div><div><span>2</span><i data-i18n="home.step2">Nhìn nốt, bấm chữ C–B</i></div><div><span>3</span><i data-i18n="home.step3">App đề xuất cấp hợp với bạn</i></div></div>
 <button class="big" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><span id="goTxt">Luyện 5 phút</span></button>
+</div>
 </div>
 <div class="modes" id="modes">
 <div class="lbl" data-i18n="home.shortLbl">Bài ngắn 3 phút</div>
@@ -231,6 +242,13 @@ tr:last-child td{border-bottom:none}
 <button class="mode m-h" id="chBtn"><span class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="18" rx="3.4" ry="2.4"/><ellipse cx="12" cy="12" rx="3.4" ry="2.4"/><ellipse cx="12" cy="6" rx="3.4" ry="2.4"/></svg></span><span class="tx"><b data-i18n="mode.ch">Nhận hợp âm</b><small id="chTxt">Bước 1 · thế gốc</small></span></button>
 </div>
 </div>
+<dialog id="setDlg" class="sheet" aria-labelledby="setTtl">
+<div class="shead"><h3 id="setTtl" data-i18n="set.title">Cài đặt</h3><button class="ib" id="setClose" aria-label="Đóng" data-i18n-aria="a.close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<button class="srow" id="snd" aria-pressed="true"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><span data-i18n="set.sound">Âm thanh</span><b id="sndVal"></b></button>
+<button class="srow" id="lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span data-i18n="set.lang">Ngôn ngữ</span><b id="langVal"></b></button>
+<button class="srow" id="share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i18n="a.share">Chia sẻ app</span><b></b></button>
+<button class="srow" id="setData"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="data.title">Tài khoản và sao lưu</span><b></b></button>
+</dialog>
 </section>
 
 <section class="scr" id="play">
@@ -310,14 +328,14 @@ const $=id=>document.getElementById(id);
 // ---- text: every on-screen string lives here. Add new keys to vi first; en falls back to vi if a key is missing.
 // A value is a string with {name} slots, or a function p=>string (for plurals). Values may contain HTML only where noted (_h keys).
 const STR={vi:{
- 'a.share':'Chia sẻ app','share.text':'Mình đang luyện đọc nốt nhạc mỗi ngày vài phút với Clefinitely, thử xem nhé:','share.copied':'Đã chép link, dán gửi bạn bè nhé.',
+ 'a.share':'Chia sẻ app','a.settings':'Cài đặt','a.close':'Đóng','set.title':'Cài đặt','set.sound':'Âm thanh','set.lang':'Ngôn ngữ','set.on':'Bật','set.off':'Tắt','set.langName':'Tiếng Việt','share.text':'Mình đang luyện đọc nốt nhạc mỗi ngày vài phút với Clefinitely, thử xem nhé:','share.copied':'Đã chép link, dán gửi bạn bè nhé.',
  'a.sound':'Tiếng','a.soundOn':'Tiếng: bật','a.soundOff':'Tiếng: tắt','a.stop':'Dừng','a.back':'Về','a.lang':'English','loading':'Đang tải…',
  'home.tagline':'Mỗi ngày vài phút, nhìn nốt là gọi được tên.','home.firstInfo':'Lần đầu: 20 câu ngắn để app biết bạn đang ở đâu.',
  'home.welcome':'Chào mừng bạn!','home.goalLbl':'Mục tiêu hôm nay','home.practise5':'Luyện 5 phút','home.startBase':'Bắt đầu đo mốc',
  'home.goalDone':'Xong mục tiêu, giỏi lắm!','home.goalLeft':'Còn {n} phút nữa','home.streak':'{n} ngày liên tiếp',
  'home.step1':'20 câu ngắn, khoảng 2 phút','home.step2':'Nhìn nốt, bấm chữ C–B','home.step3':'App đề xuất cấp hợp với bạn',
- 'home.shortLbl':'Bài ngắn 3 phút','home.drillSub':'{notes} đang chậm nhất',
- 'mode.drill':'Luyện nốt chậm','mode.iv':'Nhận quãng','mode.ivSub':'Nhìn hình dáng, đoán quãng 2–5','mode.rel':'Đọc từ nốt trước','mode.relSub':'Biết nốt đầu, tìm nốt sau',
+ 'home.shortLbl':'Bài ngắn 3 phút','home.drillSub':'{notes}',
+ 'mode.drill':'Luyện nốt chậm','mode.iv':'Nhận quãng','mode.ivSub':'Quãng 2–5','mode.rel':'Đọc từ nốt trước','mode.relSub':'Biết nốt đầu',
  'lvl':'Cấp {n}',
  'lv1.name':'Nốt mốc','lv1.d':'C4, G4, C5 ở khóa Sol; F3, C3 ở khóa Fa',
  'lv2.name':'Khóa Sol trong khuông','lv2.d':'D4 đến G5, không dấu hóa',
@@ -367,7 +385,7 @@ const STR={vi:{
  'sync.busy':'Đang lưu lên tài khoản…','sync.empty':'Chưa có buổi luyện nào để lưu.','sync.done':'Đã lưu lên tài khoản: {s} buổi, {i} câu{left}.','sync.left':' (còn {n} câu chưa lưu)',
  'sync.otherAcct':'Dữ liệu trên máy này thuộc tài khoản khác nên chưa được lưu. Đăng xuất rồi đăng nhập đúng tài khoản.',
  'sync.fail':'Chưa lưu được lên tài khoản ({why}). App sẽ thử lại lần sau.','sync.noNet':'không có mạng','sync.err':'lỗi',
- 'mode.ch':'Nhận hợp âm','home.chSub':'Bước 1 · thế gốc, nốt dưới cùng là tên','home.chFirst':'Lần đầu: đo mốc 20 câu',
+ 'mode.ch':'Nhận hợp âm','home.chSub':'Bước 1 · thế gốc, nốt dưới cùng là tên','home.chFirst':'Lần đầu: đo mốc',
  'chs1.name':'Thế gốc','chs1.d':'3 nốt chồng nhau, khóa Sol. Nốt dưới cùng là tên hợp âm.','chs2.name':'Nháy hợp âm','chs2.d':'Hợp âm hiện ngắn rồi ẩn, nhìn cả khối thay vì đọc từng nốt.',
  'chs3.name':'Thế đảo','chs3.d':'Nốt trên của khoảng quãng 4 là tên hợp âm.','chs4.name':'Khóa Fa, rồi hai khóa','chs4.d':'Như bước 1–3 nhưng ở khóa Fa.',
  'play.kbCh':'Trên máy tính: phím C F G cho C F G, phím D E A cho Dm Em Am.','play.infoChBase':'Đo mốc hợp âm: 20 câu. Nhìn 3 nốt chồng nhau như người tuyết, nốt dưới cùng là tên hợp âm.','play.infoCh':'Bước 1 · Thế gốc: nốt dưới cùng là tên hợp âm.',
@@ -380,14 +398,14 @@ const STR={vi:{
  'a.backProg':'Về Tiến độ','data.title':'Tài khoản và sao lưu'
 },
 en:{
- 'a.share':'Share the app','share.text':'I’m practising reading music notes a few minutes a day with Clefinitely, give it a try:','share.copied':'Link copied. Paste it to a friend.',
+ 'a.share':'Share the app','a.settings':'Settings','a.close':'Close','set.title':'Settings','set.sound':'Sound','set.lang':'Language','set.on':'On','set.off':'Off','set.langName':'English','share.text':'I’m practising reading music notes a few minutes a day with Clefinitely, give it a try:','share.copied':'Link copied. Paste it to a friend.',
  'a.sound':'Sound','a.soundOn':'Sound: on','a.soundOff':'Sound: off','a.stop':'Stop','a.back':'Back','a.lang':'Tiếng Việt','loading':'Loading…',
  'home.tagline':'A few minutes a day, until you can name any note at a glance.','home.firstInfo':'First time: 20 quick questions so the app knows where you are.',
  'home.welcome':'Welcome!','home.goalLbl':'Today’s goal','home.practise5':'Practice 5 min','home.startBase':'Start placement test',
  'home.goalDone':'Goal reached, nice work!','home.goalLeft':p=>p.n==1?'1 more minute':p.n+' more minutes','home.streak':p=>p.n==1?'1-day streak':p.n+'-day streak',
  'home.step1':'20 quick questions, about 2 minutes','home.step2':'Look at the note, tap its letter C–B','home.step3':'The app suggests the right level for you',
- 'home.shortLbl':'3-minute drills','home.drillSub':'{notes} are your slowest',
- 'mode.drill':'Slow-note drill','mode.iv':'Name the interval','mode.ivSub':'Read the shape, guess a 2nd to 5th','mode.rel':'Read from the last note','mode.relSub':'Know the first note, find the second',
+ 'home.shortLbl':'3-minute drills','home.drillSub':'{notes}',
+ 'mode.drill':'Slow-note drill','mode.iv':'Name the interval','mode.ivSub':'2nd to 5th','mode.rel':'Read from the last note','mode.relSub':'First note given',
  'lvl':'Level {n}',
  'lv1.name':'Landmark notes','lv1.d':'C4, G4, C5 in treble clef; F3, C3 in bass clef',
  'lv2.name':'Treble clef on the staff','lv2.d':'D4 to G5, no accidentals',
@@ -437,7 +455,7 @@ en:{
  'sync.busy':'Saving to your account…','sync.empty':'No sessions to save yet.','sync.done':p=>'Saved to your account: '+p.s+(p.s==1?' session, ':' sessions, ')+p.i+(p.i==1?' answer':' answers')+p.left+'.','sync.left':' ({n} not saved yet)',
  'sync.otherAcct':'The data on this device belongs to another account, so it wasn’t saved. Sign out and sign in with the right account.',
  'sync.fail':'Couldn’t save to your account ({why}). The app will try again later.','sync.noNet':'no connection','sync.err':'error',
- 'mode.ch':'Name the chord','home.chSub':'Step 1 · root position, the bottom note is the name','home.chFirst':'First time: 20-question placement test',
+ 'mode.ch':'Name the chord','home.chSub':'Step 1 · root position, the bottom note is the name','home.chFirst':'First: placement test',
  'chs1.name':'Root position','chs1.d':'3 stacked notes, treble clef. The bottom note is the chord name.','chs2.name':'Chord flash','chs2.d':'The chord shows briefly then hides, so you see the whole shape instead of reading note by note.',
  'chs3.name':'Inversions','chs3.d':'The top note of the 4th is the chord name.','chs4.name':'Bass clef, then both clefs','chs4.d':'Like steps 1–3 but in bass clef.',
  'play.kbCh':'On a computer: keys C F G for C F G, keys D E A for Dm Em Am.','play.infoChBase':'Chord placement test: 20 questions. The 3 stacked notes look like a snowman; the bottom note is the chord name.','play.infoCh':'Step 1 · Root position: the bottom note is the chord name.',
@@ -513,7 +531,7 @@ const kName=k=>nm(+k.slice(1));
 const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2.5-5 .5 1.5 1.5 2 2.5 2-.5-2.5-.5-4.5 0-7z"/></svg>';
 function todayMin(){const k=dayKey(Date.now());return Math.round(D.sessions.filter(s=>dayKey(s.start)===k).reduce((a,s)=>a+Math.max(0,(s.end||s.start)-s.start),0)/60000)}
 function renderHome(){const lv=LEVELS[D.level-1];$('hLevel').textContent=tr('lvl',{n:lv.n})+' · '+lv.name;
- const first=!D.sessions.length;$('modes').hidden=first;$('goal').hidden=first;$('steps').hidden=!first;$('doodle').hidden=!first;$('hgrid').classList.toggle('first',first);
+ const first=!D.sessions.length;$('modes').hidden=first;$('goal').hidden=first;$('steps').hidden=!first;$('doodle').hidden=!first;$('hgrid').classList.toggle('first',first);$('hero').classList.toggle('card',!first);$('hHead').hidden=!first;
  $('hTitle').textContent=first?tr('home.welcome'):'Clefinitely';$('goTxt').textContent=first?tr('home.startBase'):tr('home.practise5');
  const tm=Math.min(5,todayMin());$('gTxt').textContent=tm+'/5';$('gRing').setAttribute('stroke-dasharray',(189*tm/5)+' 189');$('gRing').style.opacity=tm?1:0;$('gMsg').textContent=tm>=5?tr('home.goalDone'):tm?tr('home.goalLeft',{n:5-tm}):tr('home.practise5');
  $('hInfo').textContent=first?tr('home.firstInfo'):tr('home.tagline');
@@ -526,6 +544,10 @@ $('relBtn').onclick=()=>{audioInit();start(false,undefined,'rel')};
 $('chBtn').onclick=()=>{audioInit();start(false,undefined,'ch')};
 $('drill').onclick=()=>{audioInit();const ds=drillSet();if(ds)start(false,ds)};
 $('toProg').onclick=()=>show('prog');
+$('setBtn').onclick=()=>{$('setDlg').showModal();track('settings_open')};
+$('setClose').onclick=()=>$('setDlg').close();
+$('setDlg').addEventListener('click',e=>{if(e.target===$('setDlg'))$('setDlg').close()});
+$('setData').onclick=()=>{$('setDlg').close();show('data')};
 
 
 // ---- sound
@@ -536,10 +558,10 @@ async function audioInit(){if(!D.sound||syn||!window.Tone)return;try{Tone.getCon
  const pn=new Tone.Sampler({urls,baseUrl:'samples/',release:1,onload:()=>{syn=pn}}).toDestination()}catch(e){syn=null}}
 function playNote(i){if(!D.sound||!syn)return;try{syn.triggerAttackRelease(U(L[i%7])+Math.floor(i/7),1)}catch(e){}}
 function playChord(i){if(!D.sound||!syn)return;try{syn.triggerAttackRelease([i,i+2,i+4].map(j=>U(L[j%7])+Math.floor(j/7)),1.2)}catch(e){}}
-function renderSnd(){$('snd').setAttribute('aria-label',tr(D.sound?'a.soundOn':'a.soundOff'));$('snd').setAttribute('aria-pressed',D.sound)}
+function renderSnd(){$('snd').setAttribute('aria-pressed',D.sound);$('sndVal').textContent=tr(D.sound?'set.on':'set.off')}
 $('snd').onclick=()=>{D.sound=!D.sound;setChanged();renderSnd();if(D.sound)audioInit();track('setting_change',{setting:'sound',value:D.sound})};
 renderSnd();
-function renderLang(){$('lang').textContent=LANG==='vi'?'EN':'VI';$('lang').setAttribute('aria-label',tr('a.lang'))}
+function renderLang(){$('langVal').textContent=tr('set.langName')}
 function setLang(l){if(!STR[l])return;LANG=l;applyStatic();renderSnd();renderLang();const on=document.querySelector('.scr.on');if(on&&on.id==='home')renderHome();if(on&&on.id==='prog')renderProg();if(on&&on.id==='data')bkInfo();renderAcct()}
 $('lang').onclick=()=>{D.lang=LANG==='vi'?'en':'vi';setChanged();setLang(D.lang);track('setting_change',{setting:'lang',value:D.lang})};
 renderLang();
@@ -818,7 +840,7 @@ renderAcct();
 
 // ---- analytics (PostHog, anonymous; see README "Số liệu sử dụng")
 // Only behaviour events, never email or account id. Events wait in localStorage when offline.
-const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v19';
+const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v20';
 let aid=null,aFirst=false,aQ=[],aBusy=false,aLast=Date.now(),aOff=false,aErrN=0,aFly=new Set();const AOFF_KEY='docnot.statsOff';
 try{aOff=localStorage.getItem(AOFF_KEY)==='1'}catch(e){}
 try{aid=localStorage.getItem(AID_KEY);aQ=JSON.parse(localStorage.getItem(AQ_KEY))||[]}catch(e){}
