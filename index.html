@@ -193,7 +193,7 @@ tr:last-child td{border-bottom:none}
 <body>
 
 <section class="scr" id="home">
-<div class="top"><span class="pill fire" id="streak"></span><span style="flex:1"></span><button class="ib" id="snd" aria-pressed="true" aria-label="Tiếng" data-i18n-aria="a.sound"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="ib" id="toProg" aria-label="Tiến độ" data-i18n-aria="prog.title"><svg viewBox="0 0 24 24"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg></button></div>
+<div class="top"><span class="pill fire" id="streak"></span><span style="flex:1"></span><button class="ib" id="lang" style="font-size:14px;font-weight:900" aria-label="English"></button><button class="ib" id="snd" aria-pressed="true" aria-label="Tiếng" data-i18n-aria="a.sound"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="ib" id="toProg" aria-label="Tiến độ" data-i18n-aria="prog.title"><svg viewBox="0 0 24 24"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg></button></div>
 <div class="hgrid" id="hgrid">
 <div style="display:flex;flex-direction:column;gap:18px">
 <div class="doodle" id="doodle" hidden><svg width="300" height="150" viewBox="0 0 300 150" aria-hidden="true"><circle cx="150" cy="75" r="72" fill="var(--accs)"/><g stroke="var(--b2)" stroke-width="2"><line x1="40" y1="50" x2="260" y2="50"/><line x1="40" y1="64" x2="260" y2="64"/><line x1="40" y1="78" x2="260" y2="78"/><line x1="40" y1="92" x2="260" y2="92"/><line x1="40" y1="106" x2="260" y2="106"/></g><ellipse cx="100" cy="99" rx="9" ry="6.6" transform="rotate(-20 100 99)" fill="#F28B8B"/><ellipse cx="140" cy="85" rx="9" ry="6.6" transform="rotate(-20 140 85)" fill="#F5B67A"/><ellipse cx="180" cy="71" rx="9" ry="6.6" transform="rotate(-20 180 71)" fill="#7FD0C9"/><ellipse cx="220" cy="57" rx="9" ry="6.6" transform="rotate(-20 220 57)" fill="var(--acc)"/></svg></div>
@@ -284,7 +284,7 @@ const $=id=>document.getElementById(id);
 // ---- text: every on-screen string lives here. Add new keys to vi first; en falls back to vi if a key is missing.
 // A value is a string with {name} slots, or a function p=>string (for plurals). Values may contain HTML only where noted (_h keys).
 const STR={vi:{
- 'a.sound':'Tiếng','a.soundOn':'Tiếng: bật','a.soundOff':'Tiếng: tắt','a.stop':'Dừng','a.back':'Về','loading':'Đang tải…',
+ 'a.sound':'Tiếng','a.soundOn':'Tiếng: bật','a.soundOff':'Tiếng: tắt','a.stop':'Dừng','a.back':'Về','a.lang':'English','loading':'Đang tải…',
  'home.tagline':'Mỗi ngày vài phút, nhìn nốt là gọi được tên.','home.firstInfo':'Lần đầu: 20 câu ngắn để app biết bạn đang ở đâu.',
  'home.welcome':'Chào mừng bạn!','home.goalLbl':'Mục tiêu hôm nay','home.practise5':'Luyện 5 phút','home.startBase':'Bắt đầu đo mốc',
  'home.goalDone':'Xong mục tiêu, giỏi lắm!','home.goalLeft':'Còn {n} phút nữa','home.streak':'{n} ngày liên tiếp',
@@ -351,9 +351,80 @@ const STR={vi:{
  'tab.N':'Nốt','tab.Q':'Quãng','tab.H':'Hợp âm','prog.dataBtn':'Sao lưu','prog.tabHint':'Bấm một ô để xem chi tiết phần đó.','prog.chStep':'Bước đang luyện',
  'prog.chCurrent':'Đang luyện','prog.chPassed':', đã qua cổng','prog.soon':'Sắp có · ','prog.chNone':'Chưa luyện hợp âm. Bấm "Nhận hợp âm" ở màn chính để bắt đầu.','prog.byCh':'Từng hợp âm',
  'a.backProg':'Về Tiến độ','data.title':'Tài khoản và sao lưu'
-},en:{}};
+},
+en:{
+ 'a.sound':'Sound','a.soundOn':'Sound: on','a.soundOff':'Sound: off','a.stop':'Stop','a.back':'Back','a.lang':'Tiếng Việt','loading':'Loading…',
+ 'home.tagline':'A few minutes a day, until you can name any note at a glance.','home.firstInfo':'First time: 20 quick questions so the app knows where you are.',
+ 'home.welcome':'Welcome!','home.goalLbl':'Today’s goal','home.practise5':'Practise 5 min','home.startBase':'Start placement test',
+ 'home.goalDone':'Goal done, well played!','home.goalLeft':p=>p.n==1?'1 more minute':p.n+' more minutes','home.streak':p=>p.n==1?'1-day streak':p.n+'-day streak',
+ 'home.step1':'20 quick questions, about 2 minutes','home.step2':'Look at the note, tap its letter C–B','home.step3':'The app suggests the right level for you',
+ 'home.shortLbl':'3-minute drills','home.drillSub':'{notes} are your slowest',
+ 'mode.drill':'Slow-note drill','mode.iv':'Name the interval','mode.ivSub':'Read the shape, guess a 2nd to 5th','mode.rel':'Read from the last note','mode.relSub':'Know the first note, find the second',
+ 'lvl':'Level {n}',
+ 'lv1.name':'Landmark notes','lv1.d':'C4, G4, C5 in treble clef; F3, C3 in bass clef',
+ 'lv2.name':'Treble clef on the staff','lv2.d':'D4 to G5, no accidentals',
+ 'lv3.name':'Bass clef on the staff','lv3.d':'F2 to B3, no accidentals',
+ 'lv4.name':'Both clefs and ledger lines','lv4.d':'A3 to C6 in treble; E2 to E4 in bass',
+ 'clef.t':'treble clef','clef.b':'bass clef','clefS.t':'Treble','clefS.b':'Bass',
+ 'sk.t':'Treble clef','sk.b':'Bass clef','sk.lm':'Landmark notes','sk.ledger':'Ledger lines',
+ 'iv.2':'a 2nd: line to the next space (a step)','iv.3':'a 3rd: line to the next line, or space to the next space','iv.4':'a 4th: line to space, skipping one line','iv.5':'a 5th: line to line, skipping one line',
+ 'iv.btn':'Interval','iv.up':'rising {q}','iv.down':'falling {q}','dir.up':'up','dir.down':'down',
+ 'play.kbHint':'On a computer you can type {keys}.',
+ 'play.infoIv':'Read the shape and pick the interval between the two notes. No need to name them.','play.infoRel':'The first note is labelled. Read the second one by its distance from the first.',
+ 'play.extra':' Extra practice: {list}.','play.infoDrill':'Slow notes: {notes}','play.infoAnchors':'. Nearby landmarks: {notes}',
+ 'play.infoBase':'Placement test: 20 questions, easy to hard. Just answer at your real speed.','play.infoLevel':'Level {n}: {name}',
+ 'play.correct':'{n} correct','play.run':'{n} in a row',
+ 'fb.iv':'That’s {iv}','fb.rel':'That’s {note}: {iv}, going {dir} from {from}','fb.note':'That’s {note} ({clef})',
+ 'res.title':'Results','res.iv':'Interval results','res.rel':'Read-from-the-last-note results','res.base':'Placement test results','res.drill':'Slow-note drill results','res.practice':'Session results',
+ 'res.faster':'{s} faster than last time','res.slower':'{s} slower than last time','res.typical':'typical answer time',
+ 'res.accSub':p=>'correct, '+p.n+(p.n==1?' question':' questions'),'res.worst':'note to practise most, {clef}: {k}/{n} correct, {s}','res.worstNone':'note to practise most: needs at least 3 tries per note',
+ 'res.suggest_h':'<b>Suggested: start at level {n}</b>, {name}.','res.rule':'You pass a level at 80% correct with answers under 2 seconds. You can change level on the Progress screen.',
+ 'tip.e1':p=>p.n+(p.n==1?' answer was':' answers were')+' one note off, usually a counting slip','tip.e2':p=>p.n+(p.n==1?' answer was':' answers were')+' two notes off, i.e. the next line or space over','tip.e2both':', or treble read as bass','tip.slow':p=>p.n+(p.n==1?' answer was':' answers were')+' right but took over 3 seconds; you may still be counting up from C',
+ 'res.byIv':'By interval','th.iv':'Interval','th.up':'Rising','th.down':'Falling','th.note':'Note','th.acc':'Correct','th.time':'Time',
+ 'res.byNote':'Each note this session','res.byNoteSub':'(before → now)','res.ready':'You’re ready for level {n}.','res.up':'Go to level {n}',
+ 'res.again':'Practise again','res.done':'Done',
+ 'prog.title':'Progress','prog.skills':'Skills','prog.skillsSub':'· last 30 answers','prog.levels':'Choose level','prog.recent':'{s} · last {n}','prog.none':'not practised yet',
+ 'prog.current':'Current · ','prog.total':p=>p.n+(p.n==1?' answer':' answers'),'prog.byNote':'Each note','prog.byNoteSub':'· slowest first','prog.all':'Show all {n} notes',
+ 'prog.byIv':'Each interval','prog.byIvSub':'· last 20 tries, (number of tries)','prog.drillTag':'extra practice',
+ 'bk.title':'Backup and data','bk.download':'Download backup','bk.restore':'Restore from file','bk.export':'Copy detailed data','bk.wipe':'Delete all data',
+ 'bk.local':'Data is stored on this device. Add the app to your Home Screen (Share → Add to Home Screen) so the data is kept long term.',
+ 'bk.copied':p=>'Copied '+p.n+(p.n==1?' answer':' answers')+'. Paste it into a message to Claude.','bk.copyFail':'Couldn’t copy automatically: tap the box below, select all and copy.',
+ 'bk.last':'Last backup: {d}. ','bk.never':'No backup yet. ','bk.tip':'Download a backup every week, or before clearing Safari history.',
+ 'bk.restored':p=>'Restored '+p.n+(p.n==1?' answer.':' answers.'),'bk.badFile':'That file isn’t a backup file.',
+ 'bk.wipeArmUser':'Tap again to delete all practice history on this device and in your account. This can’t be undone.','bk.wipeArm':'Tap again to delete all practice history.',
+ 'bk.confirm':'Confirm delete','bk.wiping':'Deleting from your account…','bk.wipeFail':'Couldn’t delete from your account (check your connection). Nothing was deleted.','bk.wiped':'Deleted.',
+ 'acct.title':'Account','acct.offline':'Sign-in needs an internet connection. You can still practise; data is saved on this device.',
+ 'acct.who_h':'Signed in as <b>{email}</b>','acct.syncNow':'Sync now','acct.signOut':'Sign out',
+ 'acct.intro':'Sign in to save your progress online and use it on both your phone and computer. No password: the app emails you a sign-in code.',
+ 'acct.emailPh':'your email','acct.send':'Send sign-in code',
+ 'acct.sent_h':'Code sent to <b>{email}</b>. Open the email and enter the code here (iPhone and Mac usually suggest it above the keyboard).',
+ 'acct.codePh':'code from the email','acct.codeAria':'Sign-in code','acct.verify':'Sign in with code','acct.change':'Change email',
+ 'acct.alt':'Or paste the link from the email','acct.altHelp_h':'Press and hold the Sign in button in the email, choose <b>Copy Link</b>, then paste it below.',
+ 'acct.linkPh':'paste the link from the email','acct.linkAria':'Sign-in link from the email','acct.useLink':'Sign in with link',
+ 'acct.synced':'Synced','acct.signedOut':'Signed out. Your data is still on this device.','acct.toastIn':'Signed in: {email}',
+ 'acct.sending':'Sending…','acct.signingIn':'Signing in…',
+ 'err.rate':'Too many attempts. Wait a little and try again.','err.expired':'The code or link is wrong, expired or already used. Check it, or tap "Change email" to get a new code.',
+ 'err.net':'Can’t connect. Check your connection and try again.','err.other':'Error: {m}','err.email':'That email doesn’t look right.','err.codeShort':'The code is too short. Check the email.',
+ 'err.notLink':'That isn’t a link. Paste the whole link from the email.','err.noToken':'That link has no sign-in code. Paste the whole link from the email.',
+ 'sync.busy':'Saving to your account…','sync.empty':'No sessions to save yet.','sync.done':p=>'Saved to your account: '+p.s+(p.s==1?' session, ':' sessions, ')+p.i+(p.i==1?' answer':' answers')+p.left+'.','sync.left':' ({n} not saved yet)',
+ 'sync.otherAcct':'The data on this device belongs to another account, so it wasn’t saved. Sign out and sign in with the right account.',
+ 'sync.fail':'Couldn’t save to your account ({why}). The app will try again later.','sync.noNet':'no connection','sync.err':'error',
+ 'mode.ch':'Name the chord','home.chSub':'Step 1 · root position, the bottom note is the name','home.chFirst':'First time: 20-question placement test',
+ 'chs1.name':'Root position','chs1.d':'3 stacked notes, treble clef. The bottom note is the chord name.','chs2.name':'Chord flash','chs2.d':'The chord shows briefly then hides, so you see the whole shape instead of reading note by note.',
+ 'chs3.name':'Inversions','chs3.d':'The top note of the 4th is the chord name.','chs4.name':'Bass clef, then both clefs','chs4.d':'Like steps 1–3 but in bass clef.',
+ 'play.kbCh':'On a computer: keys C F G for C F G, keys D E A for Dm Em Am.','play.infoChBase':'Chord placement test: 20 questions. The 3 stacked notes look like a snowman; the bottom note is the chord name.','play.infoCh':'Step 1 · Root position: the bottom note is the chord name.',
+ 'fb.ch':'That’s {ch}: the bottom note is {root}, and all 3 notes sit on lines or all in spaces.',
+ 'res.chBase':'Chord placement results','res.ch':'Chord results','res.worstCh':'chord to practise most: {k}/{n} correct, {s}','res.worstChNone':'chord to practise most: needs at least 3 tries per chord',
+ 'res.chMark':'This is your starting point: {acc}, {s}.','res.chNext':'From the next session on, each session is 3 minutes of step 1 (root position). You pass step 1 at 90% correct with answers within 1.5 seconds, over your last 30 answers.',
+ 'res.byCh':'By chord','th.ch':'Chord','th.root':'Root position','res.chPass_h':'<b>You’ve passed step 1.</b><br>Step 2 (chord flash) is coming in a later version. Keep practising step 1 to get even faster.',
+ 'tab.N':'Notes','tab.Q':'Intervals','tab.H':'Chords','prog.dataBtn':'Backup','prog.tabHint':'Tap a card to see its details.','prog.chStep':'Current step',
+ 'prog.chCurrent':'Current','prog.chPassed':', passed','prog.soon':'Coming soon · ','prog.chNone':'No chord practice yet. Tap "Name the chord" on the home screen to start.','prog.byCh':'Each chord',
+ 'a.backProg':'Back to Progress','data.title':'Account and backup'
+}};
 const LOCALE={vi:'vi-VN',en:'en-GB'};
-let LANG='vi';
+// first visit: follow the device language (Vietnamese device → vi, anything else → en); the VI/EN button on Home overrides it
+const autoLang=()=>{try{return (navigator.languages||[navigator.language||'']).some(l=>/^vi\b/i.test(l))?'vi':'en'}catch(e){return 'vi'}};
+let LANG=autoLang();
 // tr('key',{n:3}) -> text in the current language
 function tr(k,p){let v=STR[LANG]&&STR[LANG][k];if(v==null)v=STR.vi[k];if(v==null)return k;if(typeof v==='function')return v(p||{});return p?v.replace(/\{(\w+)\}/g,(m,n)=>p[n]!=null?p[n]:m):v}
 const dec=x=>LANG==='vi'?x.replace('.',','):x;
@@ -386,7 +457,7 @@ let D;
 const blank=()=>({items:[],sessions:[],level:1,sound:true});
 function load(){try{D=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){D=blank()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
-load();if(D.sound===undefined)D.sound=true;
+load();if(D.sound===undefined)D.sound=true;if(D.lang&&STR[D.lang])LANG=D.lang;applyStatic();
 let pushSettings=()=>{};
 function setChanged(){D.setAt=Date.now();save();pushSettings()}
 
@@ -437,6 +508,10 @@ function playChord(i){if(!D.sound||!syn)return;try{syn.triggerAttackRelease([i,i
 function renderSnd(){$('snd').setAttribute('aria-label',tr(D.sound?'a.soundOn':'a.soundOff'));$('snd').setAttribute('aria-pressed',D.sound)}
 $('snd').onclick=()=>{D.sound=!D.sound;setChanged();renderSnd();if(D.sound)audioInit()};
 renderSnd();
+function renderLang(){$('lang').textContent=LANG==='vi'?'EN':'VI';$('lang').setAttribute('aria-label',tr('a.lang'))}
+function setLang(l){if(!STR[l])return;LANG=l;applyStatic();renderSnd();renderLang();const on=document.querySelector('.scr.on');if(on&&on.id==='home')renderHome();if(on&&on.id==='prog')renderProg();if(on&&on.id==='data')bkInfo();renderAcct()}
+$('lang').onclick=()=>{D.lang=LANG==='vi'?'en':'vi';setChanged();setLang(D.lang)};
+renderLang();
 
 // ---- question picking
 let S=null,Q=null,lock=false;
