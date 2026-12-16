@@ -157,6 +157,7 @@ tr:last-child td{border-bottom:none}
 .nn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;border-radius:10px;font-weight:900;background:var(--soft)}
 .nn.c{background:var(--c1);color:var(--c3)}.nn.d{background:var(--d1);color:var(--d3)}.nn.e{background:var(--e1);color:var(--e3)}.nn.f{background:var(--f1);color:var(--f3)}.nn.g{background:var(--g1);color:var(--g3)}.nn.a{background:var(--a1);color:var(--a3)}.nn.b{background:var(--b1);color:var(--b3)}
 .bk{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.stOpt{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;cursor:pointer}.stOpt input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--acc)}
 .bk .row button{min-height:48px;font-size:15px;background:var(--bg);border-radius:14px}
 #wipe{border-color:var(--c2);color:var(--c3)}
 .acct{display:flex;flex-direction:column;gap:10px}
@@ -273,6 +274,9 @@ tr:last-child td{border-bottom:none}
 <p class="mut" id="expMsg" style="font-size:13px"></p>
 <textarea id="expBox" readonly style="display:none;width:100%;min-height:160px;font:12px/1.4 ui-monospace,monospace;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px"></textarea>
 <p class="mut" id="wipeMsg" style="font-size:13px"></p>
+<h3 style="margin-top:8px" data-i18n="st.title">Số liệu sử dụng</h3>
+<label class="stOpt"><input type="checkbox" id="statsOn"><span data-i18n="st.label">Gửi số liệu sử dụng ẩn danh</span></label>
+<p class="mut" style="font-size:13px;margin:0" data-i18n="st.help"></p>
 <p class="mut" style="font-size:13px" data-i18n="bk.local">Dữ liệu lưu trên máy này. Cài app ra màn hình chính (Chia sẻ → Thêm vào MH chính) để dữ liệu được giữ lâu dài.</p>
 </div>
 </section>
@@ -325,7 +329,7 @@ const STR={vi:{
  'bk.last':'Sao lưu gần nhất: {d}. ','bk.never':'Chưa sao lưu lần nào. ','bk.tip':'Nên tải file sao lưu mỗi tuần, hoặc trước khi xóa lịch sử Safari.',
  'bk.restored':'Đã khôi phục {n} câu.','bk.badFile':'File không đúng định dạng sao lưu.',
  'bk.wipeArmUser':'Bấm lần nữa để xóa hết lịch sử luyện trên máy này và trên tài khoản. Không khôi phục được.','bk.wipeArm':'Bấm lần nữa để xóa hết lịch sử luyện.',
- 'bk.confirm':'Xác nhận xóa','bk.wiping':'Đang xóa trên tài khoản…','bk.wipeFail':'Chưa xóa được trên tài khoản (kiểm tra mạng). Dữ liệu chưa bị xóa.','bk.wiped':'Đã xóa.',
+ 'bk.confirm':'Xác nhận xóa','bk.wiping':'Đang xóa trên tài khoản…','bk.wipeFail':'Chưa xóa được trên tài khoản (kiểm tra mạng). Dữ liệu chưa bị xóa.','bk.wiped':'Đã xóa.','st.title':'Số liệu sử dụng','st.label':'Gửi số liệu sử dụng ẩn danh','st.help':'Giúp cải thiện app. Chỉ gửi những việc như mở app, màn hình đã xem, bắt đầu và kết thúc phiên kèm % đúng. Không gửi email, tài khoản hay từng câu trả lời. Dữ liệu lưu ở PostHog, không lưu địa chỉ IP.',
  'acct.title':'Tài khoản','acct.offline':'Cần kết nối mạng để đăng nhập. Bạn vẫn luyện bình thường, dữ liệu lưu trên máy này.',
  'acct.who_h':'Đã đăng nhập: <b>{email}</b>','acct.syncNow':'Đồng bộ ngay','acct.signOut':'Đăng xuất',
  'acct.intro':'Đăng nhập để lưu tiến độ lên mạng và dùng trên cả iPhone lẫn máy tính. Không cần mật khẩu: app gửi mã đăng nhập qua email.',
@@ -394,7 +398,7 @@ en:{
  'bk.last':'Last backup: {d}. ','bk.never':'No backup yet. ','bk.tip':'Download a backup every week, or before clearing Safari history.',
  'bk.restored':p=>'Restored '+p.n+(p.n==1?' answer.':' answers.'),'bk.badFile':'That file isn’t a backup file.',
  'bk.wipeArmUser':'Tap again to delete all practice history on this device and in your account. This can’t be undone.','bk.wipeArm':'Tap again to delete all practice history.',
- 'bk.confirm':'Confirm delete','bk.wiping':'Deleting from your account…','bk.wipeFail':'Couldn’t delete from your account (check your connection). Nothing was deleted.','bk.wiped':'Deleted.',
+ 'bk.confirm':'Confirm delete','bk.wiping':'Deleting from your account…','bk.wipeFail':'Couldn’t delete from your account (check your connection). Nothing was deleted.','bk.wiped':'Deleted.','st.title':'Usage stats','st.label':'Send anonymous usage stats','st.help':'Helps improve the app. Only things like opening the app, screens viewed, and starting or finishing a session with % correct. No email, account or individual answers. Stored with PostHog; IP addresses are not kept.',
  'acct.title':'Account','acct.offline':'Sign-in needs an internet connection. You can still practice; data is saved on this device.',
  'acct.who_h':'Signed in as <b>{email}</b>','acct.syncNow':'Sync now','acct.signOut':'Sign out',
  'acct.intro':'Sign in to save your progress online and use it on both your phone and computer. No password: the app emails you a sign-in code.',
@@ -469,7 +473,7 @@ const sec=ms=>ms==null?'–':dec((ms/1000).toFixed(1))+' s';
 const pct=x=>Math.round(x*100)+'%';
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 
-function show(id){for(const s of document.querySelectorAll('.scr'))s.classList.toggle('on',s.id===id);if(id==='home')renderHome();if(id==='prog')renderProg();if(id==='data'){bkInfo();$('wipeMsg').textContent=''}window.scrollTo(0,0)}
+function show(id){for(const s of document.querySelectorAll('.scr'))s.classList.toggle('on',s.id===id);if(id!=='play'&&typeof track==='function')track('screen_view',{screen:id,tab:id==='prog'?TABN[pTab]:undefined});if(id==='home')renderHome();if(id==='prog')renderProg();if(id==='data'){bkInfo();$('wipeMsg').textContent=''}window.scrollTo(0,0)}
 
 // ---- home
 function streak(){const days=new Set(D.sessions.map(s=>dayKey(s.start)));let n=0,d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -509,11 +513,11 @@ async function audioInit(){if(!D.sound||syn||!window.Tone)return;try{Tone.getCon
 function playNote(i){if(!D.sound||!syn)return;try{syn.triggerAttackRelease(U(L[i%7])+Math.floor(i/7),1)}catch(e){}}
 function playChord(i){if(!D.sound||!syn)return;try{syn.triggerAttackRelease([i,i+2,i+4].map(j=>U(L[j%7])+Math.floor(j/7)),1.2)}catch(e){}}
 function renderSnd(){$('snd').setAttribute('aria-label',tr(D.sound?'a.soundOn':'a.soundOff'));$('snd').setAttribute('aria-pressed',D.sound)}
-$('snd').onclick=()=>{D.sound=!D.sound;setChanged();renderSnd();if(D.sound)audioInit()};
+$('snd').onclick=()=>{D.sound=!D.sound;setChanged();renderSnd();if(D.sound)audioInit();track('setting_change',{setting:'sound',value:D.sound})};
 renderSnd();
 function renderLang(){$('lang').textContent=LANG==='vi'?'EN':'VI';$('lang').setAttribute('aria-label',tr('a.lang'))}
 function setLang(l){if(!STR[l])return;LANG=l;applyStatic();renderSnd();renderLang();const on=document.querySelector('.scr.on');if(on&&on.id==='home')renderHome();if(on&&on.id==='prog')renderProg();if(on&&on.id==='data')bkInfo();renderAcct()}
-$('lang').onclick=()=>{D.lang=LANG==='vi'?'en':'vi';setChanged();setLang(D.lang)};
+$('lang').onclick=()=>{D.lang=LANG==='vi'?'en':'vi';setChanged();setLang(D.lang);track('setting_change',{setting:'lang',value:D.lang})};
 renderLang();
 
 // ---- question picking
@@ -616,7 +620,7 @@ function renderRes(rec,its,prev,base,drill,mode,cb){
  else if(mode){h+='<div class="note"><b>'+tr('res.byIv')+'</b><table><tr><th>'+tr('th.iv')+'</th><th>'+tr('th.up')+'</th><th>'+tr('th.down')+'</th></tr>'+[2,3,4,5].map(q=>{const f=up=>{const g=its.filter(x=>x.iv===q&&x.up===up);return g.length?pct(g.filter(x=>x.ok).length/g.length)+' · '+sec(med(g.filter(x=>x.ok).map(x=>x.rt))):'–'};return`<tr><td>${q}</td><td>${f(true)}</td><td>${f(false)}</td></tr>`}).join('')+'</table></div>'}
  if(drill){const keys=[...drill.slow,...drill.anchors];h+='<div class="note"><b>'+tr('res.byNote')+'</b> <span class="mut">'+tr('res.byNoteSub')+'</span><table>'+keys.map(k=>{const now=its.filter(x=>x.c+x.i===k),before=NI().filter(x=>x.c+x.i===k&&x.s!==rec.id).slice(-20);const mn=med(now.filter(x=>x.ok).map(x=>x.rt)),mb=med(before.filter(x=>x.ok).map(x=>x.rt));return`<tr><td>${kName(k)}</td><td>${sec(mb)} → <b>${sec(mn)}</b></td><td>${now.length?pct(now.filter(x=>x.ok).length/now.length):'–'}</td></tr>`}).join('')+'</table></div>'}
  if(!base&&!mode){const ready=levelReady(D.level);if(ready&&D.level<4)h+=`<div class="note up"><b>${tr('res.ready',{n:D.level+1})}</b><div class="row"><button id="up">${tr('res.up',{n:D.level+1})}</button></div></div>`}
- $('rNotes').innerHTML=h;const up=$('up');if(up)up.onclick=()=>{D.level++;setChanged();show('home')};
+ $('rNotes').innerHTML=h;const up=$('up');if(up)up.onclick=()=>{D.level++;setChanged();track('level_up',{mode:'notes',from:D.level-1,to:D.level});show('home')};
  show('res')}
 let lastDrill=false;
 let lastMode=null;
@@ -631,12 +635,12 @@ const SKH=[['sk.chRoot',x=>x.mode==='ch'&&x.h===1],['sk.chMaj',x=>x.mode==='ch'&
 const SK=[['sk.t',x=>!x.mode&&x.c==='t'],['sk.b',x=>!x.mode&&x.c==='b'],['sk.lm',x=>!x.mode&&x.lv===1],['sk.ledger',x=>!x.mode&&pos(x.c,x.i)==='ledger']];
 const SKQ=[['mode.iv',x=>x.mode==='iv'],['mode.rel',x=>x.mode==='rel']];
 const TABS=[['N','tab.N',x=>!x.mode],['Q','tab.Q',x=>x.mode==='iv'||x.mode==='rel'],['H','tab.H',x=>x.mode==='ch']];
-let allNotes=false,pTab='N';
+let allNotes=false,pTab='N';const TABN={N:'notes',Q:'intervals',H:'chords'};
 function skCards(list){let h='<div class="stats">';for(const [n,f] of list){const l=D.items.filter(f).slice(-30);const a=l.length?l.filter(x=>x.ok).length/l.length:null,m=med(l.filter(x=>x.ok).map(x=>x.rt));
   h+=`<div><small>${tr(n)}</small><b>${a==null?'–':pct(a)}</b><small>${l.length?tr('prog.recent',{s:sec(m),n:l.length}):tr('prog.none')}</small></div>`}return h+'</div>'}
 function renderTabs(){$('ptabs').innerHTML=TABS.map(([k,n,f])=>{const l=D.items.filter(f).slice(-30);const a=l.length?l.filter(x=>x.ok).length/l.length:null,m=med(l.filter(x=>x.ok).map(x=>x.rt));return`<button role="tab" class="t${k}" data-t="${k}" aria-selected="${pTab===k}" aria-controls="tab${k}"><span>${tr(n)}</span><b>${a==null?'–':pct(a)}</b><small>${l.length?sec(m):tr('prog.none')}</small></button>`}).join('');
  for(const [k] of TABS)$('tab'+k).hidden=pTab!==k}
-$('ptabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;pTab=b.dataset.t;renderTabs()};
+$('ptabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;pTab=b.dataset.t;renderTabs();track('progress_tab',{tab:TABN[pTab]})};
 function renderCh(){const st=D.chStep||1;
  $('chSteps').innerHTML=CH_STEPS.map(c=>{const done=c.ready&&c.n!==st&&chReady(c.n);return`<button data-h="${c.n}" aria-pressed="${c.n===st}"${c.ready?'':' disabled'}><span class="n${done?' done':''}">${done?'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>':c.n}</span><span class="t">H${c.n} · ${c.name}<small>${c.n===st?tr('prog.chCurrent')+(chReady(c.n)?tr('prog.chPassed'):'')+' · ':c.ready?'':tr('prog.soon')}${c.d}</small></span></button>`}).join('');
  $('chSkills').innerHTML=skCards(SKH);
@@ -644,7 +648,7 @@ function renderCh(){const st=D.chStep||1;
  const wk=weakCh(),by=chStats(its);
  const rows=CHN.map(n=>{const g=(by[n]||[]).slice(-20);return{n,g,acc:g.length?g.filter(x=>x.ok).length/g.length:0,m:med(g.filter(x=>x.ok).map(x=>x.rt))}}).sort((x,y)=>(y.g.length?1:0)-(x.g.length?1:0)||cost(y)-cost(x));
  $('chTbl').innerHTML='<h3>'+tr('prog.byCh')+' <span class="mut" style="font-size:14px;font-weight:600">'+tr('prog.byChSub')+'</span></h3><table><thead><tr><th>'+tr('th.ch')+'</th><th>'+tr('th.acc')+'</th><th>'+tr('th.time')+'</th></tr></thead><tbody>'+rows.map(x=>{if(!x.g.length)return`<tr><td><b>${x.n}</b></td><td class="mut">${tr('prog.none')}</td><td class="mut">–</td></tr>`;const w=wk.includes(x.n);return`<tr><td><b>${x.n}</b>${w?'<br><span class="tag">'+tr('prog.drillTag')+'</span>':''}</td><td><div class="hbar"><i style="width:${x.acc*100}%;background:${x.acc>=.9?'var(--ok)':x.acc>=.8?'#E8B923':'#E0473C'}"></i></div>${pct(x.acc)} · ${x.g.length}</td><td><b>${sec(x.m)}</b></td></tr>`}).join('')+'</tbody></table>'}
-$('chSteps').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;D.chStep=+b.dataset.h;setChanged();renderCh()};
+$('chSteps').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;D.chStep=+b.dataset.h;setChanged();renderCh();track('setting_change',{setting:'chord_step',value:D.chStep})};
 function renderProg(){
  renderTabs();renderCh();$('ivSkills').innerHTML=skCards(SKQ);
  let h='<div class="stats">';for(const [n,f] of SK){const l=D.items.filter(f).slice(-30);const a=l.length?l.filter(x=>x.ok).length/l.length:null,m=med(l.filter(x=>x.ok).map(x=>x.rt));
@@ -665,22 +669,22 @@ function exportText(){
  const ses=D.sessions.map(x=>[x.base?'domoc':x.mode==='ch'?(x.cb?'domochopam':'hopam'):(x.mode==='iv'?'quang':x.mode==='rel'?'doctunot':x.drill?'notcham':'cap')+x.lv,new Date(x.start).toLocaleString('vi-VN'),x.n,Math.round(x.acc*100)+'%',x.med==null?'':Math.round(x.med)].join(',')).join('\n');
  const its=D.items.map(x=>[x.s%100000,x.mode==='ch'?(x.cb?'MH':'H1'):x.base?'M':(x.mode==='iv'?'Q':x.mode==='rel'?'R':x.drill?'N':'')+x.lv,x.c==='t'?'Sol':'Fa',x.ch?x.ch+'@'+nm(x.i):(x.i0!=null?nm(x.i0)+'>':'')+nm(x.i),x.ch?x.a:U(x.a),x.ok?1:0,x.rt,x.err||(x.slow?'cham':'')].join(',')).join('\n');
  return 'DOCNOT v1\n# buoi: loai,bat dau,so cau,dung,trung vi ms\n'+ses+'\n# cau: buoi,cap,khoa,not,tra loi,dung,ms,loi\n'+its}
-$('export').onclick=async()=>{const t=exportText();const box=$('expBox');box.value=t;box.style.display='block';
+$('export').onclick=async()=>{track('data_copy');const t=exportText();const box=$('expBox');box.value=t;box.style.display='block';
  try{await navigator.clipboard.writeText(t);$('expMsg').textContent=tr('bk.copied',{n:D.items.length})}catch(e){box.focus();box.select();$('expMsg').textContent=tr('bk.copyFail')}};
 function bkInfo(){const t=D.lastBackup;$('bkInfo').textContent=(t?tr('bk.last',{d:dt(t)}):tr('bk.never'))+tr('bk.tip')}
-$('backup').onclick=()=>{D.lastBackup=Date.now();save();const b=new Blob([JSON.stringify(D)],{type:'application/json'});const a=document.createElement('a');const d=new Date();a.href=URL.createObjectURL(b);a.download='doc-not-saoluu-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);bkInfo()};
+$('backup').onclick=()=>{D.lastBackup=Date.now();save();const b=new Blob([JSON.stringify(D)],{type:'application/json'});const a=document.createElement('a');const d=new Date();a.href=URL.createObjectURL(b);track('backup_export');a.download='doc-not-saoluu-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);bkInfo()};
 $('restoreBtn').onclick=()=>$('restore').click();
 $('restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.items)||!Array.isArray(x.sessions))throw 0;
  const seen=new Set(D.items.map(i=>i.t+':'+i.i));let n=0;for(const it of x.items){if(!seen.has(it.t+':'+it.i)){D.items.push(it);n++}}D.items.sort((a,b)=>a.t-b.t);
  const ss=new Set(D.sessions.map(s=>s.id));for(const s2 of x.sessions)if(!ss.has(s2.id))D.sessions.push(s2);D.sessions.sort((a,b)=>a.start-b.start);
- if(x.level&&!D.sessions.length)D.level=x.level;save();$('wipeMsg').textContent=tr('bk.restored',{n})}catch(err){$('wipeMsg').textContent=tr('bk.badFile')}e.target.value=''};
-$('levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.level=+b.dataset.l;setChanged();renderProg()};
+ if(x.level&&!D.sessions.length)D.level=x.level;save();$('wipeMsg').textContent=tr('bk.restored',{n});track('backup_import',{ok:true,n_answers_added:n})}catch(err){$('wipeMsg').textContent=tr('bk.badFile');track('backup_import',{ok:false})}e.target.value=''};
+$('levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;const was=D.level;D.level=+b.dataset.l;setChanged();renderProg();if(was!==D.level)track('setting_change',{setting:'level',value:D.level,from:was})};
 $('back').onclick=()=>show('home');
 $('toData').onclick=()=>show('data');
 $('dBack').onclick=()=>show('prog');
 let wipeArm=false;$('wipe').onclick=async()=>{if(!wipeArm){wipeArm=true;$('wipeMsg').textContent=tr(user?'bk.wipeArmUser':'bk.wipeArm');$('wipe').textContent=tr('bk.confirm');return}wipeArm=false;$('wipe').textContent=tr('bk.wipe');
  if(user&&sb){$('wipeMsg').textContent=tr('bk.wiping');try{await wipeCloud()}catch(e){$('wipeMsg').textContent=tr('bk.wipeFail');return}}
- D=blank();if(user)D.owner=user.id;save();$('wipeMsg').textContent=tr('bk.wiped')};
+ D=blank();if(user)D.owner=user.id;save();$('wipeMsg').textContent=tr('bk.wiped');track('data_wipe')};
 
 // ---- account (Supabase, email link sign-in)
 const SB_URL='https://dvbqkwlihgrmhamjwbfd.supabase.co',SB_KEY='sb_publishable_u14Eii3A1CFdSN6RWfe5Bw_rbW7Z5MW';
@@ -698,25 +702,27 @@ function renderAcct(){const el=$('acct');if(!el)return;let h='';
  if(acctMsg)h+=`<p class="msg${acctErr?' err':' mut'}" role="status">${esc(acctMsg)}</p>`;
  el.innerHTML=h;
  const b=(id,f)=>{const x=$(id);if(x){x.onclick=f;x.disabled=acctBusy}};
- b('aSend',sendLink);b('aNow',async()=>{lastPull=Date.now();await syncAll();toast(syncErr||tr('acct.synced'))});b('aUse',useLink);b('aVer',()=>useCode());b('aRe',()=>{setSent(null);acctMsg='';renderAcct()});b('aOut',async()=>{acctBusy=true;renderAcct();try{await sb.auth.signOut()}catch(e){}acctBusy=false;user=null;toasted=false;acctMsg=tr('acct.signedOut');acctErr=false;renderAcct()});
+ b('aSend',sendLink);b('aNow',async()=>{lastPull=Date.now();await syncAll();toast(syncErr||tr('acct.synced'))});b('aUse',useLink);b('aVer',()=>useCode());b('aRe',()=>{setSent(null);acctMsg='';renderAcct()});b('aOut',async()=>{acctBusy=true;renderAcct();track('sign_out');try{await sb.auth.signOut()}catch(e){}acctBusy=false;user=null;toasted=false;acctMsg=tr('acct.signedOut');acctErr=false;renderAcct()});
  const em=$('aEmail');if(em)em.onkeydown=e=>{if(e.key==='Enter')sendLink()};const lk=$('aLink');if(lk)lk.onkeydown=e=>{if(e.key==='Enter')useLink()};
  const cd=$('aCode');if(cd){cd.onkeydown=e=>{if(e.key==='Enter')useCode()};let prev='';cd.oninput=()=>{const d=cd.value.replace(/\D/g,'');if(d!==cd.value)cd.value=d;const jump=d.length-prev.length;prev=d;if(!acctBusy&&d.length>=6&&(jump>1||d.length>=8))useCode()}}}
+let aMethod=null;
+const aReason=e=>{const m=(e&&e.message)||'';return/rate|security purposes|too many/i.test(m)?'rate':/expired|invalid/i.test(m)?'expired':/fetch|network/i.test(m)?'network':'other'};
 function sbErr(e){const m=(e&&e.message)||'';if(/rate|security purposes|too many/i.test(m))return tr('err.rate');if(/expired|invalid/i.test(m))return tr('err.expired');if(/fetch|network/i.test(m))return tr('err.net');return tr('err.other',{m})}
 async function sendLink(){const email=($('aEmail').value||'').trim();if(!/^\S+@\S+\.\S+$/.test(email)){acctMsg=tr('err.email');acctErr=true;return renderAcct()}
  acctBusy=true;acctMsg=tr('acct.sending');acctErr=false;renderAcct();
  const{error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}}).catch(e=>({error:e}));
- acctBusy=false;if(error){acctMsg=sbErr(error);acctErr=true}else{setSent(email);acctMsg='';acctErr=false;setTimeout(()=>{const c=$('aCode');if(c)c.focus()},0)}renderAcct()}
+ acctBusy=false;track(error?'signin_fail':'signin_start',error?{step:'send',reason:aReason(error)}:{});if(error){acctMsg=sbErr(error);acctErr=true}else{setSent(email);acctMsg='';acctErr=false;setTimeout(()=>{const c=$('aCode');if(c)c.focus()},0)}renderAcct()}
 async function useCode(){const c=$('aCode');const token=((c&&c.value)||'').replace(/\D/g,'');if(token.length<6){acctMsg=tr('err.codeShort');acctErr=true;return renderAcct()}
  acctBusy=true;acctMsg=tr('acct.signingIn');acctErr=false;renderAcct();
- const{error}=await sb.auth.verifyOtp({email:acctSent,token,type:'email'}).catch(e=>({error:e}));
- acctBusy=false;if(error){acctMsg=sbErr(error);acctErr=true;renderAcct();const c2=$('aCode');if(c2){c2.value=token;c2.select()}}else{setSent(null);acctMsg='';renderAcct()}}
+ aMethod='code';const{error}=await sb.auth.verifyOtp({email:acctSent,token,type:'email'}).catch(e=>({error:e}));
+ acctBusy=false;if(error)track('signin_fail',{step:'code',reason:aReason(error)});if(error){acctMsg=sbErr(error);acctErr=true;renderAcct();const c2=$('aCode');if(c2){c2.value=token;c2.select()}}else{setSent(null);acctMsg='';renderAcct()}}
 async function useLink(){const raw=($('aLink').value||'').trim();let u;try{u=new URL(raw)}catch(e){acctMsg=tr('err.notLink');acctErr=true;return renderAcct()}
  const token=u.searchParams.get('token');if(!token){acctMsg=tr('err.noToken');acctErr=true;return renderAcct()}
  acctBusy=true;acctMsg=tr('acct.signingIn');acctErr=false;renderAcct();
- const ty=u.searchParams.get('type')||'email';
+ const ty=u.searchParams.get('type')||'email';aMethod='pasted_link';
  let{error}=await sb.auth.verifyOtp({token_hash:token,type:ty}).catch(e=>({error:e}));
  if(error&&ty!=='email')({error}=await sb.auth.verifyOtp({token_hash:token,type:'email'}).catch(e=>({error:e})));
- acctBusy=false;if(error){acctMsg=sbErr(error);acctErr=true}else{setSent(null);acctMsg=''}renderAcct()}
+ acctBusy=false;if(error)track('signin_fail',{step:'link',reason:aReason(error)});if(error){acctMsg=sbErr(error);acctErr=true}else{setSent(null);acctMsg=''}renderAcct()}
 // ---- cloud sync: upload local history to the signed-in account
 let syncing=false,syncErr='',syncAgain=false;
 const uid=()=>crypto.randomUUID();
@@ -781,32 +787,38 @@ async function syncAll(){await syncUp();await syncDown()}
 let lastPull=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user&&Date.now()-lastPull>10000){lastPull=Date.now();syncAll()}});
 
 if(sb){sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;
+ if(user&&!was&&(ev==='SIGNED_IN'||fromLink))track('signin_success',{method:aMethod||(fromLink?'email_link':'other')});
  if(user&&!was&&!toasted&&(ev==='SIGNED_IN'||fromLink)){toasted=true;setSent(null);acctMsg='';const em=user.email||'';setTimeout(()=>toast(tr('acct.toastIn',{email:em})),0)}
  setTimeout(()=>{renderAcct();if(user&&!was){lastPull=Date.now();syncAll()}},0)})}
 renderAcct();
 
 // ---- analytics (PostHog, anonymous; see README "Số liệu sử dụng")
 // Only behaviour events, never email or account id. Events wait in localStorage when offline.
-const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v15';
-let aid=null,aFirst=false,aQ=[],aBusy=false,aLast=Date.now();
+const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v16';
+let aid=null,aFirst=false,aQ=[],aBusy=false,aLast=Date.now(),aOff=false,aErrN=0,aFly=new Set();const AOFF_KEY='docnot.statsOff';
+try{aOff=localStorage.getItem(AOFF_KEY)==='1'}catch(e){}
 try{aid=localStorage.getItem(AID_KEY);aQ=JSON.parse(localStorage.getItem(AQ_KEY))||[]}catch(e){}
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 if(!aid){aid=uuid();aFirst=!D.sessions.length;try{localStorage.setItem(AID_KEY,aid)}catch(e){}}
 const aPlat=()=>{const u=navigator.userAgent;return/iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Mac/.test(u)?'mac':/Win/.test(u)?'windows':'other'};
 const aStandalone=()=>!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
 function aSave(){try{localStorage.setItem(AQ_KEY,JSON.stringify(aQ))}catch(e){}}
-function track(name,props){try{
+function track(name,props){try{if(aOff)return;
  aQ.push({event:name,uuid:uuid(),timestamp:new Date().toISOString(),properties:{distinct_id:aid,$process_person_profile:false,$lib:'clefinitely',app_version:APP_VER,lang:LANG,platform:aPlat(),standalone:aStandalone(),signed_in:!!user,online:navigator.onLine,...props}});
  if(aQ.length>500)aQ=aQ.slice(-500);aSave();aLast=Date.now();aFlush()}catch(e){}}
-async function aFlush(){if(!PH_KEY||aBusy||!aQ.length||!navigator.onLine)return;aBusy=true;const batch=aQ.slice(0,50);
+async function aFlush(){if(!PH_KEY||aBusy||!aQ.length||!navigator.onLine)return;aBusy=true;const batch=aQ.slice(0,50);aFly=new Set(batch.map(e=>e.uuid));
  try{const r=await fetch(PH_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:PH_KEY,batch})});
-  if(r.ok){const ids=new Set(batch.map(e=>e.uuid));aQ=aQ.filter(e=>!ids.has(e.uuid));aSave();aBusy=false;if(aQ.length)setTimeout(aFlush,500);return}}catch(e){}
- aBusy=false}
-function aBeacon(){if(!PH_KEY||!aQ.length||!navigator.sendBeacon)return;const batch=aQ.slice(0,50);
+  if(r.ok){const ids=new Set(batch.map(e=>e.uuid));aQ=aQ.filter(e=>!ids.has(e.uuid));aSave();aBusy=false;aFly.clear();if(aQ.length)setTimeout(aFlush,500);return}}catch(e){}
+ aBusy=false;aFly.clear()}
+function aBeacon(){if(!PH_KEY||!aQ.length||!navigator.sendBeacon)return;const batch=aQ.filter(e=>!aFly.has(e.uuid)).slice(0,50);if(!batch.length)return;
  try{if(navigator.sendBeacon(PH_URL,new Blob([JSON.stringify({api_key:PH_KEY,batch})],{type:'text/plain'}))){const ids=new Set(batch.map(e=>e.uuid));aQ=aQ.filter(e=>!ids.has(e.uuid));aSave()}}catch(e){}}
 const aMode=s=>s.mode==='ch'?'chord':s.mode==='iv'?'interval':s.mode==='rel'?'interval_from_note':s.drill?'slow_notes':'notes';
 window.addEventListener('online',aFlush);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')aBeacon();else{if(Date.now()-aLast>30*60*1000)track('app_open',{first_open:false,resumed:true});else aFlush()}});
+$('statsOn').checked=!aOff;$('statsOn').onchange=e=>{aOff=!e.target.checked;try{aOff?localStorage.setItem(AOFF_KEY,'1'):localStorage.removeItem(AOFF_KEY)}catch(x){}if(aOff){aQ=[];aSave()}else track('stats_on')};
+const aClean=m=>String(m||'').replace(/\S+@\S+/g,'[email]').slice(0,100);
+window.addEventListener('error',e=>{if(aErrN++<5)track('app_error',{where:'error',message:aClean(e.message),line:e.lineno||null})});
+window.addEventListener('unhandledrejection',e=>{if(aErrN++<5)track('app_error',{where:'promise',message:aClean(e.reason&&e.reason.message||e.reason)})});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(S&&!S.ab){S.ab=1;track('session_abandon',{mode:aMode(S),n_questions:S.items.length,seconds_in:Math.round((Date.now()-S.start)/1000)})}aBeacon()}else{if(Date.now()-aLast>30*60*1000)track('app_open',{first_open:false,resumed:true});else aFlush()}});
 setTimeout(()=>track('app_open',{first_open:aFirst,resumed:false}),1500);
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
