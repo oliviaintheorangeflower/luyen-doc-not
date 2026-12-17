@@ -659,8 +659,8 @@ const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.
 function todayMin(){const k=dayKey(Date.now());return Math.round(D.sessions.filter(s=>dayKey(s.start)===k).reduce((a,s)=>a+Math.max(0,(s.end||s.start)-s.start),0)/60000)}
 function renderHome(){const lv=LEVELS[D.level-1];$('hLevel').textContent=tr('lvl',{n:lv.n})+' · '+lv.name;
  const first=!D.sessions.length;$('modes').hidden=first;$('goal').hidden=first;$('steps').hidden=!first;$('doodle').hidden=!first;$('hgrid').classList.toggle('first',first);$('rushBtn').hidden=first;{const pb=rushPB();$('rushPb').textContent=pb==null?'–':pb}$('hero').classList.toggle('card',!first);$('hHead').hidden=!first;
- $('hTitle').textContent=first?tr('home.welcome'):'Clefinitely';$('goTxt').textContent=first?tr('home.startBase'):tr('home.practice5');
- const tm=Math.min(5,todayMin());$('gTxt').textContent=tm+'/5';$('gRing').setAttribute('stroke-dasharray',(189*tm/5)+' 189');$('gRing').style.opacity=tm?1:0;$('gMsg').textContent=tm>=5?tr('home.goalDone'):tm?tr('home.goalLeft',{n:5-tm}):tr('home.practice5');
+ $('hTitle').textContent=first?tr('home.welcome'):'Clefinitely';$('goTxt').textContent=first?tr('home.startBase'):tr('home.practise5');
+ const tm=Math.min(5,todayMin());$('gTxt').textContent=tm+'/5';$('gRing').setAttribute('stroke-dasharray',(189*tm/5)+' 189');$('gRing').style.opacity=tm?1:0;$('gMsg').textContent=tm>=5?tr('home.goalDone'):tm?tr('home.goalLeft',{n:5-tm}):tr('home.practise5');
  $('hInfo').textContent=first?tr('home.firstInfo'):tr('home.tagline');
  const ds=first?null:drillSet();const db=$('drill');if(ds){db.style.display='';$('drillTxt').textContent=tr('home.drillSub',{notes:ds.slow.map(kName).join(', ')})}else db.style.display='none';
  $('chTxt').textContent=D.sessions.some(x=>x.mode==='ch')?tr('home.chSub'):tr('home.chFirst');
