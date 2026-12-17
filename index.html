@@ -72,7 +72,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .big svg{width:26px;height:26px;fill:var(--acct)}
 .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:800;background:var(--soft)}
 .pill svg{width:20px;height:20px;fill:none;stroke:#E2701B;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.pill.fire{background:var(--d1);color:var(--d3)}.pill.ok{background:var(--f1);color:var(--f3)}.pill.pu{background:var(--b1);color:var(--b3)}
+.pill.fire{background:var(--d1);color:var(--d3)}.pill.fl{background:var(--accs);color:var(--acci)}.pill.fl.dn{background:var(--f1);color:var(--f3)}.pill.fl.up{background:var(--c1);color:var(--c3)}
+.drain{width:70%;max-width:420px;height:8px;margin:-4px auto 0;border-radius:999px;background:var(--line);overflow:hidden}.drain i{display:block;height:100%;width:100%;background:var(--acc);border-radius:999px}
+@media (prefers-reduced-motion:reduce){.drain i{transition:none!important}}.pill.ok{background:var(--f1);color:var(--f3)}.pill.pu{background:var(--b1);color:var(--b3)}
 .pill:empty{display:none}
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .goal svg{flex:none}.goal .ring{stroke:var(--acc);transition:stroke-dasharray .4s}.goal .rbg{stroke:var(--accs)}.goal text{fill:var(--ink);font:900 18px Nunito,ui-rounded,sans-serif}
@@ -325,10 +327,11 @@ button.wide{width:100%;min-height:56px}.mist em.okc{color:var(--oki)}
 <div class="ptop"><button class="ib" id="stop" aria-label="Dừng" data-i18n-aria="a.stop"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bar"><i id="pBar"></i></div><span id="pTime"></span><button class="ib psnd" id="pSnd" aria-pressed="true"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><span id="pSndTx"></span></button></div>
 <div class="rush" id="rushTop" hidden><div class="hearts" id="hearts" role="img"></div><div class="rsc"><small data-i18n="rush.score">Câu đúng</small><b id="rScore">0</b><span id="rPbTx"></span></div></div>
 <div class="rtier" id="rTier" hidden><div><span id="rTierTx"></span><span class="mut" id="rTierNext"></span></div><div class="bar thin"><i id="rTierBar"></i></div></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap" id="pPills"><span class="pill ok" id="pOk"></span><span class="pill fire" id="pRun"></span></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap" id="pPills"><span class="pill ok" id="pOk"></span><span class="pill fire" id="pRun"></span><span class="pill fl" id="pFl" hidden></span></div>
 <p id="pInfo"></p>
 <span class="qchip" id="qChip" hidden></span>
 <div class="paper" id="staff"></div>
+<div class="drain" id="drain" hidden aria-hidden="true"><i></i></div>
 <div class="track" id="track" role="list"></div>
 <div class="fb" id="fb" hidden></div>
 <div class="letters" id="letters"></div>
@@ -579,7 +582,8 @@ Object.assign(STR.vi,{'a.sndOn':'Đang bật tiếng, bấm để tắt','a.sndO
  'tipR':'Từ {from} {dir} {k} bậc là <em>{to}</em>. Nhớ chuỗi quãng 3: C E G B D F A.',
  'tipC':'Nốt gốc là {r} (nốt dưới cùng), nên đây là hợp âm <em>{ch}</em>.',
  'tipCi':'Người tuyết bị gãy: khe quãng 4 nằm giữa {a} và {b}. Nốt trên của khe là <em>{b}</em>, nên đây là hợp âm <em>{ch}</em>.',
- 'play.infoCh3':'Bước 3 · Thế đảo: nếu người tuyết bị gãy, nốt trên của khe quãng 4 là tên hợp âm.','home.chSub3':'Bước 3 · thế đảo, nốt trên của khe quãng 4 là tên','res.chPass3':'<b>Bạn đã qua cổng bước 3.</b><br>Cứ luyện tiếp để nhanh hơn. Thế đảo 2 sẽ được thêm sau.','sk.chInv':'Thế đảo'});
+ 'play.infoCh3':'Bước 3 · Thế đảo: nếu người tuyết bị gãy, nốt trên của khe quãng 4 là tên hợp âm.','home.chSub3':'Bước 3 · thế đảo, nốt trên của khe quãng 4 là tên','res.chPass3':'<b>Bạn đã qua cổng bước 3.</b><br>Cứ luyện tiếp để nhanh hơn. Thế đảo 2 sẽ được thêm sau.','sk.chInv':'Thế đảo',
+ 'play.infoCh2':'Bước 2 · Nháy: hợp âm hiện ngắn rồi tắt. Nhìn cả khối, nốt dưới cùng là tên.','home.chSub2':'Bước 2 · nháy hợp âm, nhìn cả khối','play.flash':'Nháy {s}','res.chPass2':'<b>Bạn đã qua cổng bước 2.</b><br>Nhìn hợp âm nháy 0,7 giây vẫn đúng từ 80% trở lên. Cứ luyện tiếp để nháy ngắn hơn nữa.'});
 Object.assign(STR.en,{'a.sndOn':'Sound on, tap to mute','a.sndOff':'Sound off, tap to turn on','tr.ok':'Question {n}: right','tr.bad':'Question {n}: wrong',
  'fb2.main':'Main slip · {k}/{n} mistakes','fb2.noneH':'No mistakes','fb2.noneP':'Nothing to analyze this time.',
  'cat.step':'One step off','cat.skip':'Two steps off (next line/space)','cat.clef':'Wrong clef','cat.far':'Far off (3+ steps)','cat.chord':'Wrong chord',
@@ -601,7 +605,8 @@ Object.assign(STR.en,{'a.sndOn':'Sound on, tap to mute','a.sndOff':'Sound off, t
  'tipR':'From {from} go {dir} {k} steps to <em>{to}</em>. Remember the chain of thirds: C E G B D F A.',
  'tipC':'The root is {r} (the bottom note), so this is <em>{ch}</em>.',
  'tipCi':'The snowman is broken: the gap of a 4th sits between {a} and {b}. The top note of the gap is <em>{b}</em>, so this is the <em>{ch}</em> chord.',
- 'play.infoCh3':'Step 3 · Inversions: if the snowman is broken, the top note of the 4th gap is the chord name.','home.chSub3':'Step 3 · inversions, the top note of the 4th gap is the name','res.chPass3':'<b>You’ve passed step 3.</b><br>Keep practicing to get faster. Second inversions will be added later.','sk.chInv':'Inversions'});
+ 'play.infoCh3':'Step 3 · Inversions: if the snowman is broken, the top note of the 4th gap is the chord name.','home.chSub3':'Step 3 · inversions, the top note of the 4th gap is the name','res.chPass3':'<b>You’ve passed step 3.</b><br>Keep practicing to get faster. Second inversions will be added later.','sk.chInv':'Inversions',
+ 'play.infoCh2':'Step 2 · Flash: the chord shows briefly, then hides. Take in the whole shape; the bottom note is the name.','home.chSub2':'Step 2 · chord flash, see the whole shape','play.flash':'Flash {s}','res.chPass2':'<b>You’ve passed step 2.</b><br>You still get 80% or more with a 0.7-second flash. Keep practicing to go even shorter.'});
 // first visit: follow the device language (Vietnamese device → vi, anything else → en); the VI/EN button on Home overrides it
 const autoLang=()=>{try{return (navigator.languages||[navigator.language||'']).some(l=>/^vi\b/i.test(l))?'vi':'en'}catch(e){return 'vi'}};
 let LANG=autoLang();
@@ -632,8 +637,10 @@ const CH_ROOTS3=[28,29,30,31,32,33]; // roots for inversion steps: the highest n
 // note indexes of a triad: inv 0 = root position, 1 = first inversion (root on top), 2 = second inversion
 const chIdx=(i,inv)=>inv===1?[i+2,i+4,i+7]:inv===2?[i+4,i+7,i+9]:[i,i+2,i+4];
 const chKeys=(i,inv)=>chIdx(i,inv).map(key);
+// step 2 (flash): every session starts at 2 s; 2 right in a row → 15% shorter, a wrong answer → 20% longer
+const FL0=2000,FL_MIN=300,FL_MAX=3000,FL_GATE=700;
 const CH_KEY={c:'C',d:'Dm',e:'Em',f:'F',g:'G',a:'Am'};
-const CH_STEPS=[1,2,3,4].map(n=>({n,get name(){return tr('chs'+n+'.name')},get d(){return tr('chs'+n+'.d')},ready:n===1||n===3}));
+const CH_STEPS=[1,2,3,4].map(n=>({n,get name(){return tr('chs'+n+'.name')},get d(){return tr('chs'+n+'.d')},ready:n<=3}));
 
 // storage
 const KEY='docnot.v1';
@@ -671,7 +678,7 @@ function renderHome(){const lv=LEVELS[D.level-1];$('hLevel').textContent=tr('lvl
  const tm=Math.min(5,todayMin());$('gTxt').textContent=tm+'/5';$('gRing').setAttribute('stroke-dasharray',(189*tm/5)+' 189');$('gRing').style.opacity=tm?1:0;$('gMsg').textContent=tm>=5?tr('home.goalDone'):tm?tr('home.goalLeft',{n:5-tm}):tr('home.practise5');
  $('hInfo').textContent=first?tr('home.firstInfo'):tr('home.tagline');
  const ds=first?null:drillSet();const db=$('drill');if(ds){db.style.display='';$('drillTxt').textContent=tr('home.drillSub',{notes:ds.slow.map(kName).join(', ')})}else db.style.display='none';
- $('chTxt').textContent=D.sessions.some(x=>x.mode==='ch')?tr((D.chStep||1)===3?'home.chSub3':'home.chSub'):tr('home.chFirst');
+ $('chTxt').textContent=D.sessions.some(x=>x.mode==='ch')?tr({2:'home.chSub2',3:'home.chSub3'}[D.chStep||1]||'home.chSub'):tr('home.chFirst');
  const s=streak();$('streak').innerHTML=s?FLAME+tr('home.streak',{n:s}):''}
 $('go').onclick=()=>{audioInit();start(!D.sessions.length)};
 $('rushBtn').onclick=()=>{audioInit();start(false,undefined,'rush')};
@@ -701,7 +708,14 @@ $('snd').onclick=()=>sndToggle('settings');$('pSnd').onclick=()=>sndToggle('play
 // the question's own sound plays as soon as it is shown (notes: the note; intervals: both notes; chords: the chord)
 function playQ(){if(!Q||!D.sound)return;if(!syn){const q=Q;audioInit().then(()=>{if(Q===q&&syn&&!lock)playQ()});return}
  if(Q.ch)playChord(Q.i,Q.inv);else if(Q.i0!=null){playNote(Q.i0);const q=Q;setTimeout(()=>{if(Q===q)playNote(q.i)},250)}else playNote(Q.i)}
-function showQ(){draw();const t=performance.now();Q.t0=t;renderTrack();playQ()}
+let flT=0;
+const isFl=()=>!!(S&&S.mode==='ch'&&S.h===2);
+function showQ(){clearTimeout(flT);draw();const t=performance.now();Q.t0=t;renderTrack();playQ();flash()}
+// step 2: hide the chord after S.fl ms; the orange bar drains over the same time. Answering early is allowed.
+function flash(){const dr=$('drain'),on=isFl()&&!!Q;dr.hidden=!on;if(!on)return;const q=Q,ms=S.fl,i=dr.firstChild;q.fl=ms;
+ i.style.transition='none';i.style.width='100%';void i.offsetWidth;i.style.transition='width '+ms+'ms linear';i.style.width='0%';
+ flT=setTimeout(()=>{if(Q===q){q.hid=true;draw()}},ms)}
+function flPill(dir){const p=$('pFl'),on=isFl();p.hidden=!on;if(!on)return;p.textContent=tr('play.flash',{s:sec(S.fl)});p.classList.toggle('dn',dir<0);p.classList.toggle('up',dir>0)}
 $('staff').addEventListener('click',()=>{if(S&&Q)playQ()});
 renderSnd();
 function renderLang(){$('langVal').textContent=tr('set.langName')}
@@ -767,7 +781,7 @@ function draw(){const V=window.VexFlow,el=$('staff');if(!V){el.textContent=tr('l
  const sv=el.querySelector('svg');sv.setAttribute('viewBox','0 0 '+W+' '+H);const box=el.firstChild;box.style.width='100%';box.style.maxWidth='600px';box.style.height='auto';sv.style.width='100%';sv.style.height='auto';
  const st=new V.Stave(10,25,W-20).addClef(Q.c==='t'?'treble':'bass').setContext(ctx);st.draw();
  const cl=Q.c==='t'?'treble':'bass';
- if(Q.ch){V.Formatter.FormatAndDraw(ctx,st,[new V.StaveNote({clef:cl,keys:chKeys(Q.i,Q.inv||0),duration:'w'})]);return}
+ if(Q.ch){if(!Q.hid)V.Formatter.FormatAndDraw(ctx,st,[new V.StaveNote({clef:cl,keys:chKeys(Q.i,Q.inv||0),duration:'w'})]);return}
  if(Q.i0!=null){const n0=new V.StaveNote({clef:cl,keys:[key(Q.i0)],duration:'w'}),n1=new V.StaveNote({clef:cl,keys:[key(Q.i)],duration:'w'});
   if(S&&(S.mode==='rel'||Q.t==='rel')){try{n0.addModifier(new V.Annotation(U(L[Q.i0%7])).setVerticalJustification(V.Annotation.VerticalJustify.BOTTOM),0)}catch(e){}}
   V.Formatter.FormatAndDraw(ctx,st,[n0,n1]);return}
@@ -779,12 +793,12 @@ function setPad(mode){$('letters').classList.toggle('ch',mode==='ch');if(mode===
 function start(base,drill,mode,fixKeys){
  const plan=[];if(base){for(let k=0;k<BASE_N;k++)plan.push(1+Math.floor(k/5))}
  const cb=mode==='ch'&&!D.sessions.some(x=>x.mode==='ch');
- S={id:Date.now(),start:Date.now(),base,cb,drill:drill||null,mode:mode||null,plan,n:0,items:[],weak:base?[]:weakSet(D.level),wiv:mode&&mode!=='ch'?weakIv(mode):[],wch:mode==='ch'&&!cb?weakCh():[],h:mode==='ch'?(cb?1:(D.chStep||1)):undefined};Q=null;const rush=mode==='rush',mix=MIX(mode);if(mix){Object.assign(S,{pad:undefined,wiv:[],wch:[]});if(rush)Object.assign(S,{lives:3,score:0,pause:0,ps:null,maxT:1,pb0:rushPB()});else S.fix=(fixKeys&&fixKeys.length?fixKeys:openErrs().slice(0,12).map(e=>e.k))}else setPad(mode);
+ S={id:Date.now(),start:Date.now(),base,cb,drill:drill||null,mode:mode||null,plan,n:0,items:[],weak:base?[]:weakSet(D.level),wiv:mode&&mode!=='ch'?weakIv(mode):[],wch:mode==='ch'&&!cb?weakCh():[],h:mode==='ch'?(cb?1:(D.chStep||1)):undefined};if(S.h===2&&mode==='ch')Object.assign(S,{fl:FL0,flRun:0});Q=null;const rush=mode==='rush',mix=MIX(mode);if(mix){Object.assign(S,{pad:undefined,wiv:[],wch:[]});if(rush)Object.assign(S,{lives:3,score:0,pause:0,ps:null,maxT:1,pb0:rushPB()});else S.fix=(fixKeys&&fixKeys.length?fixKeys:openErrs().slice(0,12).map(e=>e.k))}else setPad(mode);
  if(!base&&!drill&&!mode){const pool=new Set(LEVELS[D.level-1].pool.map(([c,i])=>c+i));for(const e of openErrs())if(e.k[0]==='n'&&pool.has(e.k.slice(2))&&!S.weak.includes(e.k.slice(2))&&S.weak.length<6)S.weak.push(e.k.slice(2))}
  for(const id of ['rushTop','rTier'])$(id).hidden=!rush;$('qChip').hidden=!mix;$('pPills').hidden=rush;$('pInfo').hidden=rush;
- $('pInfo').textContent=rush?'':mode==='fix'?tr('fix.info',{n:S.fix.length}):mode==='ch'?(cb?tr('play.infoChBase'):tr(S.h===3?'play.infoCh3':'play.infoCh')+(S.wch.length?tr('play.extra',{list:S.wch.join(', ')}):'')):mode==='iv'?tr('play.infoIv')+wivTxt():mode==='rel'?tr('play.infoRel')+wivTxt():drill?(tr('play.infoDrill',{notes:drill.slow.map(kName).join(', ')})+(drill.anchors.length?tr('play.infoAnchors',{notes:drill.anchors.map(kName).join(', ')}):'')):base?tr('play.infoBase'):tr('play.infoLevel',{n:D.level,name:LEVELS[D.level-1].name});
+ $('pInfo').textContent=rush?'':mode==='fix'?tr('fix.info',{n:S.fix.length}):mode==='ch'?(cb?tr('play.infoChBase'):tr({2:'play.infoCh2',3:'play.infoCh3'}[S.h]||'play.infoCh')+(S.wch.length?tr('play.extra',{list:S.wch.join(', ')}):'')):mode==='iv'?tr('play.infoIv')+wivTxt():mode==='rel'?tr('play.infoRel')+wivTxt():drill?(tr('play.infoDrill',{notes:drill.slow.map(kName).join(', ')})+(drill.anchors.length?tr('play.infoAnchors',{notes:drill.anchors.map(kName).join(', ')}):'')):base?tr('play.infoBase'):tr('play.infoLevel',{n:D.level,name:LEVELS[D.level-1].name});
  track('session_start',{mode:aMode(S),level:mode==='ch'||mix?null:D.level,...(mode==='fix'?{n_errors:S.fix.length}:{}),...(rush?{rush_pb:S.pb0}:{}),is_baseline:!!(base||cb),...aFirstSrc()});
- show('play');$('fb').textContent='';$('fb').className='fb';pStats();renderRush();tick();pick()}
+ show('play');$('fb').textContent='';$('fb').className='fb';pStats();flPill(0);renderRush();tick();pick()}
 function pStats(){if(!S)return;const its=S.items;let r=0;for(let k=its.length-1;k>=0&&its[k].ok;k--)r++;$('pOk').textContent=its.length?tr('play.correct',{n:its.filter(x=>x.ok).length}):'';$('pRun').innerHTML=r>=3?FLAME+tr('play.run',{n:r}):''}
 function tick(){if(!S)return;const cnt=S.base||S.cb,rush=S.mode==='rush',dur=rush?SESSION_MS:S.drill||S.mode?DRILL_MS:SESSION_MS,el=rush?rushEl():Date.now()-S.start,f=cnt?S.n/BASE_N:el/dur;$('pBar').style.width=Math.min(100,f*100)+'%';const left=Math.max(0,Math.ceil((dur-el)/1000)),tt=cnt?S.n+'/'+BASE_N:Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if($('pTime').textContent!==tt)$('pTime').textContent=tt;if(!cnt&&f>=1)return finish(false,rush?'time':undefined);if(S)requestAnimationFrame(tick)}
 $('letters').innerHTML=L.split('').map(l=>`<button data-l="${l}">${U(l)}</button>`).join('');
@@ -792,20 +806,21 @@ $('letters').addEventListener('pointerdown',e=>{const b=e.target.closest('button
 document.addEventListener('keydown',e=>{if(!$('play').classList.contains('on'))return;if(e.key.toLowerCase()==='m'&&!e.metaKey&&!e.ctrlKey){sndToggle('play');return}const k=e.key.toLowerCase(),md=S&&MIX(S.mode)?(Q&&(Q.t==='ch'||Q.t==='iv')?Q.t:null):S&&S.mode;if(md==='ch'){const n=CH_KEY[k];if(n)answer(n,$('letters').querySelector(`[data-l="${n}"]`));return}if(k.length===1&&(md==='iv'?'2345'.includes(k):L.includes(k)))answer(k,$('letters').querySelector(`[data-l="${k}"]`))});
 function stepDiff(a,b){let d=(L.indexOf(a)-L.indexOf(b)+7)%7;return Math.min(d,7-d)}
 function answer(l,btn){if(!S||!Q||lock)return;const rt=performance.now()-Q.t0,rush=S.mode==='rush',mix=MIX(S.mode),iv=S.mode==='iv'||Q.t==='iv',ch=S.mode==='ch'||Q.t==='ch',rel=S.mode==='rel'||Q.t==='rel',right=ch?Q.ch:iv?String(Q.d+1):L[Q.i%7],ok=l===right;
- const it={t:Date.now(),s:S.id,c:Q.c,i:Q.i,lv:Q.lv,a:l,ok,rt:Math.round(rt),base:S.base};if(S.drill)it.drill=1;if(mix){it.mode=S.mode;it.q=Q.t;delete it.lv;if(ch)it.ch=Q.ch;else if(Q.i0!=null){it.i0=Q.i0;it.iv=Q.d+1;it.up=Q.i>Q.i0}}else if(ch){it.mode='ch';it.ch=Q.ch;it.h=S.h||1;it.inv=Q.inv||0;delete it.lv;if(S.cb)it.cb=1}else if(S.mode){it.mode=S.mode;it.i0=Q.i0;it.iv=Q.d+1;it.up=Q.i>Q.i0}
+ const it={t:Date.now(),s:S.id,c:Q.c,i:Q.i,lv:Q.lv,a:l,ok,rt:Math.round(rt),base:S.base};if(S.drill)it.drill=1;if(mix){it.mode=S.mode;it.q=Q.t;delete it.lv;if(ch)it.ch=Q.ch;else if(Q.i0!=null){it.i0=Q.i0;it.iv=Q.d+1;it.up=Q.i>Q.i0}}else if(ch){it.mode='ch';it.ch=Q.ch;it.h=S.h||1;it.inv=Q.inv||0;delete it.lv;if(S.cb)it.cb=1;if(Q.fl)it.fl=Q.fl}else if(S.mode){it.mode=S.mode;it.i0=Q.i0;it.iv=Q.d+1;it.up=Q.i>Q.i0}
  if(!ok&&!iv&&!ch){const d=stepDiff(l,right);it.err=d===1?'lech1':d===2?'lech2':'khac'}else if(ok&&!S.mode&&rt>3000)it.slow=true;
+ if(isFl()&&Q.fl){const o=S.fl;if(ok){if(++S.flRun>=2){S.fl=Math.max(FL_MIN,Math.round(S.fl*.85));S.flRun=0}}else{S.fl=Math.min(FL_MAX,Math.round(S.fl*1.2));S.flRun=0}flPill(S.fl-o)}
  S.items.push(it);D.items.push(it);if(D.items.length>5000)D.items=D.items.slice(-5000);save();
  lock=true;if(ok&&btn)btn.classList.add('ok');let wait=160;
  if(!ok){wait=400;if(rush){S.lives--;S.ps=Date.now()}}else if(rush){S.score++;S.maxT=Math.max(S.maxT,rushTier())}pStats();renderRush();renderTrack();
  setTimeout(()=>{for(const b of $('letters').children)b.classList.remove('ok','bad');lock=false;if(!S)return;S.n++;if(rush){if(S.ps){S.pause+=Date.now()-S.ps;S.ps=null}if(S.lives<=0)return finish(false,'lives')}if((S.base||S.cb)&&S.n>=BASE_N)return finish();pick()},wait)}
 $('stop').onclick=()=>finish(true);
 
-function finish(early,why){if(!S)return;const s=S;S=null;const rush=s.mode==='rush';if(rush){why=why||(early?'quit':'time');if(s.ps){s.pause+=Date.now()-s.ps;s.ps=null}}const newPb=rush&&why!=='quit'&&s.score>0&&(s.pb0==null||s.score>s.pb0);
+function finish(early,why){if(!S)return;clearTimeout(flT);$('drain').hidden=true;const s=S;S=null;const rush=s.mode==='rush';if(rush){why=why||(early?'quit':'time');if(s.ps){s.pause+=Date.now()-s.ps;s.ps=null}}const newPb=rush&&why!=='quit'&&s.score>0&&(s.pb0==null||s.score>s.pb0);
  {const ok=s.items.filter(x=>x.ok),mm=med(ok.map(x=>x.rt));track('session_end',{mode:aMode(s),level:s.mode==='ch'||s.base||MIX(s.mode)?null:D.level,is_baseline:!!(s.base||s.cb),stopped_early:!!early,n_questions:s.items.length,accuracy:s.items.length?Math.round(ok.length/s.items.length*100)/100:null,median_ms:mm==null?null:Math.round(mm),duration_s:Math.round((Date.now()-s.start)/1000),...(rush?{score:s.score,end_reason:why,is_new_pb:newPb,max_tier:s.maxT,lives_left:s.lives}:{})})}
  if(!s.items.length){show('home');return}
  const its=s.items,acc=its.filter(x=>x.ok).length/its.length,m=med(its.filter(x=>x.ok).map(x=>x.rt));
  const prev=s.mode==='ch'?[...D.sessions].reverse().find(x=>x.mode==='ch'):[...D.sessions].reverse().find(x=>!x.base&&x.lv===D.level&&!!x.drill===!!s.drill&&(x.mode||null)===s.mode);
- const rec={id:s.id,start:s.start,end:Date.now(),base:s.base,drill:s.drill?1:0,mode:s.mode||undefined,lv:s.base||s.mode==='ch'?null:D.level,n:its.length,acc,med:m};if(s.mode==='ch'){rec.h=s.h||1;if(s.cb)rec.cb=1}
+ const rec={id:s.id,start:s.start,end:Date.now(),base:s.base,drill:s.drill?1:0,mode:s.mode||undefined,lv:s.base||s.mode==='ch'?null:D.level,n:its.length,acc,med:m};if(s.mode==='ch'){rec.h=s.h||1;if(s.cb)rec.cb=1;if(s.fl)rec.fl=s.fl}
  if(s.mode==='fix'){rec.lv=null;rec.fix=s.fix}
  if(rush){rec.lv=null;rec.score=s.score;rec.why=why;rec.tier=s.maxT;rec.pb0=s.pb0;rec.newPb=newPb}
  let sugg=null;
@@ -824,7 +839,7 @@ const MIX=m=>m==='rush'||m==='fix';
 function errKey(x){const q=x.q||(x.mode==='ch'?'ch':x.mode==='iv'?'iv':x.mode==='rel'?'rel':x.mode?null:'note');if(!q)return null;
  if(q==='ch')return x.ch?'c:'+x.ch:null;if(q==='iv'||q==='rel')return x.iv?(q==='iv'?'v:':'r:')+x.iv+(x.up?'u':'d'):null;return'n:'+x.c+x.i}
 function errModel(){const E={};for(const x of D.items){const k=errKey(x);if(!k)continue;const e=E[k]||(E[k]={k,open:false,days:new Set,fast:0,ev:[],wr:{},res:0,rel:false,slow:null});
- const bad=!x.ok||x.rt>3000;
+ const bad=!x.ok||(x.rt>3000&&!x.fl); // flash answers only count when wrong
  if(bad){if(!e.open){if(e.res)e.rel=true;e.ev=[];e.wr={}}e.open=true;e.days=new Set;e.fast=0;e.ev.push(x);if(!x.ok)e.wr[x.a]=(e.wr[x.a]||0)+1;else e.slow=x.rt}
  else if(e.open){e.days.add(dayKey(x.t));if(x.rt<1500)e.fast++;if(e.days.size>=7&&e.fast>=3){e.open=false;e.res=x.t;e.rel=false}}}
  return Object.values(E)}
@@ -844,7 +859,7 @@ let eWin=7,eAll=false;
 function renderErrBtn(){const op=openErrs();$('errBtn').hidden=!D.items.length;$('errN').textContent=op.length;$('errSub').textContent=op.length?tr('err.sub',{n:op.length,k:errShort(op[0])}):tr('err.subNone')}
 function renderErrs(){const all=errModel(),op=all.filter(e=>e.open).sort((a,b)=>b.ev.length-a.ev.length||errLast(b)-errLast(a)),since=Date.now()-eWin*864e5;
  for(const b of $('eWin').children)b.setAttribute('aria-pressed',+b.dataset.w===eWin);
- const evs=D.items.filter(x=>x.t>=since&&errKey(x)&&(!x.ok||x.rt>3000)),fixed=all.filter(e=>!e.open&&e.res>=since).length;
+ const evs=D.items.filter(x=>x.t>=since&&errKey(x)&&(!x.ok||(x.rt>3000&&!x.fl))),fixed=all.filter(e=>!e.open&&e.res>=since).length;
  $('eSum').innerHTML=`<div><b>${evs.length}</b><small>${tr('err.total',{w:eWin})}</small></div><div class="e-open"><b>${op.length}</b><small>${tr('err.open')}</small></div><div class="e-fixed"><b>${fixed}</b><small>${tr('err.fixed')}</small></div>`;
  const lst=eAll?op:op.slice(0,5);
  $('eList').innerHTML='<b class="eh">'+tr('err.most')+'</b>'+(op.length?lst.map(e=>{const t=errType(e.k),w=Object.entries(e.wr).sort((a,b)=>b[1]-a[1])[0];const det=w?tr(t==='iv'?'err.confuseIv':'err.confuse',{a:t==='note'||t==='rel'?U(w[0]):w[0]}):tr('err.slowD',{s:sec(e.slow)});
@@ -939,7 +954,7 @@ function renderRes(rec,its,prev,base,drill,mode,cb){
  h+=eBlock(its);if(sl)h+='<div class="note">'+tr('tip.slow',{n:sl})+'</div>';
  if(mode==='ch'){if(cb)h+=`<div class="note"><b>${tr('res.chMark',{acc:pct(rec.acc),s:sec(rec.med)})}</b><br><span class="mut">${tr('res.chNext')}</span></div>`;
   const by=chStats(its);h+='<div class="note"><b>'+tr('res.byCh')+'</b><table><tr><th>'+tr('th.ch')+'</th><th>'+tr('th.acc')+'</th><th>'+tr('th.time')+'</th></tr>'+CHN.map(n=>{const g=by[n]||[];return`<tr><td><b>${n}</b></td><td>${g.length?pct(g.filter(x=>x.ok).length/g.length)+' · '+g.length:'–'}</td><td>${g.length?sec(med(g.filter(x=>x.ok).map(x=>x.rt))):'–'}</td></tr>`}).join('')+'</table></div>';
-  if(!cb&&chReady(rec.h||1))h+='<div class="note up">'+tr((rec.h||1)===3?'res.chPass3':'res.chPass_h')+'</div>'}
+  if(!cb&&chReady(rec.h||1))h+='<div class="note up">'+tr({2:'res.chPass2',3:'res.chPass3'}[rec.h||1]||'res.chPass_h')+'</div>'}
  else if(mode){h+='<div class="note"><b>'+tr('res.byIv')+'</b><table><tr><th>'+tr('th.iv')+'</th><th>'+tr('th.up')+'</th><th>'+tr('th.down')+'</th></tr>'+[2,3,4,5].map(q=>{const f=up=>{const g=its.filter(x=>x.iv===q&&x.up===up);return g.length?pct(g.filter(x=>x.ok).length/g.length)+' · '+sec(med(g.filter(x=>x.ok).map(x=>x.rt))):'–'};return`<tr><td>${q}</td><td>${f(true)}</td><td>${f(false)}</td></tr>`}).join('')+'</table></div>'}
  if(drill){const keys=[...drill.slow,...drill.anchors];h+='<div class="note"><b>'+tr('res.byNote')+'</b> <span class="mut">'+tr('res.byNoteSub')+'</span><table>'+keys.map(k=>{const now=its.filter(x=>x.c+x.i===k),before=NI().filter(x=>x.c+x.i===k&&x.s!==rec.id).slice(-20);const mn=med(now.filter(x=>x.ok).map(x=>x.rt)),mb=med(before.filter(x=>x.ok).map(x=>x.rt));return`<tr><td>${kName(k)}</td><td>${sec(mb)} → <b>${sec(mn)}</b></td><td>${now.length?pct(now.filter(x=>x.ok).length/now.length):'–'}</td></tr>`}).join('')+'</table></div>'}
  if(!base&&!mode){const ready=levelReady(D.level);if(ready&&D.level<4)h+=`<div class="note up"><b>${tr('res.ready',{n:D.level+1})}</b><div class="row"><button id="up">${tr('res.up',{n:D.level+1})}</button></div></div>`}
@@ -951,7 +966,7 @@ $('again').onclick=()=>{audioInit();if(lastMode==='fix')return start(false,undef
 const I_HOME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>',I_PROG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg>';
 function doneBtn(mode){const b=$('done'),h=mode==='rush',l=tr(h?'res.toHome':'res.toProg');b.innerHTML=h?I_HOME:I_PROG;b.setAttribute('aria-label',l);b.title=l}
 
-function chReady(h){const l=CI().filter(x=>x.h===h&&!x.cb).slice(-30);if(l.length<30)return false;const a=l.filter(x=>x.ok).length/l.length,m=med(l.filter(x=>x.ok).map(x=>x.rt)),g=h===1?[.9,1500]:[.85,2000];return a>=g[0]&&m!=null&&m<=g[1]}
+function chReady(h){const l=CI().filter(x=>x.h===h&&!x.cb).slice(-30);if(l.length<30)return false;const a=l.filter(x=>x.ok).length/l.length,m=med(l.filter(x=>x.ok).map(x=>x.rt)),g=h===1?[.9,1500]:[.85,2000];if(h===2)return a>=.8&&l.every(x=>x.fl&&x.fl<=FL_GATE);return a>=g[0]&&m!=null&&m<=g[1]}
 function lastN(lv,n){return NI().filter(x=>x.lv===lv&&!x.base&&!x.drill).slice(-n)}
 function levelReady(lv){const l=lastN(lv,30);if(l.length<30)return false;const a=l.filter(x=>x.ok).length/l.length,m=med(l.filter(x=>x.ok).map(x=>x.rt));return a>=.9&&m!=null&&m<1500}
 
@@ -1175,7 +1190,7 @@ setTimeout(()=>track('app_open',{first_open:aFirst,resumed:false,...aSrc,...aFir
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 show('home');
-window.__app={start,answer:(l)=>answer(l,null),get Q(){return Q},finish};
+window.__app={start,answer:(l)=>answer(l,null),get Q(){return Q},get S(){return S},finish};
 }
 </script>
 </body>
