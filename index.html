@@ -179,7 +179,12 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .row button{flex:1 1 140px}
 .acts{display:flex;flex-direction:column;gap:14px;margin-top:auto}
+.rleft{display:contents}.rleft .acts{order:3}
+@media(max-width:899px){#res .rleft .acts{position:sticky;bottom:0;z-index:2;margin:0 -20px -28px;padding:14px 20px max(14px,env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -10px 16px -6px light-dark(rgba(46,37,32,.12),rgba(0,0,0,.4));display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px}#res .rleft .acts .big{order:2;min-height:56px;font-size:19px;margin:0}#res .rleft .acts #done{order:1;min-height:56px}}.rright{order:2;display:flex;flex-direction:column;gap:12px}
 .acts .big{min-height:64px;font-size:21px}
+#done.icn{padding:0;display:flex;align-items:center;justify-content:center}#done.icn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pcta{position:sticky;bottom:0;z-index:2;margin:auto -20px -28px;padding:12px 20px max(14px,env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -10px 16px -6px light-dark(rgba(46,37,32,.12),rgba(0,0,0,.4));display:flex;flex-direction:column;gap:8px}
+.pcta .big{margin:0;min-height:56px;font-size:19px}.pcta .sec{min-height:46px}.pcta small{text-align:center;color:var(--mut);font-size:13px;font-weight:700}
 .acts #done{min-height:56px;font-size:18px;border-radius:20px}
 .note{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;line-height:1.5}
 .note.up{background:var(--accs);border:3px solid var(--acc);border-bottom-width:6px;color:var(--acci)}
@@ -272,9 +277,11 @@ button.wide{width:100%;min-height:56px}.mist em.okc{color:var(--oki)}
  #play{max-width:800px}
  .paper{padding:20px}
  .letters{gap:12px}.letters button{min-height:92px;font-size:32px}
- #res .rgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
- #res .stats b{font-size:36px}
- #res .stats{grid-template-columns:repeat(3,minmax(0,1fr))}#res .stats div:nth-child(3){grid-column:auto}
+ #res .rgrid{flex:1;display:grid;grid-template-columns:360px minmax(0,1fr);gap:44px;align-items:start}
+ #res .rleft{display:flex;flex-direction:column;gap:16px;position:sticky;top:32px}#res .rleft .acts{order:0;margin-top:4px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}#res .rleft .acts .big{order:2;margin:0;min-height:64px;font-size:22px}#res .rleft .acts #done{order:1;min-height:64px}
+ .pcta{margin:auto -40px -40px;padding:12px 40px 16px;display:grid;grid-template-columns:2fr 1fr;align-items:center;column-gap:12px;row-gap:4px}.pcta .big{min-height:56px;font-size:20px}.pcta .sec{min-height:56px;margin:0}.pcta small{grid-column:1/-1}.pcta .big:only-of-type{grid-column:1/-1}
+ #res .stats b{font-size:32px}
+ #res .stats{grid-template-columns:repeat(2,minmax(0,1fr))}#res .stats div:nth-child(3){grid-column:1/-1}
  #prog,#data{max-width:800px}
  #prog .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
  .ptabs button b{font-size:32px}
@@ -330,13 +337,13 @@ button.wide{width:100%;min-height:56px}.mist em.okc{color:var(--oki)}
 
 <section class="scr" id="res">
 <div class="rgrid">
-<div style="display:flex;flex-direction:column;gap:18px">
+<div class="rleft">
 <div class="rhero"><svg width="110" height="110" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--e1)"/><circle cx="18" cy="26" r="5" fill="#F4A3A3"/><circle cx="104" cy="22" r="4" fill="#94B4F5"/><circle cx="108" cy="92" r="5" fill="#8FD18C"/><circle cx="14" cy="88" r="4" fill="#B79AF2"/><path d="M60 22l11 23 25 3-18 17 5 25-23-12-23 12 5-25-18-17 25-3z" fill="#FFC531" stroke="#E0A100" stroke-width="3" stroke-linejoin="round"/></svg><h2 id="rTitle">Kết quả</h2></div>
 <div class="stats" id="rStats"></div>
+<div class="acts"><button class="big" id="again" data-i18n="res.again">Luyện thêm</button><button id="done" class="icn"></button></div>
 </div>
-<div style="display:flex;flex-direction:column;gap:12px">
+<div class="rright">
 <div id="rNotes" style="display:flex;flex-direction:column;gap:12px"></div>
-<div class="acts"><button class="big" id="again" data-i18n="res.again">Luyện thêm</button><button id="done" data-i18n="res.done">Xong</button></div>
 </div>
 </div>
 </section>
@@ -366,6 +373,7 @@ button.wide{width:100%;min-height:56px}.mist em.okc{color:var(--oki)}
 <div class="row lv" id="chSteps" style="margin-top:10px"></div>
 <div id="chTbl"></div>
 </div>
+<div class="pcta" id="pcta"></div>
 </section>
 <section class="scr" id="errs">
 <div class="top" style="justify-content:flex-start"><button class="ib" id="eBack" aria-label="Về Tiến độ" data-i18n-aria="a.backProg"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="flex:1" data-i18n="err.title">Báo cáo lỗi</h2></div>
@@ -378,7 +386,7 @@ button.wide{width:100%;min-height:56px}.mist em.okc{color:var(--oki)}
 </section>
 
 <section class="scr" id="data">
-<div class="top" style="justify-content:flex-start"><button class="ib" id="dBack" aria-label="Về Tiến độ" data-i18n-aria="a.backProg"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="flex:1" data-i18n="data.title">Tài khoản và sao lưu</h2></div>
+<div class="top" style="justify-content:flex-start"><button class="ib" id="dBack" aria-label="Về" data-i18n-aria="a.back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="flex:1" data-i18n="data.title">Tài khoản và sao lưu</h2></div>
 <div class="card bk">
 <h3 data-i18n="acct.title">Tài khoản</h3>
 <div id="acct" class="acct"></div>
@@ -435,7 +443,8 @@ const STR={vi:{
  'tip.e1':'{n} lần chọn lệch 1 nốt, thường là do đếm nhầm','tip.e2':'{n} lần lệch 2 nốt, tức nhầm sang dòng hoặc khe kề bên','tip.e2both':', hoặc đọc nhầm khóa Sol với khóa Fa','tip.slow':'{n} lần đúng nhưng mất hơn 3 giây, có thể bạn vẫn đang đếm từ C',
  'res.byIv':'Theo từng quãng','th.iv':'Quãng','th.up':'Đi lên','th.down':'Đi xuống','th.note':'Nốt','th.acc':'Đúng','th.time':'Thời gian',
  'res.byNote':'Từng nốt trong buổi này','res.byNoteSub':'(so với trước buổi)','res.ready':'Bạn đã đủ điều kiện lên cấp {n}.','res.up':'Lên cấp {n}',
- 'res.again':'Luyện thêm','res.done':'Xong',
+ 'res.again':'Luyện thêm','res.done':'Xong','res.toProg':'Xem tiến độ','res.toHome':'Về màn chính',
+ 'pc.five':'Luyện 5 phút · cấp {n}','pc.subN':'5 phút ở cấp đang chọn · nốt chậm: bài 3 phút','pc.subN1':'5 phút ở cấp đang chọn','pc.subBase':'Khoảng 2 phút, app đề xuất cấp hợp với bạn','pc.subQ':'Mỗi bài 3 phút','pc.subH':'3 phút · bước đang luyện',
  'prog.title':'Tiến độ','prog.skills':'Kỹ năng','prog.skillsSub':'· 30 câu gần nhất','prog.levels':'Chọn cấp','prog.recent':'{s} · {n} câu gần nhất','prog.none':'chưa luyện',
  'prog.current':'Đang luyện · ','prog.total':'{n} câu đã trả lời','prog.byNote':'Từng nốt','prog.byNoteSub':'· chậm nhất lên đầu','prog.all':'Xem tất cả {n} nốt',
  'prog.byIv':'Từng quãng','prog.byIvSub':'· 20 lần gần nhất, (số lần làm)','prog.drillTag':'luyện thêm',
@@ -475,7 +484,7 @@ const STR={vi:{
  'a.backProg':'Về Tiến độ','data.title':'Tài khoản và sao lưu'
 },
 en:{
- 'a.share':'Share the app','err.title':'Mistake report','err.sub':'{n} to practise · most missed: {k}','err.subNone':'Nothing to practise','err.w7':'7 days','err.w30':'30 days','err.total':'mistakes in {w} days','err.open':'to practise','err.fixed':'fixed','err.most':'Most missed','err.all':'Show all {n}','err.kinds':'Kinds of mistakes','err.k.lech1':'One step off','err.k.lech1s':'a counting slip','err.k.lech2':'Two steps off','err.k.lech2s':'next line or space, or the wrong clef','err.k.slow':'Right but slow','err.k.slows':'over 3 seconds','err.k.khac':'Other','err.k.khacs':'a different answer','err.confuse':'Often answered {a}','err.confuseIv':'Often answered a {a}','err.slowD':'Right but slow: {s}','err.times':'{n}×','err.prog':'Fix progress: {d}/7 days · {f}/3 fast','err.relapse':'came back','err.rule':'A mistake is a question you got wrong, or got right but took over 3 seconds. It counts as fixed once you answer it right on 7 different days, at least 3 times under 1.5 seconds. One wrong answer starts the count again. Note mistakes are also mixed into the 5-minute practice.','err.none':'Nothing to practise. Nice work!','fix.btn':'Practise {n} mistakes','fix.sub':'3 minutes · notes, intervals, chords mixed · doesn’t affect your level','fix.rush':'Practise these mistakes','fix.again':'Practise again','fix.title':'Mistake practice','fix.info':'Practising {n} mistakes; doesn’t affect your level.','fix.done':'Fixed: {list}','fix.byKey':'Progress per mistake','fix.right':'{k}/{n} right','rush.name':'5-min Rush','rush.sub':'3 lives · every question type','rush.pb':'Best','rush.score':'Correct','rush.lives':'{n} of 3 lives left','rush.tier':'Tier {n}/4 · {name}','rush.t1':'Landmark notes','rush.t2':'+ Intervals','rush.t3':'+ From the last note','rush.t4':'Everything mixed','rush.next':'{n} more to tier {t}','rush.top':'Top tier','rush.pbGap':'Best {pb} · {n} to beat it','rush.pbBeat':'Beating your best!','rush.pbNone':'First run','rush.q.note':'Name the note','rush.q.iv':'Which interval?','rush.q.rel':'What is the second note?','rush.q.ch':'Which chord?','rush.end.lives':'Rush · out of lives','rush.end.time':'Rush · time is up','rush.end.quit':'Rush · stopped','rush.newPb':'New best!','rush.unit':'correct','rush.oldPb':'previous best {n}','rush.curPb':'best {n}','rush.maxTier':'Highest tier {n}/4 · {s} per correct answer','rush.mist':'Mistakes','rush.none':'No mistakes!','rush.you':'you chose {a}','rush.quitNote':'Stopped runs don’t count toward your best.','rush.again':'Play again','rush.kind.note':'Notes','rush.kind.iv':'Intervals','rush.kind.rel':'From note','rush.kind.ch':'Chords','rush.chord':'{ch} chord','a.settings':'Settings','a.close':'Close','set.title':'Settings','set.sound':'Sound','set.lang':'Language','set.on':'On','set.off':'Off','set.langName':'English','share.text':'I’m practising reading music notes a few minutes a day with Clefinitely, give it a try:','share.copied':'Link copied. Paste it to a friend.',
+ 'a.share':'Share the app','err.title':'Mistake report','err.sub':'{n} to practice · most missed: {k}','err.subNone':'Nothing to practice','err.w7':'7 days','err.w30':'30 days','err.total':'mistakes in {w} days','err.open':'to practice','err.fixed':'fixed','err.most':'Most missed','err.all':'Show all {n}','err.kinds':'Kinds of mistakes','err.k.lech1':'One step off','err.k.lech1s':'a counting slip','err.k.lech2':'Two steps off','err.k.lech2s':'next line or space, or the wrong clef','err.k.slow':'Right but slow','err.k.slows':'over 3 seconds','err.k.khac':'Other','err.k.khacs':'a different answer','err.confuse':'Often answered {a}','err.confuseIv':'Often answered a {a}','err.slowD':'Right but slow: {s}','err.times':'{n}×','err.prog':'Fix progress: {d}/7 days · {f}/3 fast','err.relapse':'came back','err.rule':'A mistake is a question you got wrong, or got right but took over 3 seconds. It counts as fixed once you answer it right on 7 different days, at least 3 times under 1.5 seconds. One wrong answer starts the count again. Note mistakes are also mixed into the 5-minute practice.','err.none':'Nothing to practice. Nice work!','fix.btn':'Practice {n} mistakes','fix.sub':'3 minutes · notes, intervals, chords mixed · doesn’t affect your level','fix.rush':'Practice these mistakes','fix.again':'Practice again','fix.title':'Mistake practice','fix.info':'Practicing {n} mistakes; doesn’t affect your level.','fix.done':'Fixed: {list}','fix.byKey':'Progress per mistake','fix.right':'{k}/{n} right','rush.name':'5-min Rush','rush.sub':'3 lives · every question type','rush.pb':'Best','rush.score':'Correct','rush.lives':'{n} of 3 lives left','rush.tier':'Tier {n}/4 · {name}','rush.t1':'Landmark notes','rush.t2':'+ Intervals','rush.t3':'+ From the last note','rush.t4':'Everything mixed','rush.next':'{n} more to tier {t}','rush.top':'Top tier','rush.pbGap':'Best {pb} · {n} to beat it','rush.pbBeat':'Beating your best!','rush.pbNone':'First run','rush.q.note':'Name the note','rush.q.iv':'Which interval?','rush.q.rel':'What is the second note?','rush.q.ch':'Which chord?','rush.end.lives':'Rush · out of lives','rush.end.time':'Rush · time is up','rush.end.quit':'Rush · stopped','rush.newPb':'New best!','rush.unit':'correct','rush.oldPb':'previous best {n}','rush.curPb':'best {n}','rush.maxTier':'Highest tier {n}/4 · {s} per correct answer','rush.mist':'Mistakes','rush.none':'No mistakes!','rush.you':'you chose {a}','rush.quitNote':'Stopped runs don’t count toward your best.','rush.again':'Play again','rush.kind.note':'Notes','rush.kind.iv':'Intervals','rush.kind.rel':'From note','rush.kind.ch':'Chords','rush.chord':'{ch} chord','a.settings':'Settings','a.close':'Close','set.title':'Settings','set.sound':'Sound','set.lang':'Language','set.on':'On','set.off':'Off','set.langName':'English','share.text':'I’m practicing reading music notes a few minutes a day with Clefinitely, give it a try:','share.copied':'Link copied. Paste it to a friend.',
  'a.sound':'Sound','a.soundOn':'Sound: on','a.soundOff':'Sound: off','a.stop':'Stop','a.back':'Back','a.lang':'Tiếng Việt','loading':'Loading…',
  'home.tagline':'A few minutes a day, until you can name any note at a glance.','home.firstInfo':'First time: 20 quick questions so the app knows where you are.',
  'home.welcome':'Welcome!','home.goalLbl':'Today’s goal','home.practise5':'Practice 5 min','home.startBase':'Start placement test',
@@ -505,7 +514,8 @@ en:{
  'tip.e1':p=>p.n+(p.n==1?' answer was':' answers were')+' one note off, usually a counting slip','tip.e2':p=>p.n+(p.n==1?' answer was':' answers were')+' two notes off, i.e. the next line or space over','tip.e2both':', or treble read as bass','tip.slow':p=>p.n+(p.n==1?' answer was':' answers were')+' right but took over 3 seconds; you may still be counting up from C',
  'res.byIv':'By interval','th.iv':'Interval','th.up':'Rising','th.down':'Falling','th.note':'Note','th.acc':'Correct','th.time':'Time',
  'res.byNote':'Each note this session','res.byNoteSub':'(before → now)','res.ready':'You’re ready for level {n}.','res.up':'Go to level {n}',
- 'res.again':'Practice again','res.done':'Done',
+ 'res.again':'Practice again','res.done':'Done','res.toProg':'See progress','res.toHome':'Back to home',
+ 'pc.five':'Practice 5 min · level {n}','pc.subN':'5 min at your current level · slow notes: 3-min drill','pc.subN1':'5 min at your current level','pc.subBase':'About 2 minutes, the app suggests a level for you','pc.subQ':'3 minutes each','pc.subH':'3 minutes · current step',
  'prog.title':'Progress','prog.skills':'Skills','prog.skillsSub':'· last 30 answers','prog.levels':'Choose level','prog.recent':'{s} · last {n}','prog.none':'not practiced yet',
  'prog.current':'Current · ','prog.total':p=>p.n+(p.n==1?' answer':' answers'),'prog.byNote':'Each note','prog.byNoteSub':'· slowest first','prog.all':'Show all {n} notes',
  'prog.byIv':'Each interval','prog.byIvSub':'· last 20 tries, count in parentheses','prog.drillTag':'extra practice',
@@ -560,7 +570,7 @@ Object.assign(STR.vi,{'a.sndOn':'Đang bật tiếng, bấm để tắt','a.sndO
  'catP.far':'Đáp án cách xa đáp án đúng, nhiều khả năng là đoán khi chưa nhận ra nốt. Ở những câu này nên chậm lại một chút để đọc chắc.',
  'catP.chord':'Tìm nốt gốc (nốt dưới cùng của hình người tuyết) trước, tên hợp âm đi theo nốt gốc đó.',
  'zone':'Vùng hay sai nhất: <b>{z}</b>, sai {b}/{n} câu ở vùng này.','z.ti':'trong khuông khóa Sol','z.tl':'dòng phụ khóa Sol','z.bi':'trong khuông khóa Fa','z.bl':'dòng phụ khóa Fa',
- 'fb2.list':'Các câu đã sai','fb2.legend':'<span class="g">Xanh</span> là đáp án đúng, <span class="r">đỏ</span> là đáp án đã chọn','fb2.times':'sai {n} lần','fb2.picked':'Đã chọn {a}','fb2.tip':'Mẹo','fb2.more':'Xem thêm {n}',
+ 'fb2.list':'Các câu đã sai','fb2.legend':'<span class="g">Xanh</span> là đáp án đúng, <span class="r">đỏ</span> là đáp án đã chọn','fb2.times':'sai {n} lần','fb2.picked':'Đã chọn {a}','fb2.tip':'Mẹo','fb2.more':'Xem thêm {n} câu',
  'w.above':'trên','w.below':'dưới','w.up':'lên','w.down':'xuống',
  'pos.line':'dòng {k}','pos.space':'khe {k}','pos.below1':'ngay dưới dòng 1','pos.above5':'ngay trên dòng 5','pos.ledB':'dòng phụ thứ {k} dưới khuông','pos.ledBs':'dưới dòng phụ thứ {k}','pos.ledA':'dòng phụ thứ {k} trên khuông','pos.ledAs':'trên dòng phụ thứ {k}',
  'lm.t28':'C giữa, dòng phụ dưới khuông','lm.t32':'dòng 2, chỗ khóa Sol cuộn quanh','lm.t35':'khe 3','lm.t39':'ngay trên dòng 5','lm.b17':'ngay dưới dòng 1','lm.b21':'khe 2','lm.b24':'dòng 4, giữa hai chấm khóa Fa','lm.b28':'C giữa, dòng phụ trên khuông',
@@ -569,15 +579,15 @@ Object.assign(STR.vi,{'a.sndOn':'Đang bật tiếng, bấm để tắt','a.sndO
  'tipR':'Từ {from} {dir} {k} bậc là <em>{to}</em>. Nhớ chuỗi quãng 3: C E G B D F A.',
  'tipC':'Nốt gốc là {r} (nốt dưới cùng), nên đây là hợp âm <em>{ch}</em>.'});
 Object.assign(STR.en,{'a.sndOn':'Sound on, tap to mute','a.sndOff':'Sound off, tap to turn on','tr.ok':'Question {n}: right','tr.bad':'Question {n}: wrong',
- 'fb2.main':'Main slip · {k}/{n} mistakes','fb2.noneH':'No mistakes','fb2.noneP':'Nothing to analyse this time.',
+ 'fb2.main':'Main slip · {k}/{n} mistakes','fb2.noneH':'No mistakes','fb2.noneP':'Nothing to analyze this time.',
  'cat.step':'One step off','cat.skip':'Two steps off (next line/space)','cat.clef':'Wrong clef','cat.far':'Far off (3+ steps)','cat.chord':'Wrong chord',
  'catH.step':'Counting one step short or long','catH.skip':'Reading the next line or space over','catH.clef':'Mixing up treble and bass clef','catH.far':'Probably guessing','catH.chord':'Naming the wrong chord',
- 'catP.step':'Most mistakes are just one step from the right answer{d}. That points to counting from a landmark and slipping by one. Try to memorise the landmark notes (C4, G4, F3…) so there is less to count.',
+ 'catP.step':'Most mistakes are just one step from the right answer{d}. That points to counting from a landmark and slipping by one. Try to memorize the landmark notes (C4, G4, F3…) so there is less to count.',
  'catP.stepIv':'Most mistakes are an interval one off{d}. That is usually a counting slip: an interval counts both the first and the last note, so it is the number of steps plus 1. Try reading intervals by shape: line to the next line is a 3rd.','det.big':', usually too big','det.small':', usually too small',
  'det.up':', usually too high','det.down':', usually too low',
- 'catP.skip':'You see whether the note is on a line or in a space, but pick the neighbouring line (or space). Work out which line or space it is, counting from the bottom, before naming it.',
+ 'catP.skip':'You see whether the note is on a line or in a space, but pick the neighboring line (or space). Work out which line or space it is, counting from the bottom, before naming it.',
  'catP.clef':'Your answer would be right in the other clef. Glance at the clef first, then read the note.',
- 'catP.far':'Your answers are far from the right one, probably guesses before recognising the note. Slow down a little on these to read them surely.',
+ 'catP.far':'Your answers are far from the right one, probably guesses before recognizing the note. Slow down a little on these to read them surely.',
  'catP.chord':'Find the root (the bottom note of the snowman) first; the chord is named after it.',
  'zone':'Most missed area: <b>{z}</b>, {b}/{n} wrong there.','z.ti':'treble, inside the staff','z.tl':'treble ledger lines','z.bi':'bass, inside the staff','z.bl':'bass ledger lines',
  'fb2.list':'Questions you missed','fb2.legend':'<span class="g">Green</span> is the right answer, <span class="r">red</span> is what you picked','fb2.times':'missed {n}×','fb2.picked':'You picked {a}','fb2.tip':'Tip','fb2.more':'Show {n} more',
@@ -649,8 +659,8 @@ const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.
 function todayMin(){const k=dayKey(Date.now());return Math.round(D.sessions.filter(s=>dayKey(s.start)===k).reduce((a,s)=>a+Math.max(0,(s.end||s.start)-s.start),0)/60000)}
 function renderHome(){const lv=LEVELS[D.level-1];$('hLevel').textContent=tr('lvl',{n:lv.n})+' · '+lv.name;
  const first=!D.sessions.length;$('modes').hidden=first;$('goal').hidden=first;$('steps').hidden=!first;$('doodle').hidden=!first;$('hgrid').classList.toggle('first',first);$('rushBtn').hidden=first;{const pb=rushPB();$('rushPb').textContent=pb==null?'–':pb}$('hero').classList.toggle('card',!first);$('hHead').hidden=!first;
- $('hTitle').textContent=first?tr('home.welcome'):'Clefinitely';$('goTxt').textContent=first?tr('home.startBase'):tr('home.practise5');
- const tm=Math.min(5,todayMin());$('gTxt').textContent=tm+'/5';$('gRing').setAttribute('stroke-dasharray',(189*tm/5)+' 189');$('gRing').style.opacity=tm?1:0;$('gMsg').textContent=tm>=5?tr('home.goalDone'):tm?tr('home.goalLeft',{n:5-tm}):tr('home.practise5');
+ $('hTitle').textContent=first?tr('home.welcome'):'Clefinitely';$('goTxt').textContent=first?tr('home.startBase'):tr('home.practice5');
+ const tm=Math.min(5,todayMin());$('gTxt').textContent=tm+'/5';$('gRing').setAttribute('stroke-dasharray',(189*tm/5)+' 189');$('gRing').style.opacity=tm?1:0;$('gMsg').textContent=tm>=5?tr('home.goalDone'):tm?tr('home.goalLeft',{n:5-tm}):tr('home.practice5');
  $('hInfo').textContent=first?tr('home.firstInfo'):tr('home.tagline');
  const ds=first?null:drillSet();const db=$('drill');if(ds){db.style.display='';$('drillTxt').textContent=tr('home.drillSub',{notes:ds.slow.map(kName).join(', ')})}else db.style.display='none';
  $('chTxt').textContent=D.sessions.some(x=>x.mode==='ch')?tr('home.chSub'):tr('home.chFirst');
@@ -665,7 +675,7 @@ $('toProg').onclick=()=>show('prog');
 $('setBtn').onclick=()=>{$('setDlg').showModal();track('settings_open')};
 $('setClose').onclick=()=>$('setDlg').close();
 $('setDlg').addEventListener('click',e=>{if(e.target===$('setDlg'))$('setDlg').close()});
-$('setData').onclick=()=>{$('setDlg').close();show('data')};
+let dataFrom='prog';$('setData').onclick=()=>{$('setDlg').close();dataFrom='home';show('data')};
 
 
 // ---- sound
@@ -874,8 +884,8 @@ function eList(its){const bad=its.filter(x=>!x.ok),g={};for(const x of bad){cons
  const groups=Object.entries(g).sort((a,b)=>b[1].length-a[1].length);eMinis=groups.map(([,v])=>v);if(!groups.length)return'';
  const li=groups.map(([k,v],n)=>{const x=v[0],t=qT(x),picks=[...new Set(v.map(y=>t==='iv'||t==='ch'?y.a:U(y.a)))].join(', '),cs=[...new Set(v.map(eCat))],title=errTitle({k});
   const sub=t==='note'?CLEF[x.c]:t==='rel'?nm(x.i0)+' → '+nm(x.i):t==='iv'?nm(x.i0)+' → '+nm(x.i):'';
-  return`<li${n>=5?' class="more" hidden':''}><div class="mini" id="eMini${n}"></div><div><div class="h"><b>${title}</b>${sub&&t!=='note'?'':''}${v.length>1?`<span class="chip">${tr('fb2.times',{n:v.length})}</span>`:''}</div>${sub&&t!=='note'?`<p class="mut" style="margin:0;font-size:14px">${sub}</p>`:''}<p class="pk">${tr('fb2.picked',{a:picks})}${cs.length===1?' · '+tr('cat.'+cs[0]).toLowerCase():''}</p><details><summary>${tr('fb2.tip')}</summary><p class="tip">${eTip(x)}</p></details></div></li>`}).join('');
- return`<div class="errh"><b>${tr('fb2.list')}</b><small>${tr('fb2.legend')}</small></div><ul class="errs">${li}${groups.length>5?`<li class="mbtn"><button id="eMore">${tr('fb2.more',{n:groups.length-5})}</button></li>`:''}</ul>`}
+  return`<li${n>=3?' class="more" hidden':''}><div class="mini" id="eMini${n}"></div><div><div class="h"><b>${title}</b>${sub&&t!=='note'?'':''}${v.length>1?`<span class="chip">${tr('fb2.times',{n:v.length})}</span>`:''}</div>${sub&&t!=='note'?`<p class="mut" style="margin:0;font-size:14px">${sub}</p>`:''}<p class="pk">${tr('fb2.picked',{a:picks})}${cs.length===1?' · '+tr('cat.'+cs[0]).toLowerCase():''}</p><details><summary>${tr('fb2.tip')}</summary><p class="tip">${eTip(x)}</p></details></div></li>`}).join('');
+ return`<div class="errh"><b>${tr('fb2.list')}</b><small>${tr('fb2.legend')}</small></div><ul class="errs">${li}${groups.length>3?`<li class="mbtn"><button id="eMore">${tr('fb2.more',{n:groups.length-3})}</button></li>`:''}</ul>`}
 function eBlock(its){return eInsight(its)+eList(its)}
 function miniStaff(el,v){const V=window.VexFlow;if(!V||!el)return;const x=v[0],t=qT(x),G='#12855A',R='#C8322A';
  const same=v.filter(y=>y.i===x.i&&y.i0===x.i0),picks=[...new Set((t==='ch'?v:same).map(eWrongPos))],W=t==='note'?(picks.length>1?170:140):180,H=175;
@@ -910,7 +920,7 @@ function renderRushRes(rec,its){
  if(rec.why==='quit')h+='<p class="mut" style="margin:0">'+tr('rush.quitNote')+'</p>';
  $('rNotes').innerHTML=h;const rf=$('rFix');if(rf)rf.onclick=()=>{const ks=[...new Set(bad.map(errKey).filter(Boolean))];track('fix_click',{from:'rush',n_errors:ks.length});audioInit();start(false,undefined,'fix',ks)};eDraw();show('res')}
 function renderRes(rec,its,prev,base,drill,mode,cb){
- $('again').textContent=tr(mode==='rush'?'rush.again':mode==='fix'?'fix.again':'res.again');$('rStats').className=mode==='rush'?'stats rushres':'stats';if(mode==='rush')return renderRushRes(rec,its);if(mode==='fix')return renderFixRes(rec,its);
+ $('again').textContent=tr(mode==='rush'?'rush.again':mode==='fix'?'fix.again':'res.again');doneBtn(mode);$('rStats').className=mode==='rush'?'stats rushres':'stats';if(mode==='rush')return renderRushRes(rec,its);if(mode==='fix')return renderFixRes(rec,its);
  $('rTitle').textContent=tr(mode==='ch'?(cb?'res.chBase':'res.ch'):mode==='iv'?'res.iv':mode==='rel'?'res.rel':base?'res.base':drill?'res.drill':'res.practice');
  let dl='';if(prev&&prev.med&&rec.med){const d=(rec.med-prev.med)/1000;dl=tr(d<=0?'res.faster':'res.slower',{s:dec(Math.abs(d).toFixed(1))+' s'})}else dl=tr('res.typical');
  const w=mode?null:worst(noteStats(its));let wc=null;if(mode==='ch'){const by=chStats(its);for(const k in by){const v=by[k];if(v.length<3)continue;const o={k,n:v.length,acc:v.filter(x=>x.ok).length/v.length,m:med(v.filter(x=>x.ok).map(x=>x.rt))};if(!wc||cost(o)>cost(wc))wc=o}}
@@ -929,7 +939,9 @@ function renderRes(rec,its,prev,base,drill,mode,cb){
  eDraw();show('res')}
 let lastDrill=false;
 let lastMode=null;
-$('again').onclick=()=>{audioInit();if(lastMode==='fix')return start(false,undefined,'fix');if(lastMode)return start(false,undefined,lastMode);const ds=lastDrill?drillSet():null;start(false,ds||undefined)};$('done').onclick=()=>show('home');
+$('again').onclick=()=>{audioInit();if(lastMode==='fix')return start(false,undefined,'fix');if(lastMode)return start(false,undefined,lastMode);const ds=lastDrill?drillSet():null;start(false,ds||undefined)};$('done').onclick=()=>show(lastMode==='rush'?'home':'prog');
+const I_HOME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>',I_PROG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg>';
+function doneBtn(mode){const b=$('done'),h=mode==='rush',l=tr(h?'res.toHome':'res.toProg');b.innerHTML=h?I_HOME:I_PROG;b.setAttribute('aria-label',l);b.title=l}
 
 function chReady(h){const l=CI().filter(x=>x.h===h&&!x.cb).slice(-30);if(l.length<30)return false;const a=l.filter(x=>x.ok).length/l.length,m=med(l.filter(x=>x.ok).map(x=>x.rt));return a>=.9&&m!=null&&m<=1500}
 function lastN(lv,n){return NI().filter(x=>x.lv===lv&&!x.base&&!x.drill).slice(-n)}
@@ -944,7 +956,13 @@ let allNotes=false,pTab='N';const TABN={N:'notes',Q:'intervals',H:'chords'};
 function skCards(list){let h='<div class="stats">';for(const [n,f] of list){const l=D.items.filter(f).slice(-30);const a=l.length?l.filter(x=>x.ok).length/l.length:null,m=med(l.filter(x=>x.ok).map(x=>x.rt));
   h+=`<div><small>${tr(n)}</small><b>${a==null?'–':pct(a)}</b><small>${l.length?tr('prog.recent',{s:sec(m),n:l.length}):tr('prog.none')}</small></div>`}return h+'</div>'}
 function renderTabs(){$('ptabs').innerHTML=TABS.map(([k,n,f])=>{const l=D.items.filter(f).slice(-30);const a=l.length?l.filter(x=>x.ok).length/l.length:null,m=med(l.filter(x=>x.ok).map(x=>x.rt));return`<button role="tab" class="t${k}" data-t="${k}" aria-selected="${pTab===k}" aria-controls="tab${k}"><span>${tr(n)}</span><b>${a==null?'–':pct(a)}</b><small>${l.length?sec(m):tr('prog.none')}</small></button>`}).join('');
- for(const [k] of TABS)$('tab'+k).hidden=pTab!==k}
+ for(const [k] of TABS)$('tab'+k).hidden=pTab!==k;renderPcta()}
+function renderPcta(){const el=$('pcta'),first=!D.sessions.length;let a,b=null,t;
+ if(pTab==='N'){const ds=first?null:drillSet();a=[first?tr('home.startBase'):tr('pc.five',{n:D.level}),()=>start(first)];if(ds)b=[tr('mode.drill'),()=>{const d=drillSet();if(d)start(false,d)},'drill'];t=tr(first?'pc.subBase':ds?'pc.subN':'pc.subN1')}
+ else if(pTab==='Q'){a=[tr('mode.iv'),()=>start(false,undefined,'iv'),'iv'];b=[tr('mode.rel'),()=>start(false,undefined,'rel'),'rel'];t=tr('pc.subQ')}
+ else{a=[tr('mode.ch')+' · H'+(D.chStep||1),()=>start(false,undefined,'ch'),'ch'];t=tr('pc.subH')}
+ el.innerHTML=`<button class="big" id="pcA">${a[0]}</button>${b?`<button class="sec" id="pcB">${b[0]}</button>`:''}<small>${t}</small>`;
+ const go=(x,m)=>()=>{audioInit();track('progress_cta',{tab:TABN[pTab],mode:x[2]||(first?'baseline':'practice')});x[1]()};$('pcA').onclick=go(a);if(b)$('pcB').onclick=go(b)}
 $('ptabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;pTab=b.dataset.t;renderTabs();track('progress_tab',{tab:TABN[pTab]})};
 function renderCh(){const st=D.chStep||1;
  $('chSteps').innerHTML=CH_STEPS.map(c=>{const done=c.ready&&c.n!==st&&chReady(c.n);return`<button data-h="${c.n}" aria-pressed="${c.n===st}"${c.ready?'':' disabled'}><span class="n${done?' done':''}">${done?'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>':c.n}</span><span class="t">H${c.n} · ${c.name}<small>${c.n===st?tr('prog.chCurrent')+(chReady(c.n)?tr('prog.chPassed'):'')+' · ':c.ready?'':tr('prog.soon')}${c.d}</small></span></button>`}).join('');
@@ -953,7 +971,7 @@ function renderCh(){const st=D.chStep||1;
  const wk=weakCh(),by=chStats(its);
  const rows=CHN.map(n=>{const g=(by[n]||[]).slice(-20);return{n,g,acc:g.length?g.filter(x=>x.ok).length/g.length:0,m:med(g.filter(x=>x.ok).map(x=>x.rt))}}).sort((x,y)=>(y.g.length?1:0)-(x.g.length?1:0)||cost(y)-cost(x));
  $('chTbl').innerHTML='<h3>'+tr('prog.byCh')+' <span class="mut" style="font-size:14px;font-weight:600">'+tr('prog.byChSub')+'</span></h3><table><thead><tr><th>'+tr('th.ch')+'</th><th>'+tr('th.acc')+'</th><th>'+tr('th.time')+'</th></tr></thead><tbody>'+rows.map(x=>{if(!x.g.length)return`<tr><td><b>${x.n}</b></td><td class="mut">${tr('prog.none')}</td><td class="mut">–</td></tr>`;const w=wk.includes(x.n);return`<tr><td><b>${x.n}</b>${w?'<br><span class="tag">'+tr('prog.drillTag')+'</span>':''}</td><td><div class="hbar"><i style="width:${x.acc*100}%;background:${x.acc>=.9?'var(--ok)':x.acc>=.8?'#E8B923':'#E0473C'}"></i></div>${pct(x.acc)} · ${x.g.length}</td><td><b>${sec(x.m)}</b></td></tr>`}).join('')+'</tbody></table>'}
-$('chSteps').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;D.chStep=+b.dataset.h;setChanged();renderCh();track('setting_change',{setting:'chord_step',value:D.chStep})};
+$('chSteps').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;D.chStep=+b.dataset.h;setChanged();renderCh();renderPcta();track('setting_change',{setting:'chord_step',value:D.chStep})};
 function renderProg(){
  renderTabs();renderCh();$('ivSkills').innerHTML=skCards(SKQ);
  let h='<div class="stats">';for(const [n,f] of SK){const l=D.items.filter(f).slice(-30);const a=l.length?l.filter(x=>x.ok).length/l.length:null,m=med(l.filter(x=>x.ok).map(x=>x.rt));
@@ -985,11 +1003,11 @@ $('restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const
  if(x.level&&!D.sessions.length)D.level=x.level;save();$('wipeMsg').textContent=tr('bk.restored',{n});track('backup_import',{ok:true,n_answers_added:n})}catch(err){$('wipeMsg').textContent=tr('bk.badFile');track('backup_import',{ok:false})}e.target.value=''};
 $('levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;const was=D.level;D.level=+b.dataset.l;setChanged();renderProg();if(was!==D.level)track('setting_change',{setting:'level',value:D.level,from:was})};
 $('back').onclick=()=>show('home');
-$('toData').onclick=()=>show('data');
+$('toData').onclick=()=>{dataFrom='prog';show('data')};
 $('errBtn').onclick=()=>show('errs');$('eBack').onclick=()=>show('prog');
 $('eWin').onclick=e=>{const b=e.target.closest('button');if(!b)return;eWin=+b.dataset.w;renderErrs()};
 $('eFix').onclick=()=>{const n=openErrs().length;if(!n)return;track('fix_click',{from:'report',n_errors:n});audioInit();start(false,undefined,'fix')};
-$('dBack').onclick=()=>show('prog');
+$('dBack').onclick=()=>show(dataFrom);
 let wipeArm=false;$('wipe').onclick=async()=>{if(!wipeArm){wipeArm=true;$('wipeMsg').textContent=tr(user?'bk.wipeArmUser':'bk.wipeArm');$('wipe').textContent=tr('bk.confirm');return}wipeArm=false;$('wipe').textContent=tr('bk.wipe');
  if(user&&sb){$('wipeMsg').textContent=tr('bk.wiping');try{await wipeCloud()}catch(e){$('wipeMsg').textContent=tr('bk.wipeFail');return}}
  D=blank();if(user)D.owner=user.id;save();$('wipeMsg').textContent=tr('bk.wiped');track('data_wipe')};
