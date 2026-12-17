@@ -179,7 +179,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .row button{flex:1 1 140px}
 .acts{display:flex;flex-direction:column;gap:14px;margin-top:auto}
-.rleft{display:contents}.rleft .acts{order:3}.rright{order:2;display:flex;flex-direction:column;gap:12px}
+.rleft{display:contents}.rleft .acts{order:3}
+@media(max-width:899px){#res .rleft .acts{position:sticky;bottom:0;z-index:2;margin:0 -20px -28px;padding:14px 20px max(14px,env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -10px 16px -6px light-dark(rgba(46,37,32,.12),rgba(0,0,0,.4));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}#res .rleft .acts .big{order:2;min-height:56px;font-size:19px;margin:0}#res .rleft .acts #done{order:1;min-height:56px}}.rright{order:2;display:flex;flex-direction:column;gap:12px}
 .acts .big{min-height:64px;font-size:21px}
 .acts #done{min-height:56px;font-size:18px;border-radius:20px}
 .note{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;line-height:1.5}
