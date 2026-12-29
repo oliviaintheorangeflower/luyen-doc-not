@@ -1,0 +1,44 @@
+name: Giữ Supabase hoạt động
+
+# Gói miễn phí của Supabase tạm dừng dự án có quá ít truy vấn database trong 7 ngày.
+# Tài liệu Supabase nói "vài yêu cầu tới database mỗi ngày" là đủ, nên chạy 3 lần/ngày.
+# Lưu ý: GitHub tự tắt lịch này nếu repo public không có hoạt động trong 60 ngày
+# (bật lại ở tab Actions > tên workflow > Enable workflow).
+on:
+  schedule:
+    - cron: '17 1,9,17 * * *'   # giờ UTC = 8:17, 16:17, 0:17 giờ Việt Nam
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/supabase-keep-alive.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gọi vào database
+        run: |
+          # Địa chỉ và khóa publishable (công khai) lấy từ index.html để chỉ có một nơi phải sửa.
+          url=$(grep -oE 'https://[a-z0-9]+\.supabase\.co' index.html | head -1)
+          key=$(grep -oE 'sb_publishable_[A-Za-z0-9_-]+' index.html | head -1)
+          [ -n "$url" ] && [ -n "$key" ] || { echo "::error::Không tìm thấy URL hoặc khóa Supabase trong index.html"; exit 1; }
+
+          # Khách ẩn danh bị chặn đọc bảng, nên câu trả lời đúng là mã 42501 (permission denied).
+          # Mã này do chính Postgres trả về, tức là yêu cầu đã tới database. Không đọc được dữ liệu nào.
+          fail=0
+          for table in sessions answers settings; do
+            body=$(curl -sS --max-time 30 --retry 3 --retry-delay 10 --retry-all-errors \
+              -w '\n%{http_code}' -H "apikey: $key" "$url/rest/v1/$table?select=user_id&limit=1") || true
+            code=${body##*$'\n'}
+            if [ "$code" = 200 ] || grep -q '"42501"' <<<"$body"; then
+              echo "$table: database đã trả lời (HTTP $code)"
+            else
+              echo "::error::$table: database không trả lời như mong đợi: $body"
+              fail=1
+            fi
+          done
+          exit $fail
