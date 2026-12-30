@@ -13,6 +13,10 @@ Mọi chữ hiển thị nằm trong bảng `STR` ở đầu phần script của
 - Chữ tĩnh trong HTML: thêm `data-i18n="khoa"` (hoặc `data-i18n-aria` cho aria-label).
 - Số thập phân dùng `dec()`, ngày giờ dùng `dt()`.
 
+## Mời thêm ra màn hình chính
+
+Thẻ ở màn kết quả chỉ hiện khi: đang mở trong trình duyệt, trên điện thoại, phiên vừa rồi có từ 20 câu, và chưa bị tắt. "Để sau" thì nghỉ 3 phiên, tổng cộng hiện tối đa 3 lần; "Đã hiểu" hoặc đã cài thì thôi hẳn. Trạng thái nằm ở `docnot.inst` (riêng từng máy). Link `/?install=1` mở thẳng hướng dẫn, dùng khi chuyển từ trình duyệt trong Threads sang Safari.
+
 ## Số liệu sử dụng (PostHog)
 
 App gửi vài event ẩn danh lên PostHog (máy chủ US, đã bật bỏ IP) để biết người dùng mở app, bắt đầu và luyện xong phiên ra sao. Mọi thứ nằm ở khối `// ---- analytics` gần cuối `index.html`.
@@ -22,4 +26,5 @@ App gửi vài event ẩn danh lên PostHog (máy chủ US, đã bật bỏ IP) 
 - `PH_KEY` là project token công khai (chỉ ghi được). Để rỗng thì app chỉ xếp hàng, không gửi gì.
 - Event hiện có: `app_open`, `screen_view`, `progress_tab`, `session_start`, `session_end`, `session_abandon` (rời app giữa phiên; nếu quay lại làm tiếp vẫn có `session_end`), `level_up`, `setting_change`, `signin_start` / `signin_success` / `signin_fail` / `sign_out`, `backup_export`, `backup_import`, `data_copy`, `data_wipe`, `stats_on`, `share_click` (nút chia sẻ ở màn chính; `how` = native / copy / cancel; link chia sẻ là `/?utm_source=share`), `app_error` (tối đa 5 lần mỗi lần mở, email bị che).
 - Nguồn truy cập: `app_open` lúc mở trang có `utm_source` / `utm_medium` / `utm_campaign` (lấy từ link, ví dụ `https://clefinitely.com/?utm_source=zalo`) và `$referring_domain` (chỉ tên miền trang dẫn tới, hoặc `$direct`). Nguồn của lần đầu tiên lưu ở `docnot.src1` và gửi kèm `app_open` và `session_start` dưới tên `first_source` / `first_medium` / `first_campaign`. Sau khi đọc, tham số `utm_*` được xoá khỏi thanh địa chỉ để không bị lưu vào bookmark hay app ngoài màn hình chính.
+- Mời thêm ra màn hình chính: `install_card_shown`, `install_card_click`, `install_card_later`, `install_guide_open` (`variant` = in_app / s27 / s26 / s18 / sOther / android), `install_open_browser`, `install_guide_done`, `install_signin_click`, `install_prompt`, `app_installed`. Mở từ màn hình chính là `app_open` có `standalone = true`.
 - Nút tắt ở màn Tài khoản và sao lưu, lưu ở `docnot.statsOff` (riêng từng máy). Tắt là xoá hàng đợi và ngừng gửi.
