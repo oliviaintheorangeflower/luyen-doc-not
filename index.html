@@ -101,8 +101,13 @@ body{background:var(--ground)}
 #res.isrush .rst .sc{display:flex;align-items:flex-end;gap:20px;margin-top:14px}#res.isrush .rst .sc span span{display:block}#res.isrush .rst .sc .side{padding-bottom:8px}#res.isrush .rst p{margin:16px 0 0}
 #res.isrush .acts{flex-direction:column;gap:6px}#res.isrush .acts .btn{flex:none}#res.isrush #done{display:none}#res.isrush #rFix:not([hidden]){display:block;text-align:center}
 .inst{background:var(--surface);border:1px solid var(--outline);border-radius:20px;padding:16px;margin-top:20px;display:flex;flex-direction:column;gap:14px}
-.inst .hd{display:flex;gap:12px;align-items:center}.inst .hd img{width:52px;height:52px;flex:none;border-radius:12px}
-.inst b{display:block;font:600 17px/1.25 var(--sans)}.inst p{margin-top:3px;font:500 14px/1.4 var(--sans);color:var(--ink-muted)}
+.inst .hd{display:flex;gap:16px;align-items:center}
+.inst b{display:block;font:600 26px/1.08 var(--disp);text-wrap:balance}.inst p{margin-top:6px;font:500 14px/1.4 var(--sans);color:var(--ink-muted)}
+.iph{width:104px;height:116px;flex:none;position:relative;overflow:hidden;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
+.iph>div{position:absolute;inset:0 0 -40px;border:3px solid light-dark(#2A1740,#7D70A3);border-radius:22px;background:linear-gradient(#17122B,#4A2C62 45%,#C8646A 72%,#FF9F5A);padding:22px 8px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;align-content:start}
+.iph>div:before{content:'';position:absolute;top:6px;left:50%;width:26px;height:7px;margin-left:-13px;border-radius:9px;background:#0E0A1C}
+.iph i{display:block;aspect-ratio:1;border-radius:7px;background:#FFF3E033}.iph img{grid-column:1/3;grid-row:1/3;width:100%;height:auto;aspect-ratio:1;border-radius:13px;display:block;box-shadow:0 0 0 2px #FFD48A,0 0 16px #FFD48A99}
+#acct+.inst{width:100%;margin-top:8px}
 .inst .bt{display:flex;gap:8px}.nx .inst button{min-height:48px;border-radius:999px;padding:0 16px;text-align:center}.nx .inst .yes{flex:1;border:1px solid var(--accent);color:var(--accent)}.nx .inst .no{color:var(--ink-muted)}
 @media(min-width:600px){#res{--sh:clamp(440px,34.375vw,600px)}#res .scene img{object-position:75% 100%}}
 @media(min-width:900px){
@@ -237,6 +242,7 @@ body{background:var(--ground)}
 <button class="btn" id="go"><span id="goTxt">Luyện 5 phút</span></button>
 <button class="txt2" id="hLogin" data-i18n="hm.login"></button>
 <button class="rushb" id="rushBtn" hidden><svg class="si" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 18.5Q14.11 25.89 21.5 27Q14.11 28.11 13 35.5Q11.89 28.11 4.5 27Q11.89 25.89 13 18.5Z" fill="currentColor" stroke="none"/><path d="M19 21L35 5"/><path d="M20 27L31 16" opacity=".6"/><path d="M13 20L24 9" opacity=".6"/></svg><span class="tx"><b data-i18n="rush.name">Rush 5 phút</b><small class="cap" data-i18n="rush.sub"></small></span><span class="pb"><small class="cap" data-i18n="rush.pb">Kỷ lục</small><b class="n-s" id="rushPb">–</b></span></button>
+<div class="inst" id="instUp" data-m="up" hidden></div>
 </div>
 <div class="hmodes" id="modes">
 <h2 class="sec" data-i18n="home.shortLbl">Bài ngắn 3 phút</h2>
@@ -284,7 +290,7 @@ body{background:var(--ground)}
 <div id="rTop"><h1 class="head" id="rTopT"></h1><button id="rClose" data-i18n="a.close">Đóng</button></div>
 <h1 class="head" id="rTitle"></h1>
 <div class="rst" id="rStats"></div>
-<div class="inst" id="instCard" hidden></div>
+<div class="inst" id="instCard" data-m="res" hidden></div>
 <div id="rMain"></div>
 </div>
 <div id="rNotes"></div>
@@ -326,7 +332,7 @@ body{background:var(--ground)}
 <div class="nt"><button class="ib2" id="dBack" aria-label="Về" data-i18n-aria="a.back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span data-i18n="data.title">Tài khoản và sao lưu</span></div>
 <div class="two">
 <div class="tl">
-<section class="ds o1"><h2 class="ttl" data-i18n="acct.title">Tài khoản</h2><div id="acct"></div></section>
+<section class="ds o1"><h2 class="ttl" data-i18n="acct.title">Tài khoản</h2><div id="acct"></div><div class="inst" id="instAcc" data-m="acc" hidden></div></section>
 </div>
 <div class="tr">
 <section class="ds o2"><h2 class="ttl" data-i18n="bk.title">Sao lưu</h2>
@@ -354,7 +360,7 @@ const $=id=>document.getElementById(id);
 // ---- text: every on-screen string lives here. Add new keys to vi first; en falls back to vi if a key is missing.
 // A value is a string with {name} slots, or a function p=>string (for plurals). Values may contain HTML only where noted (_h keys).
 const STR={vi:{
- 'inst.card':'Thêm Clefinitely ra màn hình chính','inst.cardB':'Mai chạm một lần là tập tiếp, không phải tìm lại link.','inst.how':'Xem cách thêm','inst.now':'Thêm ngay','inst.later':'Để sau','inst.title':'Thêm ra màn hình chính','inst.ok':'Đã hiểu','inst.done':'Đã thêm Clefinitely ra màn hình chính.',
+ 'inst.card':'Thêm Clefinitely ra màn hình chính','inst.cardB':'Mai chạm một lần là tập tiếp, không phải tìm lại link.','inst.resT':'Mai gặp lại nốt {n} nhé','inst.resB':'Đây là nốt chậm nhất hôm nay: {s}. Để app ngoài màn hình chính, mai chạm một lần là vào tập.','inst.upT':'Bạn vừa lên cấp {n}','inst.upB':'Để app ngoài màn hình chính, mai chạm một lần là vào tập, không phải tìm lại link.','inst.accT':'Giờ đưa app ra màn hình chính','inst.accB':'Mở app từ đó, đăng nhập lại một lần là thấy đủ kết quả của bạn.','inst.accBa':'Mở app từ đó là thấy đủ kết quả của bạn.','inst.how':'Xem cách thêm','inst.now':'Thêm ngay','inst.later':'Để sau','inst.title':'Thêm ra màn hình chính','inst.ok':'Đã hiểu','inst.done':'Đã thêm Clefinitely ra màn hình chính.',
  'inst.s27_h':'Bấm nút Menu bên trái địa chỉ trang, chọn <b>Chia sẻ</b>','inst.s26_h':'Bấm nút ⋯ bên phải địa chỉ trang, chọn <b>Chia sẻ</b>','inst.s18_h':'Bấm nút <b>Chia sẻ</b> ở cạnh dưới màn hình','inst.sOther_h':'Bấm nút <b>Chia sẻ</b> cạnh địa chỉ trang',
  'inst.s2_h':'Cuộn xuống, chọn <b>Thêm vào Màn hình chính</b>','inst.s2':'Thêm vào Màn hình chính','inst.s3_h':'Bấm <b>Thêm</b> ở góc trên','inst.add':'Thêm',
  'inst.a1_h':'Bấm nút ⋮ ở góc trên bên phải Chrome','inst.a1o_h':'Mở menu của trình duyệt','inst.a2_h':'Chọn <b>Thêm vào màn hình chính</b>','inst.a2':'Thêm vào màn hình chính','inst.a3_h':'Bấm <b>Cài đặt</b>','inst.a3':'Cài đặt','inst.aKeep':'Kết quả vừa tập vẫn còn khi mở từ màn hình chính.',
@@ -434,7 +440,7 @@ const STR={vi:{
  'a.backProg':'Về Tiến độ','data.title':'Tài khoản và sao lưu'
 },
 en:{
- 'inst.card':'Add Clefinitely to your Home Screen','inst.cardB':'Pick up tomorrow with one tap. No need to find the link again.','inst.how':'Show me how','inst.now':'Add now','inst.later':'Not now','inst.title':'Add to your Home Screen','inst.ok':'Got it','inst.done':'Clefinitely is on your Home Screen.',
+ 'inst.card':'Add Clefinitely to your Home Screen','inst.cardB':'Pick up tomorrow with one tap. No need to find the link again.','inst.resT':'Meet {n} again tomorrow','inst.resB':'Your slowest note today: {s}. With the app on your Home Screen, it’s one tap away.','inst.upT':'You just reached level {n}','inst.upB':'Keep the app on your Home Screen and start tomorrow with one tap. No link to find.','inst.accT':'Now add it to your Home Screen','inst.accB':'Open it from there and sign in once more to see all your results.','inst.accBa':'Open it from there to see all your results.','inst.how':'Show me how','inst.now':'Add now','inst.later':'Not now','inst.title':'Add to your Home Screen','inst.ok':'Got it','inst.done':'Clefinitely is on your Home Screen.',
  'inst.s27_h':'Tap the menu button left of the web address, then <b>Share</b>','inst.s26_h':'Tap ⋯ right of the web address, then <b>Share</b>','inst.s18_h':'Tap <b>Share</b> at the bottom of the screen','inst.sOther_h':'Tap <b>Share</b> next to the web address',
  'inst.s2_h':'Scroll down and tap <b>Add to Home Screen</b>','inst.s2':'Add to Home Screen','inst.s3_h':'Tap <b>Add</b> at the top','inst.add':'Add',
  'inst.a1_h':'Tap ⋮ at the top right of Chrome','inst.a1o_h':'Open your browser’s menu','inst.a2_h':'Tap <b>Add to Home screen</b>','inst.a2':'Add to Home screen','inst.a3_h':'Tap <b>Install</b>','inst.a3':'Install','inst.aKeep':'Today’s results will still be there when you open it from the Home Screen.',
@@ -615,7 +621,7 @@ const sec=ms=>ms==null?'–':dec((ms/1000).toFixed(1))+' s';
 const pct=x=>Math.round(x*100)+'%';
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 
-function show(id){for(const s of document.querySelectorAll('.scr'))s.classList.toggle('on',s.id===id);if(id!=='play'&&typeof track==='function')track('screen_view',{screen:id,tab:id==='prog'?TABN[pTab]:undefined});if(id==='home')renderHome();if(id==='prog')renderProg();if(id==='errs'){eAll=false;renderErrs()}if(id==='data'){bkInfo();$('wipeMsg').textContent=$('expMsg').textContent=''}window.scrollTo(0,0)}
+function show(id){for(const s of document.querySelectorAll('.scr'))s.classList.toggle('on',s.id===id);if(id!=='home')$('instUp').hidden=true;if(id!=='data')$('instAcc').hidden=true;if(id!=='play'&&typeof track==='function')track('screen_view',{screen:id,tab:id==='prog'?TABN[pTab]:undefined});if(id==='home')renderHome();if(id==='prog')renderProg();if(id==='errs'){eAll=false;renderErrs()}if(id==='data'){bkInfo();$('wipeMsg').textContent=$('expMsg').textContent=''}window.scrollTo(0,0)}
 
 // ---- home
 function streak(){const days=new Set(D.sessions.map(s=>dayKey(s.start)));let n=0,d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -683,7 +689,7 @@ function flash(){const dr=$('drain'),on=isFl()&&!!Q;dr.hidden=!on;if(!on)return;
 $('staff').addEventListener('click',()=>{if(S&&Q)playQ()});
 renderSnd();
 function renderLang(){$('langVal').textContent=tr('set.langName')}
-function setLang(l){if(!STR[l])return;LANG=l;applyStatic();renderSnd();renderLang();const on=document.querySelector('.scr.on');if(on&&on.id==='home')renderHome();if(on&&on.id==='prog')renderProg();if(on&&on.id==='data')bkInfo();renderAcct()}
+function setLang(l){if(!STR[l])return;LANG=l;applyStatic();renderSnd();renderLang();const on=document.querySelector('.scr.on');if(on&&on.id==='home')renderHome();if(on&&on.id==='prog')renderProg();if(on&&on.id==='data')bkInfo();renderAcct();instRedraw()}
 $('lang').onclick=()=>{D.lang=LANG==='vi'?'en':'vi';setChanged();setLang(D.lang);track('setting_change',{setting:'lang',value:D.lang})};
 renderLang();
 
@@ -791,7 +797,7 @@ function finish(early,why){if(!S)return;clearTimeout(flT);$('drain').hidden=true
  let sugg=null;
  if(s.base){let hi=0;for(const lv of LEVELS){const g=its.filter(x=>x.lv===lv.n);const a=g.length?g.filter(x=>x.ok).length/g.length:0,m=med(g.filter(x=>x.ok).map(x=>x.rt));rec['acc'+lv.n]=a;rec['med'+lv.n]=m;if(a>=.8&&m!=null&&m<=2000)hi=lv.n}
   sugg=0;for(const lv of LEVELS){if(lv.n<=hi)continue;const a=rec['acc'+lv.n],m=rec['med'+lv.n];if(!(a>=.8&&m!=null&&m<=2000)){sugg=lv.n;break}}sugg=sugg||4;rec.suggest=sugg;D.level=sugg}
- D.sessions.push(rec);save();if(s.base)setChanged();if(typeof syncAfter==='function')syncAfter();lastDrill=!!s.drill;lastMode=s.mode;renderRes(rec,its,prev,s.base,s.drill,s.mode,s.cb);instAfter(its.length)}
+ D.sessions.push(rec);save();if(s.base)setChanged();if(typeof syncAfter==='function')syncAfter();lastDrill=!!s.drill;lastMode=s.mode;renderRes(rec,its,prev,s.base,s.drill,s.mode,s.cb);instAfter(its,s.mode)}
 
 function noteStats(its){const by={};for(const x of its){const k=x.c+x.i;(by[k]=by[k]||[]).push(x)}
  return Object.entries(by).map(([k,v])=>({k,c:k[0],i:+k.slice(1),n:v.length,acc:v.filter(x=>x.ok).length/v.length,m:med(v.filter(x=>x.ok).map(x=>x.rt))}))}
@@ -942,7 +948,7 @@ function renderRes(rec,its,prev,base,drill,mode,cb){const rush=mode==='rush';
  if(mode==='ch'){const by=chStats(its);h+=nxBlk(tr('res.byCh'),`<table><tr><th>${tr('th.ch')}</th><th>${tr('th.acc')}</th><th>${tr('th.time')}</th></tr>`+CHN.map(n=>{const g=by[n]||[];return`<tr><td>${n}</td><td>${g.length?cell(g)+', '+g.length:'–'}</td><td>${tm(g)}</td></tr>`}).join('')+'</table>')}
  else if(mode)h+=nxBlk(tr('res.byIv'),`<table><tr><th>${tr('th.iv')}</th><th>${tr('th.up')}</th><th>${tr('th.down')}</th></tr>`+[2,3,4,5].map(q=>{const f=u=>{const g=its.filter(x=>x.iv===q&&x.up===u);return g.length?cell(g)+', '+tm(g):'–'};return`<tr><td>${q}</td><td>${f(true)}</td><td>${f(false)}</td></tr>`}).join('')+'</table>');
  if(drill){const keys=[...drill.slow,...drill.anchors];h+=nxBlk(tr('res.byNote')+' <span class="cap">'+tr('res.byNoteSub')+'</span>','<table>'+keys.map(k=>{const now=its.filter(x=>x.c+x.i===k),before=NI().filter(x=>x.c+x.i===k&&x.s!==rec.id).slice(-20);return`<tr><td>${kName(k)}</td><td>${tm(before)} → <b>${tm(now)}</b></td><td>${cell(now)}</td></tr>`}).join('')+'</table>')}
- $('rNotes').innerHTML=h;const ub=$('up');if(ub)ub.onclick=()=>{D.level++;setChanged();track('level_up',{mode:'notes',from:D.level-1,to:D.level});show('home')};
+ $('rNotes').innerHTML=h;const ub=$('up');if(ub)ub.onclick=()=>{D.level++;setChanged();track('level_up',{mode:'notes',from:D.level-1,to:D.level});const seen=!$('instCard').hidden;show('home');instShow('up',seen)};
  eDraw();show('res')}
 let lastDrill=false;
 let lastMode=null;
@@ -1128,12 +1134,12 @@ let lastPull=0;document.addEventListener('visibilitychange',()=>{if(document.vis
 if(sb){sb.auth.onAuthStateChange((ev,session)=>{const was=user;user=session?session.user:null;
  if(user&&!was&&(ev==='SIGNED_IN'||fromLink))track('signin_success',{method:aMethod||(fromLink?'email_link':'other')});
  if(user&&!was&&!toasted&&(ev==='SIGNED_IN'||fromLink)){toasted=true;setSent(null);acctMsg='';const em=user.email||'';setTimeout(()=>toast(tr('acct.toastIn',{email:em})),0);setTimeout(instBack,0)}
- setTimeout(()=>{renderAcct();if(user&&!was){lastPull=Date.now();syncAll()}},0)})}
+ setTimeout(()=>{renderAcct();if(!user)$('instAcc').hidden=true;if(user&&!was){lastPull=Date.now();syncAll()}},0)})}
 renderAcct();
 
 // ---- analytics (PostHog, anonymous; see README "Số liệu sử dụng")
 // Only behaviour events, never email or account id. Events wait in localStorage when offline.
-const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v24';
+const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v25';
 let aid=null,aFirst=false,aQ=[],aBusy=false,aLast=Date.now(),aOff=false,aErrN=0,aFly=new Set();const AOFF_KEY='docnot.statsOff';
 try{aOff=localStorage.getItem(AOFF_KEY)==='1'}catch(e){}
 try{aid=localStorage.getItem(AID_KEY);aQ=JSON.parse(localStorage.getItem(AQ_KEY))||[]}catch(e){}
@@ -1177,7 +1183,8 @@ $('share').onclick=async()=>{const url=location.origin+'/?utm_source=share',text
  track('share_click',{how})};
 setTimeout(()=>track('app_open',{first_open:aFirst,resumed:false,...aSrc,...aFirstSrc()}),1500);
 
-// ---- add to home screen: card on the results screen + how-to sheet per device
+// ---- add to home screen: card at three moments (results on a later day, level up, just signed in) + how-to sheet per device
+// The three share one count. A level-up card right after the results card of the same session is the same invitation moving along, so it isn't counted again.
 // docnot.inst = {shown, wait, done}: at most 3 showings, 3 sessions of quiet after "Để sau", never again after "Đã hiểu"/install.
 const I_KEY='docnot.inst',I_MIN=20,I_MAX=3,I_WAIT=3;let iSt={},iDp=null,iPend=null;
 try{iSt=JSON.parse(localStorage.getItem(I_KEY))||{}}catch(e){}
@@ -1192,13 +1199,24 @@ const iStep=(n,t,ill)=>`<div class="ist"><span>${n}</span><div><p>${t}</p>${ill}
 const iIllus={s27:()=>iIll(iHot('menu')+iUrl+iSp),s26:()=>iIll(iSp+iUrl+iHot('dots')),sOther:()=>iIll(iSp+iUrl+iHot('share')),s18:()=>iIll(iSvg('<path d="M15 5l-7 7 7 7"/>')+iSvg('<path d="M9 5l7 7-7 7"/>')+iHot('share')+iSvg('<path d="M12 6c-2-1.600-5-2-8-1.500v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500v-13c-3-.5-6-.1-8 1.500zM12 6v13"/>')+iSvg('<rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M4 15V6.500A2.500 2.500 0 0 1 6.500 4H15"/>'),' sb')};
 // Link that opens the guide in the real browser. Carries the first source along, since that browser has its own storage.
 function iUrlOut(){const q=new URLSearchParams({install:'1'});if(aSrc1&&aSrc1.source&&aSrc1.source!=='$direct'){q.set('utm_source',aSrc1.source);if(aSrc1.campaign)q.set('utm_campaign',aSrc1.campaign)}return location.host+'/?'+q}
-function instCard(){const el=$('instCard');el.innerHTML=`<div class="hd"><img src="icons/icon-192.png?v=2" alt=""><div><b>${tr('inst.card')}</b><p>${tr('inst.cardB')}</p></div></div><div class="bt"><button class="yes" id="instYes">${tr(iDp?'inst.now':'inst.how')}</button><button class="no" id="instNo">${tr('inst.later')}</button></div>`;
- $('instYes').onclick=()=>{track('install_card_click');instGo('card')};$('instNo').onclick=()=>{track('install_card_later',{n_shown:iSt.shown});iLater()}}
-function iLater(){iSt.wait=I_WAIT;iSave();$('instCard').hidden=true}
-function iDone(){iSt.done=1;iSave();$('instCard').hidden=true}
-function instAfter(n){const el=$('instCard');el.hidden=true;if(iSt.wait>0){iSt.wait--;iSave();if(iSt.wait>0)return}
- if(!iCan()||iSt.done||n<I_MIN||(iSt.shown||0)>=I_MAX)return;
- iSt.shown=(iSt.shown||0)+1;iSave();instCard();el.hidden=false;track('install_card_shown',{n_shown:iSt.shown,in_app:iIn(),can_prompt:!!iDp})}
+const I_EL={res:'instCard',up:'instUp',acc:'instAcc'};let iNote=null;
+// the slowest note today, only if it is clearly slow and also the one the results screen calls out
+function iSlow(its,mode){if(mode)return null;const w=worst(noteStats(its)),t=dayKey(new Date()),by={},all=[];if(!w)return null;
+ for(const x of NI())if(x.ok&&dayKey(x.t||x.s)===t){(by[x.c+x.i]=by[x.c+x.i]||[]).push(x.rt);all.push(x.rt)}
+ const l=Object.entries(by).filter(e=>e[1].length>=3).map(([k,v])=>({k,m:med(v)})).sort((a,b)=>b.m-a.m)[0];
+ return l&&l.k===w.c+w.i&&l.m>=1.3*med(all)?{i:w.i,m:l.m}:null}
+function iText(m){if(m==='up')return[tr('inst.upT',{n:D.level}),tr('inst.upB')];if(m==='acc')return[tr('inst.accT'),tr(iOS()||iIn()!=null?'inst.accB':'inst.accBa')];
+ return iNote?[tr('inst.resT',{n:nm(iNote.i)}),tr('inst.resB',{s:sec(iNote.m).replace(' ','\u00a0')})]:[tr('inst.card'),tr('inst.cardB')]}
+function instCard(m){const el=$(I_EL[m]),[t,b]=iText(m);el.innerHTML=`<div class="hd"><div class="iph" aria-hidden="true"><div><img src="icons/icon-192.png?v=2" alt="">${'<i></i>'.repeat(8)}</div></div><div><b>${t}</b><p>${b}</p></div></div><div class="bt"><button class="yes">${tr(iDp?'inst.now':'inst.how')}</button><button class="no">${tr('inst.later')}</button></div>`;
+ el.querySelector('.yes').onclick=()=>{track('install_card_click',{moment:m});instGo('card')};el.querySelector('.no').onclick=()=>{track('install_card_later',{moment:m,n_shown:iSt.shown});iLater()}}
+function instRedraw(){for(const el of document.querySelectorAll('.inst'))if(!el.hidden)instCard(el.dataset.m)}
+function iHide(){for(const m in I_EL)$(I_EL[m]).hidden=true}
+function iLater(){iSt.wait=I_WAIT;iSave();iHide()}
+function iDone(){iSt.done=1;iSave();iHide()}
+function instShow(m,seen){if(!iCan()||iSt.done||iSt.wait>0||(!seen&&(iSt.shown||0)>=I_MAX))return;
+ if(!seen){iSt.shown=(iSt.shown||0)+1;iSave()}instCard(m);$(I_EL[m]).hidden=false;track('install_card_shown',{moment:m,repeat:!!seen,n_shown:iSt.shown,in_app:iIn(),can_prompt:!!iDp})}
+function instAfter(its,mode){iHide();if(iSt.wait>0){iSt.wait--;iSave()}
+ if(its.length<I_MIN||!D.sessions.some(x=>x.start<new Date().setHours(0,0,0,0)))return;iNote=iSlow(its,mode);instShow('res')}
 function instHome(){$('instRow').hidden=!iCan();$('instWel').hidden=!(iOS()&&aStandalone()&&!D.sessions.length&&!user)}
 async function instGo(from){if(iDp){const p=iDp;iDp=null;let out='error';try{await p.prompt();out=(await p.userChoice).outcome}catch(e){}track('install_prompt',{from,outcome:out});if(out==='accepted')iDone();else if(out==='dismissed')iLater();else instOpen(from);return}instOpen(from)}
 function iKeep(app){if(iOS()||app!=null){if(user)return`<div class="ikeep"><b>${tr('inst.kUserT')}</b><p>${tr('inst.kUserB')}</p></div>`;if(!D.sessions.length)return'';
@@ -1216,13 +1234,13 @@ function instOpen(from){const app=iIn(),v=iVariant(),b=iOS()?'Safari':'Chrome';l
  on('instIn',()=>{track('install_signin_click',{from});$('instDlg').close();iPend='guide';const c=document.querySelector('.scr.on');dataFrom=c&&c.id==='res'?'res':'home';show('data')});
  if(!$('instDlg').open)$('instDlg').showModal();$('instDlg').scrollTop=0;track('install_guide_open',{from,variant:app!=null?'in_app':v,in_app:app})}
 // After signing in from the guide or the welcome box, go back to where the person was.
-function instBack(){const p=iPend;iPend=null;if(!p||!$('data').classList.contains('on'))return;show(dataFrom);if(p==='guide')instOpen('signin')}
+function instBack(){const p=iPend;iPend=null;if(!$('data').classList.contains('on'))return;if(!p){if(D.items.length>=I_MIN)instShow('acc');return}show(dataFrom);if(p==='guide')instOpen('signin')}
 $('instClose').onclick=()=>$('instDlg').close();
 $('instDlg').addEventListener('click',e=>{if(e.target===$('instDlg'))$('instDlg').close()});
 $('instDlg').addEventListener('close',()=>{if(/[?&]install=1/.test(location.search))try{history.replaceState(history.state,'',location.pathname)}catch(e){}});
 $('instRow').onclick=()=>{$('setDlg').close();instGo('settings')};
 $('instWelIn').onclick=()=>{track('install_signin_click',{from:'welcome'});iPend='home';dataFrom='home';show('data')};
-window.addEventListener('beforeinstallprompt',e=>{if(!iPhone())return;e.preventDefault();iDp=e;if(!$('instCard').hidden)instCard()});
+window.addEventListener('beforeinstallprompt',e=>{if(!iPhone())return;e.preventDefault();iDp=e;instRedraw()});
 window.addEventListener('appinstalled',()=>{track('app_installed');iDone();toast(tr('inst.done'))});
 const iAsk=/[?&]install=1/.test(location.search);if(iAsk)try{history.replaceState(history.state,'',location.pathname)}catch(e){}
 
