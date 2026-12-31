@@ -106,20 +106,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #instWel{border:2px solid var(--a2);border-radius:20px;padding:14px}#instWel b{font-size:17px}#instWel button{width:100%;min-height:48px;margin-top:6px;background:var(--card);border:2px solid var(--a2);border-bottom-width:5px;border-radius:16px;text-decoration:none;font-size:16px;margin-bottom:0}
 @media(hover:none){#kbHint{display:none}}
 /* results */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
-.stats div{border:2px solid;border-bottom-width:5px;border-radius:18px;padding:12px 10px;display:flex;flex-direction:column}
-.stats b{display:block;font:900 28px/1.15 Nunito,ui-rounded,sans-serif}
-.stats small{font-size:13px;font-weight:700;line-height:1.3}
-.stats div:nth-child(6n+1){background:var(--f1);border-color:var(--f2);color:var(--f3)}
-.stats div:nth-child(6n+2){background:var(--a1);border-color:var(--a2);color:var(--a3)}
-.stats div:nth-child(6n+3){background:var(--b1);border-color:var(--b2);color:var(--b3)}
-.stats div:nth-child(6n+4){background:var(--e1);border-color:var(--e2);color:var(--e3)}
-.stats div:nth-child(6n+5){background:var(--g1);border-color:var(--g2);color:var(--g3)}
-.stats div:nth-child(6n){background:var(--d1);border-color:var(--d2);color:var(--d3)}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .row button{flex:1 1 140px}
-.pcta{position:sticky;bottom:0;z-index:2;margin:auto -20px -28px;padding:12px 20px max(14px,env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -10px 16px -6px light-dark(rgba(46,37,32,.12),rgba(0,0,0,.4));display:flex;flex-direction:column;gap:8px}
-.pcta .big{margin:0;min-height:56px;font-size:19px}.pcta .sec{min-height:46px}.pcta small{text-align:center;color:var(--mut);font-size:13px;font-weight:700}
 .note{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;line-height:1.5}
 .note.up{background:var(--accs);border:3px solid var(--acc);border-bottom-width:6px;color:var(--acci)}
 .note.up b{font-size:19px;font-weight:900}
@@ -127,30 +115,6 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .note.up button{background:var(--acc);border:none;box-shadow:0 5px 0 var(--accd);color:var(--acct);font-size:18px;font-weight:900;min-height:54px}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:13px;color:var(--mut);font-weight:800}
 tr:last-child td{border-bottom:none}
-/* progress */
-.sum{display:flex;gap:10px;flex-wrap:wrap}
-#prog h3{margin-top:10px}
-#prog .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-#prog .stats b{font-size:30px}
-.lv{flex-direction:column}
-.lv button{flex:1 1 100%;display:flex;align-items:center;gap:12px;text-align:left;min-height:68px;padding:10px 14px;border-radius:18px}
-.lv button .n{width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--soft);color:var(--mut);font-weight:900}
-.lv button .n.done{background:var(--ok);color:#fff}
-.lv button .n svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.lv button span.t{display:flex;flex-direction:column}
-.lv button[aria-pressed=true]{background:var(--accs);border:3px solid var(--acc);border-bottom-width:6px}
-.lv button[aria-pressed=true] .n{background:var(--acc);color:var(--acct)}
-.lv small{display:block;color:var(--mut);font-weight:600;font-size:14px}
-#ivTbl{margin-top:18px}#lvBox{margin-top:18px}@media(min-width:900px){#ivTbl{margin-top:0}}#ivTbl .ivg{display:grid;gap:18px}#ivTbl h4{margin:12px 0 0;font-size:17px;font-weight:900}#ivTbl td{white-space:nowrap;padding:8px 6px}#ivTbl td.wk{background:#FDECEA;border-radius:10px}#ivTbl .tag{font-size:11px;font-weight:900;color:#C0392B;text-transform:uppercase;letter-spacing:.03em}
-#chTbl td.wk{background:#FDECEA}#chTbl .tag{font-size:11px;font-weight:900;color:#C0392B;text-transform:uppercase;letter-spacing:.03em}#chTbl{margin-top:18px}
-.ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.ptabs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:18px;border:3px solid transparent;border-bottom-width:6px;text-align:left;min-height:0}
-.ptabs button span{font-size:14px;font-weight:900}.ptabs button b{font:900 26px/1.1 Nunito,ui-rounded,sans-serif}.ptabs button small{font-size:13px;font-weight:700}
-.ptabs .tN{background:var(--f1);color:var(--f3)}.ptabs .tQ{background:var(--g1);color:var(--g3)}.ptabs .tH{background:var(--b1);color:var(--b3)}
-.ptabs button[aria-selected=true]{border-color:var(--acc)}
-.tabp{display:flex;flex-direction:column}
-#toData{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:14px;font-size:15px;font-weight:800}#toData svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-#noteTbl table,#ivTbl table,#chTbl table{background:var(--card);border:2px solid var(--line);border-radius:20px;border-collapse:separate;border-spacing:0;padding:4px 10px;margin-top:10px}
 .hbar{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;margin-bottom:3px}.hbar i{display:block;height:100%;background:var(--ok);border-radius:999px}
 .nn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;border-radius:10px;font-weight:900;background:var(--soft)}
 .nn.c{background:var(--c1);color:var(--c3)}.nn.d{background:var(--d1);color:var(--d3)}.nn.e{background:var(--e1);color:var(--e3)}.nn.f{background:var(--f1);color:var(--f3)}.nn.g{background:var(--g1);color:var(--g3)}.nn.a{background:var(--a1);color:var(--a3)}.nn.b{background:var(--b1);color:var(--b3)}
@@ -170,20 +134,6 @@ tr:last-child td{border-bottom:none}
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:800;z-index:9;max-width:90vw;text-align:center}
 .qchip{align-self:center;border-radius:999px;padding:6px 16px;font-size:16px;font-weight:900;background:var(--soft);color:var(--ink)}.qchip.q-iv{background:var(--g1);color:var(--g3)}.qchip.q-rel{background:var(--a1);color:var(--a3)}.qchip.q-ch{background:var(--b1);color:var(--b3)}
 .mist{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.mist:first-of-type{border-top:none}.mist em{font-style:normal;font-weight:800;color:var(--badi);flex:none}
-.errc{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:20px;background:var(--bads);border:2px solid light-dark(#F4A3A3,#8E3F48);border-bottom-width:5px;text-align:left;color:var(--ink)}
-.errc .n{width:48px;height:48px;border-radius:14px;background:var(--card);display:flex;align-items:center;justify-content:center;flex:none;font-size:22px;font-weight:900;color:var(--badi)}
-.errc .tx{flex:1;display:flex;flex-direction:column}.errc .tx b{font-size:18px;font-weight:900}.errc .tx small{font-size:14px;font-weight:700;color:var(--badi)}.errc svg{width:22px;height:22px;fill:none;stroke:var(--badi);stroke-width:2.6;stroke-linecap:round;flex:none}
-.seg{align-self:flex-start;display:flex;gap:4px;background:var(--soft);border-radius:999px;padding:3px;flex:none}.seg button{min-height:36px;padding:0 10px;border:none;border-radius:999px;background:transparent;color:var(--mut);font-size:14px;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink)}.seg button:active{transform:none}
-.esum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.esum div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center}.esum b{display:block;font-size:24px;font-weight:900}.esum small{font-size:13px;font-weight:700;color:var(--mut)}
-.esum .e-open{background:var(--bads);border-color:light-dark(#F4A3A3,#8E3F48)}.esum .e-open b,.esum .e-open small{color:var(--badi)}.esum .e-fixed{background:var(--oks);border-color:light-dark(#8FD18C,#3F7A3D)}.esum .e-fixed b,.esum .e-fixed small{color:var(--oki)}
-.eh{display:block;font-size:18px;font-weight:900;margin-bottom:4px}
-.erow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.erow .qchip{flex:none;width:72px;box-sizing:border-box;text-align:center;font-size:13px;padding:4px 6px}.erow>div{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.et{display:flex;justify-content:space-between;gap:8px}.et b{font-size:17px}.et em{font-style:normal;font-weight:900;color:var(--badi);flex:none}.erow small{font-size:13px}.rel{font-style:normal;font-weight:800;color:var(--badi)}
-.linkb{width:100%;border:none;background:none;color:var(--acci);text-decoration:underline;min-height:44px;margin-top:4px}
-.ekind{display:flex;flex-direction:column;gap:4px;margin-top:10px}.ekind>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:15px}
-.bar i.k-lech1{background:var(--acc)}.bar i.k-lech2{background:var(--a2)}.bar i.k-slow{background:var(--e2)}.bar i.k-khac{background:var(--b2)}
-.ecta{position:sticky;bottom:0;z-index:2;margin-top:auto;background:var(--bg);padding:12px 0 max(6px,env(safe-area-inset-bottom));border-top:2px solid var(--line);display:flex;flex-direction:column;gap:6px;text-align:center}
-.ecta .big svg{fill:none;stroke:var(--acct);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.ecta .big:disabled{opacity:.5}
 .mist.col{flex-direction:column;gap:2px}.mist.col em{font-size:14px}
 button.wide{width:100%;min-height:56px}.mist em.okc{color:var(--oki)}
 /* desktop */
@@ -191,10 +141,7 @@ button.wide{width:100%;min-height:56px}.mist em.okc{color:var(--oki)}
  .scr{max-width:1100px;padding:32px 40px 40px}
  h1{font-size:52px}
  .big{min-height:104px;font-size:28px}
- .pcta{margin:auto -40px -40px;padding:12px 40px 16px;display:grid;grid-template-columns:2fr 1fr;align-items:center;column-gap:12px;row-gap:4px}.pcta .big{min-height:56px;font-size:20px}.pcta .sec{min-height:56px;margin:0}.pcta small{grid-column:1/-1}.pcta .big:only-of-type{grid-column:1/-1}
- #prog,#data{max-width:800px}
- #prog .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
- .ptabs button b{font-size:32px}
+ #data{max-width:800px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* ==== new look (night + dawn), one screen at a time: a screen opts in with class "nx" ==== */
@@ -226,27 +173,27 @@ body.nx{background:light-dark(#FBF1E4,#17122B)}
 #res{--sh:clamp(320px,102.56vw,440px)}
 #res .head{position:relative;box-sizing:border-box;min-height:calc(var(--sh) - 16px);padding-top:max(46px,calc(env(safe-area-inset-top) + 30px))}
 #res .rgrid{position:relative;flex:1;display:flex;flex-direction:column}
-#res .rst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:24px;border-bottom:1px solid var(--line);position:relative}
-#res .rst>div{display:flex;flex-direction:column;gap:6px}
-#res .blk{padding-top:22px}#res #rNotes>.blk{padding-top:32px}
+.nx .rst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:24px;border-bottom:1px solid var(--line);position:relative}
+.nx .rst>div{display:flex;flex-direction:column;gap:6px}
+.nx .blk{padding-top:22px}#res #rNotes>.blk{padding-top:32px}
 #res .main{display:flex;flex-direction:column;gap:6px}
-#res .rbar{margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;font:600 14px/1.2 var(--sans)}
-#res .rbar i{grid-column:1/-1;height:4px;border-radius:2px;background:var(--track);overflow:hidden}#res .rbar i b{display:block;height:100%;border-radius:2px;background:var(--ink-muted)}#res .rbar.top i b{background:var(--primary)}
+.nx .rbar{margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;font:600 14px/1.2 var(--sans)}
+.nx .rbar i{grid-column:1/-1;height:4px;border-radius:2px;background:var(--track);overflow:hidden}.nx .rbar i b{display:block;height:100%;border-radius:2px;background:var(--ink-muted)}.nx .rbar.top i b{background:var(--primary)}
 #res .why{margin-top:12px}#res .why summary{display:inline-flex;align-items:center;min-height:44px;font:600 14px/1.2 var(--sans);cursor:pointer;list-style:none;gap:6px}#res .why p{margin:0 0 8px;color:var(--ink-muted)}#res .why b{color:var(--ink);font-weight:600}
 #res summary::-webkit-details-marker{display:none}
 #res .chev{width:16px;height:16px;flex:none;fill:none;stroke:var(--ink-muted);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}#res details[open]>summary .chev{transform:rotate(180deg)}
-#res .li{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 0;border-top:1px solid var(--line);font:600 15px/1.25 var(--sans)}
-#res .li .g{flex:1;display:flex;flex-direction:column;gap:3px}#res .li .cap{flex-shrink:0}#res .li .g .cap{flex-shrink:1}
-#res .rows{list-style:none;margin:10px 0 0;padding:0}
+.nx .li{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 0;border-top:1px solid var(--line);font:600 15px/1.25 var(--sans)}
+.nx .li .g{flex:1;display:flex;flex-direction:column;gap:3px}.nx .li .cap{flex-shrink:0}.nx .li .g .cap{flex-shrink:1}
+.nx .rows{list-style:none;margin:10px 0 0;padding:0}
 #res .miss>summary{min-height:60px;cursor:pointer;list-style:none}#res .miss .n-s{width:52px;flex:none}
 #res .miss .more-in{display:grid;grid-template-columns:minmax(0,176px) minmax(0,1fr);gap:14px;align-items:start;padding:4px 0 18px}
 #res .mini{overflow:hidden;background:var(--staff);border:1px solid var(--line);border-radius:16px}#res .mini svg{display:block;width:100%;height:auto}
 #res .tip{margin:0;font:500 14px/1.45 var(--sans)}#res .tip em{font-style:normal;font-weight:600;color:var(--accent)}#res .tip+.cap{margin:8px 0 0}
-#res .txt{min-height:44px;border-top:1px solid var(--line);width:100%;text-align:left}
+.nx .txt{min-height:44px;border-top:1px solid var(--line);width:100%;text-align:left}
 #res .up{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}#res .up p{margin:0}
-#res table{font:500 15px/1.3 var(--sans);margin-top:10px}#res td,#res th{padding:12px 6px 12px 0;border:0;border-top:1px solid var(--line);font-weight:500}#res th{border-top:0;font:500 13px/1.3 var(--sans);color:var(--ink-muted);padding:4px 6px 8px 0}#res td b,#res td:first-child{font-weight:600}
-#res .acts{position:sticky;bottom:0;z-index:2;margin:auto calc(-1*max(24px,50vw - 280px)) 0;padding:16px max(24px,calc(50vw - 280px)) max(20px,env(safe-area-inset-bottom));background:var(--ground);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px}
-#res .acts .btn{flex:1}#res #rNotes{padding-bottom:36px}
+.nx table{font:500 15px/1.3 var(--sans);margin-top:10px}.nx td,.nx th{padding:12px 6px 12px 0;border:0;border-top:1px solid var(--line);font-weight:500}.nx th{border-top:0;font:500 13px/1.3 var(--sans);color:var(--ink-muted);padding:4px 6px 8px 0}.nx td b,.nx td:first-child{font-weight:600}
+.nx .acts{position:sticky;bottom:0;z-index:2;margin:auto calc(-1*max(24px,50vw - 280px)) 0;padding:16px max(24px,calc(50vw - 280px)) max(20px,env(safe-area-inset-bottom));background:var(--ground);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px}
+.nx .acts .btn{flex:1}#res #rNotes{padding-bottom:36px}
 #rTop,#rFix{display:none}
 #res.isrush .scene{display:none}#res.isrush #rTop{display:flex;align-items:center;justify-content:space-between;padding-top:max(12px,env(safe-area-inset-top));font:600 16px/1.2 var(--sans)}
 #res.isrush .head{min-height:0;padding:0;font:inherit;letter-spacing:0}
@@ -262,7 +209,7 @@ body.nx{background:light-dark(#FBF1E4,#17122B)}
  #res .head{font-size:84px;padding-top:72px;min-height:calc(var(--sh) - 84px)}
  #res .rgrid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:88px}
  #res .rl{grid-area:1/1}#res #rNotes{grid-area:1/2/3/3;padding:calc(var(--sh) + 26px) 0 40px}#res #rNotes>.blk:first-child{padding-top:0}
- #res .acts{grid-area:2/1;align-self:end;margin:24px 0 0;padding:16px 0 40px;border-top:0}
+ .nx .acts{grid-area:2/1;align-self:end;margin:24px 0 0;padding:16px 0 40px;border-top:0}
  #res.isrush .head{font-size:16px}#res.isrush #rNotes{padding-top:28px}
 }
 @media(max-width:350px){#res .miss .more-in{grid-template-columns:1fr}.nx .head{font-size:46px}.nx .n-l{font-size:40px}}
@@ -297,6 +244,28 @@ body.nx{background:light-dark(#FBF1E4,#17122B)}
  #home .hmain{width:440px}#home.first .hmain{flex:none}#home.first #go{margin-top:0}#home.first .head{min-height:calc(var(--sh) - 236px)}#home .hrow{color:var(--ink)}
  #home .hmodes{padding-top:24px}#home .mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
  #home .mrow{flex-direction:column;align-items:flex-start;gap:4px;padding:14px 0 0}#home .mrow .si{width:40px;height:40px;margin-bottom:6px}#home .mrow b{flex:none;max-width:none}#home .mrow .cap{margin:0;text-align:left}
+}
+/* progress, mistake report: two columns on a wide screen, one flat column (o1..o4) on a phone */
+.nx .nt{display:flex;align-items:center;margin:0 -10px;padding-top:max(12px,env(safe-area-inset-top));font:600 16px/1.2 var(--sans)}.nx .nt span{flex:1}.nx .nt>:last-child{margin-right:10px}
+.nx .two{flex:1;display:flex;flex-direction:column}.nx .tl,.nx .tr{display:contents}.nx .o1{order:1}.nx .o2{order:2}.nx .o3{order:3}.nx .o4{order:4;padding-bottom:32px}.nx .two .acts{order:5}
+.nx .stars{display:block;width:100%;max-width:440px;height:auto;margin-top:12px;color:var(--accent)}
+.nx .two .head{margin-top:14px}.nx .two .o1>.mut{margin:10px 0 20px}
+.nx .li .p{width:52px;text-align:right}.nx .li .s{width:60px;text-align:right;color:var(--ink-muted)}.nx .rows.sm .li{min-height:48px}
+#prog button.li{width:100%;min-height:64px;text-align:left}#errIc{display:flex}
+.nx .ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nx .ptabs button{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:12px 0 0;border-top:1px solid var(--line);text-align:left;justify-content:flex-start}.nx .ptabs button[aria-selected=true]{border-top:2px solid var(--accent);padding-top:11px}
+.nx .ptabs .h{display:flex;align-items:center;justify-content:space-between;min-height:28px;font-size:14px}.nx .ptabs .n-m{font:400 36px/1 var(--disp)}
+.nx .opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 10px}.nx .opts button{min-height:52px;border:1px solid var(--outline);border-radius:16px;background:var(--surface);text-align:center;font-size:17px}.nx .opts button[aria-pressed=true]{border:2px solid var(--accent);color:var(--accent)}.nx .opts button:disabled{background:none;border-style:dashed;color:var(--ink-muted)}
+#lvTx{margin:0}#prog .o4 .t2{margin:18px 0 0;font:600 16px/1.2 var(--sans)}.nx .tagx{display:block;font:500 13px/1.35 var(--sans);color:var(--accent)}
+#prog .acts,#errs .acts{flex-direction:column;gap:4px}#prog .acts .btn,#errs .acts .btn{flex:none}#pcB{text-align:center}
+.nx .seg{display:grid;grid-template-columns:1fr 1fr;padding:3px;border:1px solid var(--outline);border-radius:999px;margin-bottom:24px}.nx .seg button{border-radius:999px;text-align:center;border:1px solid transparent}.nx .seg button[aria-pressed=true]{border-color:var(--accent);background:var(--surface);color:var(--accent)}
+#errs .o2,#errs .o3{padding-top:24px}#errs .o4{margin:24px 0 0}#eSum{border:0;padding:0}
+#errs .er{align-items:flex-start;padding:12px 0}#errs .er .n-s{width:52px;flex:none}#errs .wk7{display:flex;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap}#errs .wk7 svg{flex:none;color:var(--accent)}
+@media(max-width:350px),(min-width:900px) and (max-width:980px){.nx .ptabs .si{display:none}}
+@media(min-width:900px){
+ .nx .nt{margin-left:-14px;padding-top:24px}.nx .two{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:88px;padding-top:12px}
+ .nx .tl{display:block;grid-area:1/1}.nx .tr{display:block;grid-area:1/2/3/3;padding-bottom:40px}.nx .two .head{font-size:72px;margin-top:12px}.nx .two .acts{margin-top:12px;padding:12px 0 28px}
+ #errs .o2{padding-top:12px}#errs .o4{grid-area:3/1/4/3;margin:0}
 }
 /* practice */
 #play{padding:max(16px,env(safe-area-inset-top)) max(20px,calc(50% - 280px)) max(28px,env(safe-area-inset-bottom))}
@@ -402,41 +371,34 @@ body.nx{background:light-dark(#FBF1E4,#17122B)}
 </div>
 </section>
 
-<section class="scr" id="prog">
-<div class="top" style="justify-content:flex-start"><button class="ib" id="back" aria-label="Về" data-i18n-aria="a.back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="flex:1" data-i18n="prog.title">Tiến độ</h2><button id="toData"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg><span data-i18n="prog.dataBtn">Sao lưu</span></button></div>
-<div class="sum"><span class="pill fire" id="pgStreak"></span><span class="pill pu" id="pgTotal"></span></div>
-<button class="errc" id="errBtn" hidden><span class="n" id="errN">0</span><span class="tx"><b data-i18n="err.title">Báo cáo lỗi</b><small id="errSub"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-<div class="ptabs" role="tablist" id="ptabs"></div>
-<p class="mut" style="font-size:13px;margin:-4px 0 0" data-i18n="prog.tabHint">Bấm một ô để xem chi tiết phần đó.</p>
-<div class="tabp" id="tabN" role="tabpanel">
-<h3><span data-i18n="prog.skills">Kỹ năng</span> <span class="mut" style="font-size:14px;font-weight:600" data-i18n="prog.skillsSub">· 30 câu gần nhất</span></h3>
-<div id="skills"></div>
-<div id="lvBox"><h3 data-i18n="prog.levels">Chọn cấp</h3>
-<div class="row lv" id="levels" style="margin-top:10px"></div></div>
-<div id="noteTbl" style="margin-top:18px"></div>
+<section class="scr nx" id="prog">
+<div class="nt"><button class="ib2" id="back" aria-label="Về" data-i18n-aria="a.back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span data-i18n="prog.title">Tiến độ</span><button id="toData" data-i18n="prog.dataBtn">Sao lưu</button></div>
+<div class="two">
+<div class="tl">
+<div class="o1"><div id="pgStars"></div><h1 class="head" id="pgHead"></h1><p class="mut" id="pgTotal"></p>
+<button class="li" id="errBtn" hidden><span id="errIc"></span><span class="g" data-i18n="err.title">Báo cáo lỗi</span><span class="mut" id="errSub"></span></button></div>
+<div class="o3 blk" id="lvBox"><h2 class="sec" id="lvTtl"></h2><div class="opts" id="levels"></div><p class="mut" id="lvTx"></p></div>
 </div>
-<div class="tabp" id="tabQ" role="tabpanel" hidden>
-<h3><span data-i18n="prog.skills">Kỹ năng</span> <span class="mut" style="font-size:14px;font-weight:600" data-i18n="prog.skillsSub">· 30 câu gần nhất</span></h3>
-<div id="ivSkills"></div>
-<div id="ivTbl"></div>
+<div class="tr">
+<div class="o2"><div class="ptabs" role="tablist" id="ptabs"></div><div class="blk" id="skBox"><h2 class="sec" data-i18n="pg.skills">Kỹ năng, 30 câu gần nhất</h2><div class="rows sm" id="skills"></div></div></div>
+<div class="o4" id="tabP" role="tabpanel"></div>
 </div>
-<div class="tabp" id="tabH" role="tabpanel" hidden>
-<h3><span data-i18n="prog.skills">Kỹ năng</span> <span class="mut" style="font-size:14px;font-weight:600" data-i18n="prog.skillsSub">· 30 câu gần nhất</span></h3>
-<div id="chSkills"></div>
-<h3 style="margin-top:18px" data-i18n="prog.chStep">Bước đang luyện</h3>
-<div class="row lv" id="chSteps" style="margin-top:10px"></div>
-<div id="chTbl"></div>
+<div class="acts" id="pcta"></div>
 </div>
-<div class="pcta" id="pcta"></div>
 </section>
-<section class="scr" id="errs">
-<div class="top" style="justify-content:flex-start"><button class="ib" id="eBack" aria-label="Về Tiến độ" data-i18n-aria="a.backProg"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 style="flex:1" data-i18n="err.title">Báo cáo lỗi</h2></div>
+<section class="scr nx" id="errs">
+<div class="nt"><button class="ib2" id="eBack" aria-label="Về Tiến độ" data-i18n-aria="a.backProg"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span data-i18n="err.title">Báo cáo lỗi</span></div>
+<div class="two">
+<div class="tl">
+<div class="o1"><h1 class="head" id="eHead"></h1><p class="mut" data-i18n="err.ruleS">Đúng ở 7 ngày khác nhau, có 3 lần dưới 1,5 giây, thì lỗi được tính là đã sửa.</p>
 <div class="seg" id="eWin"><button data-w="7" data-i18n="err.w7">7 ngày</button><button data-w="30" data-i18n="err.w30">30 ngày</button></div>
-<div class="esum" id="eSum"></div>
-<div class="note" id="eList"></div>
-<div class="note" id="eKinds"></div>
-<p class="mut" style="font-size:14px;margin:0" data-i18n="err.rule">Một lỗi được tính là đã sửa khi bạn trả lời đúng ở 7 ngày khác nhau, có ít nhất 3 lần dưới 1,5 giây.</p>
-<div class="ecta"><button class="big" id="eFix"></button><small class="mut" id="eFixSub"></small></div>
+<div class="rst" id="eSum"></div></div>
+<div class="o3" id="eKinds"></div>
+</div>
+<div class="tr"><div class="o2" id="eList"></div></div>
+<p class="cap o4" data-i18n="err.rule2"></p>
+<div class="acts" id="eAct"><button class="btn" id="eFix"></button></div>
+</div>
 </section>
 
 <section class="scr" id="data">
@@ -474,11 +436,11 @@ const STR={vi:{
  'inst.inT':'Mở bằng {b} trước','inst.inB':'Trình duyệt trong {app} không có mục thêm app ra màn hình chính. {b} thì có.','inst.thisApp':'ứng dụng này','inst.open':'Mở bằng {b}','inst.fail':'Bấm mà {b} không mở?','inst.f1':'Bấm nút ⋯ ở góc trên bên phải','inst.f2_h':'Chọn <b>Mở trong trình duyệt bên ngoài</b>','inst.f2':'Mở trong trình duyệt bên ngoài',
  'inst.kT':'Muốn mang theo kết quả vừa tập?','inst.kB':'Đăng nhập ở đây, rồi đăng nhập lại trong app mới thêm.','inst.kInT':'Kết quả vừa tập nằm lại trong {app}','inst.kInB':'Muốn mang theo thì đăng nhập ở đây, rồi đăng nhập lại trong app mới thêm.','inst.kUserT':'Kết quả đã gắn với tài khoản của bạn','inst.kUserB':'Mở app mới thêm rồi đăng nhập lại để thấy kết quả.','inst.signin':'Đăng nhập bằng email',
  'inst.welT':'Đã tập trên trình duyệt?','inst.welB':'Nếu lúc đó bạn có đăng nhập, đăng nhập lại ở đây để lấy kết quả, khỏi đo mốc lần nữa.',
- 'a.share':'Chia sẻ app','err.title':'Báo cáo lỗi','err.sub':'{n} lỗi cần luyện · hay sai nhất: {k}','err.subNone':'Chưa có lỗi nào cần luyện','err.w7':'7 ngày','err.w30':'30 ngày','err.total':'lỗi trong {w} ngày','err.open':'cần luyện','err.fixed':'đã sửa','err.most':'Hay sai nhất','err.all':'Xem tất cả {n} lỗi','err.kinds':'Kiểu lỗi','err.k.lech1':'Lệch 1 bậc','err.k.lech1s':'đếm sai','err.k.lech2':'Lệch 2 bậc','err.k.lech2s':'nhầm dòng/khe hoặc nhầm khóa','err.k.slow':'Đúng nhưng chậm','err.k.slows':'trên 3 giây','err.k.khac':'Khác','err.k.khacs':'chọn hẳn sang đáp án khác','err.confuse':'Hay nhầm thành {a}','err.confuseIv':'Hay trả lời quãng {a}','err.slowD':'Đúng nhưng chậm: {s}','err.times':'{n} lần','err.prog':'Tiến độ sửa: {d}/7 ngày · {f}/3 nhanh','err.relapse':'tái phát','err.rule':'Một lỗi là một câu bạn trả lời sai, hoặc đúng nhưng mất hơn 3 giây. Lỗi được tính là đã sửa khi bạn trả lời đúng ở 7 ngày khác nhau, có ít nhất 3 lần dưới 1,5 giây. Sai một lần thì đếm lại. Lỗi về nốt còn được trộn vào bài Luyện 5 phút.','err.none':'Chưa có lỗi nào cần luyện. Giỏi lắm!','fix.btn':'Luyện lại {n} lỗi','fix.sub':'3 phút · trộn nốt, quãng, hợp âm · không tính vào cấp','fix.rush':'Luyện lại các câu vừa sai','fix.again':'Luyện lại tiếp','fix.title':'Luyện lại lỗi','fix.info':'Luyện lại {n} lỗi, không tính vào cấp.','fix.done':'Đã sửa xong: {list}','fix.byKey':'Tiến độ từng lỗi','fix.right':'đúng {k}/{n} lần','rush.name':'Rush 5 phút','rush.sub':'3 mạng, trộn mọi loại câu','rush.pb':'Kỷ lục','rush.score':'Câu đúng','rush.tier':'Bậc {n}, {name}','rush.t1':'nốt mốc','rush.t2':'thêm quãng','rush.t3':'thêm đọc từ nốt trước','rush.t4':'trộn tất cả','rush.next':'{n} câu nữa lên bậc {t}','rush.top':'Bậc cao nhất','rush.pbGap':'Kỷ lục {pb}, còn {n} câu','rush.pbBeat':'Đang vượt kỷ lục!','rush.pbNone':'Lượt đầu tiên','rush.unit':'câu đúng','rush.you':'bạn chọn {a}','rush.again':'Chơi lại','rush.kind.note':'Nốt','rush.kind.iv':'Quãng','rush.kind.rel':'Từ nốt','rush.kind.ch':'Hợp âm','rush.chord':'Hợp âm {ch}','a.settings':'Cài đặt','a.close':'Đóng','set.title':'Cài đặt','set.sound':'Âm thanh','set.lang':'Ngôn ngữ','set.on':'Bật','set.off':'Tắt','set.langName':'Tiếng Việt','share.text':'Mình đang luyện đọc nốt nhạc mỗi ngày vài phút với Clefinitely, thử xem nhé:','share.copied':'Đã chép link, dán gửi bạn bè nhé.',
+ 'a.share':'Chia sẻ app','err.title':'Báo cáo lỗi','err.w7':'7 ngày','err.w30':'30 ngày','err.total':'lỗi trong {w} ngày','err.open':'cần luyện','err.fixed':'đã sửa','err.most':'Hay sai nhất','err.all':'Xem tất cả {n} lỗi','err.kinds':'Kiểu lỗi','err.k.lech1':'Lệch 1 bậc','err.k.lech2':'Lệch 2 bậc','err.k.slow':'Đúng nhưng chậm','err.k.khac':'Khác','err.confuse':'Hay nhầm thành {a}','err.confuseIv':'Hay trả lời quãng {a}','err.slowD':'Đúng nhưng chậm: {s}','err.times':'{n} lần','err.prog':'Tiến độ sửa: {d}/7 ngày · {f}/3 nhanh','err.relapse':'tái phát','fix.btn':'Luyện lại {n} lỗi','fix.rush':'Luyện lại các câu vừa sai','fix.again':'Luyện lại tiếp','fix.title':'Luyện lại lỗi','fix.info':'Luyện lại {n} lỗi, không tính vào cấp.','fix.done':'Đã sửa xong: {list}','fix.byKey':'Tiến độ từng lỗi','fix.right':'đúng {k}/{n} lần','rush.name':'Rush 5 phút','rush.sub':'3 mạng, trộn mọi loại câu','rush.pb':'Kỷ lục','rush.score':'Câu đúng','rush.tier':'Bậc {n}, {name}','rush.t1':'nốt mốc','rush.t2':'thêm quãng','rush.t3':'thêm đọc từ nốt trước','rush.t4':'trộn tất cả','rush.next':'{n} câu nữa lên bậc {t}','rush.top':'Bậc cao nhất','rush.pbGap':'Kỷ lục {pb}, còn {n} câu','rush.pbBeat':'Đang vượt kỷ lục!','rush.pbNone':'Lượt đầu tiên','rush.unit':'câu đúng','rush.you':'bạn chọn {a}','rush.again':'Chơi lại','rush.kind.note':'Nốt','rush.kind.iv':'Quãng','rush.kind.rel':'Từ nốt','rush.kind.ch':'Hợp âm','rush.chord':'Hợp âm {ch}','a.settings':'Cài đặt','a.close':'Đóng','set.title':'Cài đặt','set.sound':'Âm thanh','set.lang':'Ngôn ngữ','set.on':'Bật','set.off':'Tắt','set.langName':'Tiếng Việt','share.text':'Mình đang luyện đọc nốt nhạc mỗi ngày vài phút với Clefinitely, thử xem nhé:','share.copied':'Đã chép link, dán gửi bạn bè nhé.',
  'a.sound':'Tiếng','a.soundOn':'Tiếng: bật','a.soundOff':'Tiếng: tắt','a.stop':'Dừng','a.back':'Về','a.lang':'English','loading':'Đang tải…',
  
  'home.practise5':'Luyện 5 phút','home.startBase':'Bắt đầu đo mốc',
- 'home.streak':'{n} ngày liên tiếp',
+ 
  
  'hm.first_h':'Con đường<br><em>bắt đầu ở đây.</em>','hm.done_h':'Hôm nay<br><em>đủ sáng rồi.</em>','hm.roadN_h':'Còn {n} phút là<br><em>trăng lên.</em>','hm.roadD_h':'Còn {n} phút là<br><em>mặt trời lên.</em>','hm.boat_h':'Chèo thêm<br><em>{n} phút nữa.</em>','hm.steps_h':'Thêm {n} phút,<br><em>thêm một bậc.</em>','hm.stars_h':'Nhìn lên<br><em>là đọc được.</em>','hm.kite_h':'Gió lên rồi,<br><em>thả nốt thôi.</em>','hm.lamps_h':'Thắp từng nốt,<br><em>sáng cả trời.</em>','hm.fishN_h':'Tối nay câu<br><em>một vì sao.</em>','hm.fishD_h':'Hôm nay câu<br><em>một vì sao.</em>','hm.min':'{n}/5 phút','hm.streak':'Chuỗi {n} ngày','hm.start':'Bắt đầu','hm.login':'Đã có tài khoản? Đăng nhập','hm.intro':'Trước hết, xem bạn đang đọc nốt tới đâu.','hm.s1':'20 câu ngắn','hm.s1b':'Khoảng 2 phút','hm.s2':'Nhìn nốt, bấm chữ C đến B','hm.s2b':'Chưa biết thì cứ đoán','hm.s3':'Nhận cấp hợp với bạn','hm.s3b':'Đổi cấp lúc nào cũng được','hm.ch1':'Bước 1, thế gốc','hm.ch2':'Bước 2, nháy hợp âm','hm.ch3':'Bước 3, thế đảo',
   'pl.note':'Nốt này là gì?','pl.ivU':'Từ nốt đầu lên nốt sau là quãng mấy?','pl.ivD':'Từ nốt đầu xuống nốt sau là quãng mấy?','pl.rel':'Nốt đầu là {n}. Nốt sau là gì?','pl.ch':'Đây là hợp âm nào?','pl.lives':'Còn {n} mạng','pl.count':'{a} đúng, {b} sai','pl.kb':'Gõ phím {keys} để trả lời, M để tắt tiếng','pl.kbCh':'Gõ C F G cho C F G, gõ D E A cho Dm Em Am, M để tắt tiếng',
@@ -489,7 +451,7 @@ const STR={vi:{
  'lv2.name':'Khóa Sol trong khuông','lv2.d':'D4 đến G5, không dấu hóa',
  'lv3.name':'Khóa Fa trong khuông','lv3.d':'F2 đến B3, không dấu hóa',
  'lv4.name':'Hai khóa và dòng kẻ phụ','lv4.d':'A3 đến C6 khóa Sol; E2 đến E4 khóa Fa',
- 'clef.t':'khóa Sol','clef.b':'khóa Fa','clefS.t':'Sol','clefS.b':'Fa',
+ 'clef.t':'khóa Sol','clef.b':'khóa Fa',
  'sk.t':'Khóa Sol','sk.b':'Khóa Fa','sk.lm':'Nốt mốc','sk.ledger':'Dòng kẻ phụ',
  'iv.2':'quãng 2: dòng sang khe kề bên (liền bậc)','iv.3':'quãng 3: dòng sang dòng kế tiếp, hoặc khe sang khe kế tiếp','iv.4':'quãng 4: dòng sang khe, cách một dòng','iv.5':'quãng 5: dòng sang dòng, cách một dòng',
  'iv.btn':'Quãng','iv.up':'quãng {q} đi lên','iv.down':'quãng {q} đi xuống','dir.up':'đi lên','dir.down':'đi xuống',
@@ -507,10 +469,10 @@ const STR={vi:{
  'res.byIv':'Theo từng quãng','th.iv':'Quãng','th.up':'Đi lên','th.down':'Đi xuống','th.note':'Nốt','th.acc':'Đúng','th.time':'Thời gian',
  'res.byNote':'Từng nốt trong buổi này','res.byNoteSub':'(so với trước buổi)','res.ready':'Bạn đã đủ điều kiện lên cấp {n}.','res.up':'Lên cấp {n}',
  'res.again':'Luyện thêm','res.toProg':'Xem tiến độ',
- 'pc.five':'Luyện 5 phút · cấp {n}','pc.subN':'5 phút ở cấp đang chọn · nốt chậm: bài 3 phút','pc.subN1':'5 phút ở cấp đang chọn','pc.subBase':'Khoảng 2 phút, app đề xuất cấp hợp với bạn','pc.subQ':'Mỗi bài 3 phút','pc.subH':'3 phút · bước đang luyện',
- 'prog.title':'Tiến độ','prog.skills':'Kỹ năng','prog.skillsSub':'· 30 câu gần nhất','prog.levels':'Chọn cấp','prog.recent':'{s} · {n} câu gần nhất','prog.none':'chưa luyện',
- 'prog.current':'Đang luyện · ','prog.total':'{n} câu đã trả lời','prog.byNote':'Từng nốt','prog.byNoteSub':'· chậm nhất lên đầu','prog.all':'Xem tất cả {n} nốt',
- 'prog.byIv':'Từng quãng','prog.byIvSub':'· 20 lần gần nhất, (số lần làm)','prog.drillTag':'luyện thêm',
+ 'pc.five':'Luyện 5 phút, cấp {n}',
+ 'pg.skills':'Kỹ năng, 30 câu gần nhất','pg.open':'{n} cần luyện','pg.open0':'không có lỗi','pg.soon':'H4 sẽ có sau.','pg.byCh':'Từng hợp âm, chậm nhất lên đầu','pg.byNote':'Từng nốt, chậm nhất lên đầu','pg.byIv':'Từng quãng, 20 lần gần nhất','pg.head0':'Thắp lại<br><em>từ hôm nay.</em>','pg.headNew':'Ngôi sao đầu<br><em>đang chờ.</em>','pg.none':'Chưa có câu nào. Tập một bài để thắp ngôi sao đầu tiên.','err.head0':'Trời quang,<br><em>không còn lỗi.</em>','err.ruleS':'Đúng ở 7 ngày khác nhau, có 3 lần dưới 1,5 giây, thì lỗi được tính là đã sửa.','err.rule2':'Trả lời đúng nhưng mất hơn 3 giây cũng tính là lỗi. Sai lại một lần thì đếm lại từ đầu. Lỗi về nốt còn được trộn vào bài Luyện 5 phút.','err.d7':'{d}/7 ngày','err.f3':'{f}/3 lần nhanh','err.kindsW':'Kiểu lỗi trong {w} ngày','pg.head':p=>capF(numW(p.n,NUMV))+' ngày,<br><em>'+numW(p.n,NUMV)+' vì sao.</em>','err.head':p=>capF(numW(p.n,NUMV))+' lỗi<br><em>chờ thắp sáng.</em>','prog.title':'Tiến độ','prog.levels':'Chọn cấp','prog.none':'chưa luyện',
+ 'prog.total':'{n} câu đã trả lời','prog.all':'Xem tất cả {n} nốt',
+ 'prog.drillTag':'luyện thêm',
  'bk.title':'Sao lưu và dữ liệu','bk.download':'Tải file sao lưu','bk.restore':'Khôi phục từ file','bk.export':'Chép dữ liệu chi tiết','bk.wipe':'Xóa toàn bộ dữ liệu',
  'bk.local':'Dữ liệu lưu trên máy này. Cài app ra màn hình chính (Chia sẻ → Thêm vào MH chính) để dữ liệu được giữ lâu dài.',
  'bk.copied':'Đã chép {n} câu. Dán vào tin nhắn gửi Claude.','bk.copyFail':'Không chép tự động được: chạm vào ô dưới, chọn hết rồi chép.',
@@ -542,8 +504,8 @@ const STR={vi:{
  'res.chBase':'Kết quả đo mốc hợp âm','res.ch':'Kết quả nhận hợp âm',
  'res.chMark':'Đây là mốc của bạn: {acc}, {s}.','res.chNext':'Từ buổi sau, mỗi buổi 3 phút ở bước 1 (thế gốc). Qua bước 1 khi đúng từ 90% và trả lời trong 1,5 giây, tính trên 30 câu gần nhất.',
  'res.byCh':'Theo từng hợp âm','th.ch':'Hợp âm','th.root':'Thế gốc','res.chPass_h':'<b>Bạn đã qua cổng bước 1.</b><br>Bước 2 (nháy hợp âm) sẽ có trong bản sau. Cứ luyện tiếp bước 1 để nhanh hơn nữa.',
- 'tab.N':'Nốt','tab.Q':'Quãng','tab.H':'Hợp âm','prog.dataBtn':'Sao lưu','prog.tabHint':'Bấm một ô để xem chi tiết phần đó.','prog.chStep':'Bước đang luyện',
- 'prog.chCurrent':'Đang luyện','prog.chPassed':', đã qua cổng','prog.soon':'Sắp có · ','prog.chNone':'Chưa luyện hợp âm. Bấm "Nhận hợp âm" ở màn chính để bắt đầu.','prog.byCh':'Từng hợp âm','prog.byChSub':'· 20 lần gần nhất, chậm nhất lên đầu','sk.chRoot':'Thế gốc','sk.chMaj':'Trưởng (C F G)','sk.chMin':'Thứ (Dm Em Am)',
+ 'tab.N':'Nốt','tab.Q':'Quãng','tab.H':'Hợp âm','prog.dataBtn':'Sao lưu','prog.chStep':'Bước đang luyện',
+ 'prog.chPassed':', đã qua cổng','sk.chRoot':'Thế gốc','sk.chMaj':'Trưởng (C F G)','sk.chMin':'Thứ (Dm Em Am)',
  'a.backProg':'Về Tiến độ','data.title':'Tài khoản và sao lưu'
 },
 en:{
@@ -554,11 +516,11 @@ en:{
  'inst.inT':'Open in {b} first','inst.inB':'The browser inside {app} can’t add apps to your Home Screen. {b} can.','inst.thisApp':'this app','inst.open':'Open in {b}','inst.fail':'{b} didn’t open?','inst.f1':'Tap ⋯ at the top right','inst.f2_h':'Tap <b>Open in external browser</b>','inst.f2':'Open in external browser',
  'inst.kT':'Want to keep today’s results?','inst.kB':'Sign in here, then sign in again in the app you just added.','inst.kInT':'Today’s results stay inside {app}','inst.kInB':'To bring them along, sign in here, then sign in again in the app you add.','inst.kUserT':'Your results are linked to your account','inst.kUserB':'Open the new app and sign in again to see them.','inst.signin':'Sign in with email',
  'inst.welT':'Practiced in your browser already?','inst.welB':'If you signed in there, sign in here too to get your results and skip the placement test.',
- 'a.share':'Share the app','err.title':'Mistake report','err.sub':'{n} to practice · most missed: {k}','err.subNone':'Nothing to practice','err.w7':'7 days','err.w30':'30 days','err.total':'mistakes in {w} days','err.open':'to practice','err.fixed':'fixed','err.most':'Most missed','err.all':'Show all {n}','err.kinds':'Kinds of mistakes','err.k.lech1':'One step off','err.k.lech1s':'a counting slip','err.k.lech2':'Two steps off','err.k.lech2s':'next line or space, or the wrong clef','err.k.slow':'Right but slow','err.k.slows':'over 3 seconds','err.k.khac':'Other','err.k.khacs':'a different answer','err.confuse':'Often answered {a}','err.confuseIv':'Often answered a {a}','err.slowD':'Right but slow: {s}','err.times':'{n}×','err.prog':'Fix progress: {d}/7 days · {f}/3 fast','err.relapse':'came back','err.rule':'A mistake is a question you got wrong, or got right but took over 3 seconds. It counts as fixed once you answer it right on 7 different days, at least 3 times under 1.5 seconds. One wrong answer starts the count again. Note mistakes are also mixed into the 5-minute practice.','err.none':'Nothing to practice. Nice work!','fix.btn':'Practice {n} mistakes','fix.sub':'3 minutes · notes, intervals, chords mixed · doesn’t affect your level','fix.rush':'Practice these mistakes','fix.again':'Practice again','fix.title':'Mistake practice','fix.info':'Practicing {n} mistakes; doesn’t affect your level.','fix.done':'Fixed: {list}','fix.byKey':'Progress per mistake','fix.right':'{k}/{n} right','rush.name':'5-min Rush','rush.sub':'3 lives, every question type','rush.pb':'Best','rush.score':'Correct','rush.tier':'Tier {n}, {name}','rush.t1':'landmark notes','rush.t2':'with intervals','rush.t3':'with second notes','rush.t4':'everything mixed','rush.next':'{n} more to tier {t}','rush.top':'Top tier','rush.pbGap':'Best {pb}, {n} to beat it','rush.pbBeat':'Beating your best!','rush.pbNone':'First run','rush.unit':'correct','rush.you':'you chose {a}','rush.again':'Play again','rush.kind.note':'Notes','rush.kind.iv':'Intervals','rush.kind.rel':'From note','rush.kind.ch':'Chords','rush.chord':'{ch} chord','a.settings':'Settings','a.close':'Close','set.title':'Settings','set.sound':'Sound','set.lang':'Language','set.on':'On','set.off':'Off','set.langName':'English','share.text':'I’m practicing reading music notes a few minutes a day with Clefinitely, give it a try:','share.copied':'Link copied. Paste it to a friend.',
+ 'a.share':'Share the app','err.title':'Mistake report','err.w7':'7 days','err.w30':'30 days','err.total':'mistakes in {w} days','err.open':'to practice','err.fixed':'fixed','err.most':'Most missed','err.all':'Show all {n}','err.kinds':'Kinds of mistakes','err.k.lech1':'One step off','err.k.lech2':'Two steps off','err.k.slow':'Right but slow','err.k.khac':'Other','err.confuse':'Often answered {a}','err.confuseIv':'Often answered a {a}','err.slowD':'Right but slow: {s}','err.times':'{n}×','err.prog':'Fix progress: {d}/7 days · {f}/3 fast','err.relapse':'came back','fix.btn':'Practice {n} mistakes','fix.rush':'Practice these mistakes','fix.again':'Practice again','fix.title':'Mistake practice','fix.info':'Practicing {n} mistakes; doesn’t affect your level.','fix.done':'Fixed: {list}','fix.byKey':'Progress per mistake','fix.right':'{k}/{n} right','rush.name':'5-min Rush','rush.sub':'3 lives, every question type','rush.pb':'Best','rush.score':'Correct','rush.tier':'Tier {n}, {name}','rush.t1':'landmark notes','rush.t2':'with intervals','rush.t3':'with second notes','rush.t4':'everything mixed','rush.next':'{n} more to tier {t}','rush.top':'Top tier','rush.pbGap':'Best {pb}, {n} to beat it','rush.pbBeat':'Beating your best!','rush.pbNone':'First run','rush.unit':'correct','rush.you':'you chose {a}','rush.again':'Play again','rush.kind.note':'Notes','rush.kind.iv':'Intervals','rush.kind.rel':'From note','rush.kind.ch':'Chords','rush.chord':'{ch} chord','a.settings':'Settings','a.close':'Close','set.title':'Settings','set.sound':'Sound','set.lang':'Language','set.on':'On','set.off':'Off','set.langName':'English','share.text':'I’m practicing reading music notes a few minutes a day with Clefinitely, give it a try:','share.copied':'Link copied. Paste it to a friend.',
  'a.sound':'Sound','a.soundOn':'Sound: on','a.soundOff':'Sound: off','a.stop':'Stop','a.back':'Back','a.lang':'Tiếng Việt','loading':'Loading…',
  
  'home.practise5':'Practice 5 min','home.startBase':'Start placement test',
- 'home.streak':p=>p.n==1?'1-day streak':p.n+'-day streak',
+ 
  
  'hm.first_h':'The road<br><em>starts here.</em>','hm.done_h':'Today is<br><em>bright enough.</em>','hm.roadN_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to moonrise.</em>','hm.roadD_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to sunrise.</em>','hm.boat_h':p=>p.n+(p.n==1?' more minute,':' more minutes,')+'<br><em>keep rowing.</em>','hm.steps_h':p=>p.n+(p.n==1?' more minute':' more minutes')+',<br><em>one step higher.</em>','hm.stars_h':'Look up<br><em>and read.</em>','hm.kite_h':'The wind is up,<br><em>let notes fly.</em>','hm.lamps_h':'Light each note,<br><em>light the sky.</em>','hm.fishN_h':'Tonight, fish<br><em>for a star.</em>','hm.fishD_h':'Today, fish<br><em>for a star.</em>','hm.min':'{n}/5 min','hm.streak':'{n}-day streak','hm.start':'Start','hm.login':'Have an account? Sign in','hm.intro':'First, let’s see how well you read notes.','hm.s1':'20 quick questions','hm.s1b':'About 2 minutes','hm.s2':'See a note, tap its letter','hm.s2b':'Not sure? Just guess','hm.s3':'Get a level that fits you','hm.s3b':'Change it anytime','hm.ch1':'Step 1, root position','hm.ch2':'Step 2, chord flash','hm.ch3':'Step 3, inversions',
   'pl.note':'What note is this?','pl.ivU':'What interval is it, going up?','pl.ivD':'What interval is it, going down?','pl.rel':'The first note is {n}. What’s the second?','pl.ch':'Which chord is this?','pl.lives':p=>p.n===1?'1 life left':p.n+' lives left','pl.count':'{a} right, {b} wrong','pl.kb':'Type {keys} to answer, M to mute','pl.kbCh':'Type C F G for C F G, D E A for Dm Em Am, M to mute',
@@ -569,7 +531,7 @@ en:{
  'lv2.name':'Treble clef on the staff','lv2.d':'D4 to G5, no accidentals',
  'lv3.name':'Bass clef on the staff','lv3.d':'F2 to B3, no accidentals',
  'lv4.name':'Both clefs and ledger lines','lv4.d':'A3 to C6 in treble; E2 to E4 in bass',
- 'clef.t':'treble clef','clef.b':'bass clef','clefS.t':'Treble','clefS.b':'Bass',
+ 'clef.t':'treble clef','clef.b':'bass clef',
  'sk.t':'Treble clef','sk.b':'Bass clef','sk.lm':'Landmark notes','sk.ledger':'Ledger lines',
  'iv.2':'a 2nd: line to the next space (a step)','iv.3':'a 3rd: line to the next line, or space to the next space','iv.4':'a 4th: line to space, skipping one line','iv.5':'a 5th: line to line, skipping one line',
  'iv.btn':'Interval','iv.up':'rising {q}','iv.down':'falling {q}','dir.up':'up','dir.down':'down',
@@ -587,10 +549,10 @@ en:{
  'res.byIv':'By interval','th.iv':'Interval','th.up':'Rising','th.down':'Falling','th.note':'Note','th.acc':'Correct','th.time':'Time',
  'res.byNote':'Each note this session','res.byNoteSub':'(before → now)','res.ready':'You’re ready for level {n}.','res.up':'Go to level {n}',
  'res.again':'Practice again','res.toProg':'See progress',
- 'pc.five':'Practice 5 min · level {n}','pc.subN':'5 min at your current level · slow notes: 3-min drill','pc.subN1':'5 min at your current level','pc.subBase':'About 2 minutes, the app suggests a level for you','pc.subQ':'3 minutes each','pc.subH':'3 minutes · current step',
- 'prog.title':'Progress','prog.skills':'Skills','prog.skillsSub':'· last 30 answers','prog.levels':'Choose level','prog.recent':'{s} · last {n}','prog.none':'not practiced yet',
- 'prog.current':'Current · ','prog.total':p=>p.n+(p.n==1?' answer':' answers'),'prog.byNote':'Each note','prog.byNoteSub':'· slowest first','prog.all':'Show all {n} notes',
- 'prog.byIv':'Each interval','prog.byIvSub':'· last 20 tries, count in parentheses','prog.drillTag':'extra practice',
+ 'pc.five':'Practice 5 min, level {n}',
+ 'pg.skills':'Skills, last 30 answers','pg.open':'{n} to practice','pg.open0':'none open','pg.soon':'H4 is coming later.','pg.byCh':'Each chord, slowest first','pg.byNote':'Each note, slowest first','pg.byIv':'Each interval, last 20 tries','pg.head0':'Light a star<br><em>today.</em>','pg.headNew':'Your first star<br><em>is waiting.</em>','pg.none':'No answers yet. Practice once to light your first star.','err.head0':'Clear skies,<br><em>no mistakes left.</em>','err.ruleS':'Get it right on 7 different days, 3 of them under 1.5 seconds, and it counts as fixed.','err.rule2':'Right answers that took over 3 seconds count too. One wrong answer starts the count again. Note mistakes are also mixed into the 5-minute practice.','err.d7':'{d}/7 days','err.f3':'{f}/3 fast','err.kindsW':'Kinds of mistakes in {w} days','pg.head':p=>capF(numW(p.n,NUME))+(p.n==1?' day,<br><em>one star.</em>':' days,<br><em>'+numW(p.n,NUME)+' stars.</em>'),'err.head':p=>capF(numW(p.n,NUME))+(p.n==1?' mistake':' mistakes')+'<br><em>left to light.</em>','prog.title':'Progress','prog.levels':'Choose level','prog.none':'not practiced yet',
+ 'prog.total':p=>p.n+(p.n==1?' answer':' answers'),'prog.all':'Show all {n} notes',
+ 'prog.drillTag':'extra practice',
  'bk.title':'Backup and data','bk.download':'Download backup','bk.restore':'Restore from file','bk.export':'Copy detailed data','bk.wipe':'Delete all data',
  'bk.local':'Data is stored on this device. Add the app to your Home Screen (Share → Add to Home Screen) so the data is kept long term.',
  'bk.copied':p=>'Copied '+p.n+(p.n==1?' answer':' answers')+'. Paste it into a message to Claude.','bk.copyFail':'Couldn’t copy automatically: tap the box below, select all and copy.',
@@ -622,10 +584,10 @@ en:{
  'res.chBase':'Chord placement results','res.ch':'Chord results',
  'res.chMark':'This is your starting point: {acc}, {s}.','res.chNext':'From the next session on, each session is 3 minutes of step 1 (root position). You pass step 1 at 90% correct with answers within 1.5 seconds, over your last 30 answers.',
  'res.byCh':'By chord','th.ch':'Chord','th.root':'Root position','res.chPass_h':'<b>You’ve passed step 1.</b><br>Step 2 (chord flash) is coming in a later version. Keep practicing step 1 to get even faster.',
- 'tab.N':'Notes','tab.Q':'Intervals','tab.H':'Chords','prog.dataBtn':'Backup','prog.tabHint':'Tap a card to see its details.','prog.chStep':'Current step',
- 'prog.chCurrent':'Current','prog.chPassed':', passed','prog.soon':'Coming soon · ','prog.chNone':'No chord practice yet. Tap "Name the chord" on the home screen to start.','prog.byCh':'Each chord',
+ 'tab.N':'Notes','tab.Q':'Intervals','tab.H':'Chords','prog.dataBtn':'Backup','prog.chStep':'Current step',
+ 'prog.chPassed':', passed',
  'a.backProg':'Back to Progress','data.title':'Account and backup',
- 'prog.byChSub':'· last 20 tries, slowest first','sk.chRoot':'Root position','sk.chMaj':'Major (C F G)','sk.chMin':'Minor (Dm Em Am)'
+ 'sk.chRoot':'Root position','sk.chMaj':'Major (C F G)','sk.chMin':'Minor (Dm Em Am)'
 }};
 const LOCALE={vi:'vi-VN',en:'en-US'};
 // guard: every language must use exactly the keys of STR.vi (a renamed key silently falls back to Vietnamese)
@@ -742,7 +704,6 @@ function drillSet(){const pool=LEVELS[D.level-1].pool,keys=new Set(pool.map(([c,
  const anchors=[];for(const x of slow){const lm=LANDMARK[x.c].filter(i=>keys.has(x.c+i));if(!lm.length)continue;const n=lm.reduce((a,b)=>Math.abs(b-x.i)<Math.abs(a-x.i)?b:a);const k=x.c+n;if(!slow.some(y=>y.k===k)&&!anchors.includes(k))anchors.push(k)}
  return{slow:slow.map(x=>x.k),anchors}}
 const kName=k=>nm(+k.slice(1));
-const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2.5-5 .5 1.5 1.5 2 2.5 2-.5-2.5-.5-4.5 0-7z"/></svg>';
 function todayMin(){const k=dayKey(Date.now());return Math.round(D.sessions.filter(s=>dayKey(s.start)===k).reduce((a,s)=>a+Math.max(0,(s.end||s.start)-s.start),0)/60000)}
 // a different scene every day of the week-long cycle, counted in local days
 const HSC=['road','boat','steps','stars','kite','lamps','fish'];
@@ -936,20 +897,24 @@ function fixPick(){const ks=S.fix;let k=ks[0];for(let n=0;n<10;n++){k=ks[Math.fl
  else{const d=+b[0]-1,up=b[1]==='u',p=[...LEVELS[3].pool].sort(()=>Math.random()-.5),has=new Set(p.map(([c,i])=>c+i));q={c:'t',i0:30,i:30+(up?d:-d),d};for(const [c,i0] of p){const i1=i0+(up?d:-d);if(has.has(c+i1)){q={c,i0,i:i1,d};break}}}
  mixQ(q,t)}
 let eWin=7,eAll=false;
-function renderErrBtn(){const op=openErrs();$('errBtn').hidden=!D.items.length;$('errN').textContent=op.length;$('errSub').textContent=op.length?tr('err.sub',{n:op.length,k:errShort(op[0])}):tr('err.subNone')}
+const NUMV='không,một,hai,ba,bốn,năm,sáu,bảy,tám,chín,mười,mười một,mười hai,mười ba,mười bốn,mười lăm,mười sáu,mười bảy,mười tám,mười chín,hai mươi'.split(','),NUME='no,one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve,thirteen,fourteen,fifteen,sixteen,seventeen,eighteen,nineteen,twenty'.split(',');
+const numW=(n,a)=>n<=20?a[n]:String(n);
+const week7=d=>`<svg width="112" height="16" viewBox="0 0 112 16" fill="none" stroke="currentColor" aria-hidden="true">${[0,1,2,3,4,5,6].map(k=>k<d?star(8+k*16,8,6.4):`<circle cx="${8+k*16}" cy="8" r="3.2" stroke-dasharray="1.6 1.9"/>`).join('')}</svg>`;
+function renderErrBtn(){const n=openErrs().length;$('errBtn').hidden=!D.items.length;$('errIc').innerHTML=nxi('err',34);$('errSub').textContent=n?tr('pg.open',{n}):tr('pg.open0')}
 function renderErrs(){const all=errModel(),op=all.filter(e=>e.open).sort((a,b)=>b.ev.length-a.ev.length||errLast(b)-errLast(a)),since=Date.now()-eWin*864e5;
  for(const b of $('eWin').children)b.setAttribute('aria-pressed',+b.dataset.w===eWin);
+ $('eHead').innerHTML=op.length?tr('err.head',{n:op.length}):tr('err.head0');
  const evs=D.items.filter(x=>x.t>=since&&errKey(x)&&(!x.ok||(x.rt>3000&&!x.fl))),fixed=all.filter(e=>!e.open&&e.res>=since).length;
- $('eSum').innerHTML=`<div><b>${evs.length}</b><small>${tr('err.total',{w:eWin})}</small></div><div class="e-open"><b>${op.length}</b><small>${tr('err.open')}</small></div><div class="e-fixed"><b>${fixed}</b><small>${tr('err.fixed')}</small></div>`;
+ $('eSum').innerHTML=nxStat(evs.length,tr('err.total',{w:eWin}))+nxStat(op.length,tr('err.open'))+nxStat(fixed,tr('err.fixed'));
  const lst=eAll?op:op.slice(0,5);
- $('eList').innerHTML='<b class="eh">'+tr('err.most')+'</b>'+(op.length?lst.map(e=>{const t=errType(e.k),w=Object.entries(e.wr).sort((a,b)=>b[1]-a[1])[0];const det=w?tr(t==='iv'?'err.confuseIv':'err.confuse',{a:t==='note'||t==='rel'?U(w[0]):w[0]}):tr('err.slowD',{s:sec(e.slow)});
-  return`<div class="erow"><span class="qchip q-${t}">${tr('rush.kind.'+t)}</span><div><div class="et"><b>${errTitle(e)}</b><em>${tr('err.times',{n:e.ev.length})}</em></div><span>${det}${e.rel?' · <i class="rel">'+tr('err.relapse')+'</i>':''}</span><small class="mut">${tr('err.prog',{d:e.days.size,f:Math.min(e.fast,3)})}</small></div></div>`}).join('')+(op.length>5&&!eAll?`<button id="eMore" class="linkb">${tr('err.all',{n:op.length})}</button>`:''):'<p class="mut" style="margin:8px 0 0">'+tr('err.none')+'</p>');
+ $('eList').innerHTML=op.length?`<h2 class="sec">${tr('err.most')}</h2>`+'<div class="rows">'+lst.map(e=>{const t=errType(e.k),b=e.k.slice(2),w=Object.entries(e.wr).sort((a,b)=>b[1]-a[1])[0],d=Math.min(7,e.days.size);const det=w?tr(t==='iv'?'err.confuseIv':'err.confuse',{a:t==='note'||t==='rel'?U(w[0]):w[0]}):tr('err.slowD',{s:sec(e.slow)});
+  const big=t==='note'?nm(+b.slice(1)):t==='ch'?b:ivShort(b),ttl=t==='note'?CLEF[b[0]]:t==='ch'?tr('tab.H'):t==='rel'?tr('rush.kind.rel')+', '+ivName(b):ivName(b);
+  return`<div class="li er"><span class="n-s">${big}</span><span class="g"><span>${capF(ttl)}</span><span class="cap">${det}${e.rel?', <span class="lab">'+tr('err.relapse')+'</span>':''}</span><span class="wk7">${week7(d)}<span class="cap">${tr('err.d7',{d})}${d>=7?', '+tr('err.f3',{f:Math.min(e.fast,3)}):''}</span></span></span><span class="cap">${tr('err.times',{n:e.ev.length})}</span></div>`}).join('')+'</div>'+(op.length>5&&!eAll?`<button id="eMore" class="txt">${tr('err.all',{n:op.length})}</button>`:''):'';
  const m=$('eMore');if(m)m.onclick=()=>{eAll=true;renderErrs()};
  const kc={};for(const x of evs){const k=errKind(x);kc[k]=(kc[k]||0)+1}
- const ks=['lech1','lech2','slow','khac'].filter(k=>kc[k]);$('eKinds').hidden=!ks.length;
- $('eKinds').innerHTML='<b class="eh">'+tr('err.kinds')+'</b>'+ks.map(k=>{const p=Math.round(kc[k]/evs.length*100);return`<div class="ekind"><div><span><b>${tr('err.k.'+k)}</b> <span class="mut">· ${tr('err.k.'+k+'s')}</span></span><b>${p}%</b></div><div class="bar thin"><i class="k-${k}" style="width:${p}%"></i></div></div>`}).join('');
- $('eFix').disabled=!op.length;$('eFix').innerHTML=REDO_SVG+'<span>'+tr('fix.btn',{n:Math.min(op.length,12)})+'</span>';$('eFixSub').textContent=tr('fix.sub')}
-const REDO_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
+ const ks=['lech1','lech2','slow','khac'].filter(k=>kc[k]).sort((a,b)=>kc[b]-kc[a]);$('eKinds').hidden=!ks.length;
+ $('eKinds').innerHTML=`<h2 class="sec">${tr('err.kindsW',{w:eWin})}</h2>`+ks.map((k,i)=>`<div class="rbar${i?'':' top'}"><span>${tr('err.k.'+k)}</span><span>${kc[k]}</span><i><b style="width:${kc[k]/evs.length*100}%"></b></i></div>`).join('');
+ $('eAct').hidden=!op.length;$('eFix').textContent=tr('fix.btn',{n:Math.min(op.length,12)})}
 // ---- answer track under the staff: one dot per answered question (green tick / red cross) + the current one; scrolls sideways
 // answers so far as a small constellation: right answers are linked stars, a wrong one is a dashed ring that breaks the line
 const TY=[14,9,12,18,11,7,13,8,12,6,10],star=(x,y,r)=>{const k=r*.13,f=v=>+v.toFixed(2);return`<path d="M${f(x)} ${f(y-r)}Q${f(x+k)} ${f(y-k)} ${f(x+r)} ${f(y)}Q${f(x+k)} ${f(y+k)} ${f(x)} ${f(y+r)}Q${f(x-k)} ${f(y+k)} ${f(x-r)} ${f(y)}Q${f(x-k)} ${f(y-k)} ${f(x)} ${f(y-r)}Z" fill="currentColor" stroke="none"/>`};
@@ -975,7 +940,7 @@ function eTip(x){const t=qT(x);if(t==='ch')return x.inv?tr('tipCi',{a:U(L[(x.i+4
  if(t==='rel')return tr('tipR',{from:nm(x.i0),to:nm(x.i),dir:tr(x.i>x.i0?'w.up':'w.down'),k:Math.abs(x.i-x.i0)});return noteTip(x.c,x.i)}
 function eWrongPos(x){const t=qT(x),d=eDiff(x);if(t==='iv'){const a=+x.a-1;return x.i0+(x.up?a:-a)}return x.i+d}
 // ---- results (new look)
-const NXI={"note":"<path d=\"M20 7Q21.69 18.31 33 20Q21.69 21.69 20 33Q18.31 21.69 7 20Q18.31 18.31 20 7Z\" fill=\"currentColor\" stroke=\"none\"></path><circle cx=\"32\" cy=\"9\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"8\" cy=\"31\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"></circle>","iv":"<path d=\"M12 27L27 13\" opacity=\".7\"></path><path d=\"M9 23Q9.91 29.09 16 30Q9.91 30.91 9 37Q8.09 30.91 2 30Q8.09 29.09 9 23Z\" fill=\"currentColor\" stroke=\"none\"></path><path d=\"M30 2Q31.04 8.96 38 10Q31.04 11.04 30 18Q28.96 11.04 22 10Q28.96 8.96 30 2Z\" fill=\"currentColor\" stroke=\"none\"></path>","rel":"<circle cx=\"7\" cy=\"29\" r=\"2.2\" fill=\"currentColor\" stroke=\"none\"></circle><path d=\"M10 24C13 15 19 11 25 12\" stroke-dasharray=\".1 3.6\" stroke-width=\"1.5\"></path><path d=\"M31 5.5Q32.10 12.89 39.5 14Q32.10 15.11 31 22.5Q29.89 15.11 22.5 14Q29.89 12.89 31 5.5Z\" fill=\"currentColor\" stroke=\"none\"></path>","ch":"<path d=\"M17 32L23 20L18 8\" opacity=\".7\"></path><path d=\"M16 27Q16.78 32.22 22 33Q16.78 33.78 16 39Q15.22 33.78 10 33Q15.22 32.22 16 27Z\" fill=\"currentColor\" stroke=\"none\"></path><path d=\"M23.5 12.5Q24.48 19.02 31.0 20Q24.48 20.98 23.5 27.5Q22.52 20.98 16.0 20Q22.52 19.02 23.5 12.5Z\" fill=\"currentColor\" stroke=\"none\"></path><path d=\"M17.5 1Q18.28 6.22 23.5 7Q18.28 7.78 17.5 13Q16.72 7.78 11.5 7Q16.72 6.22 17.5 1Z\" fill=\"currentColor\" stroke=\"none\"></path>","bars":"<path d=\"M4 18L10 12.5L15 14L20.5 6\" opacity=\".7\"></path><circle cx=\"4\" cy=\"18\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"10\" cy=\"12.5\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"15\" cy=\"14\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"></circle><path d=\"M20.5 1.2999999999999998Q21.05 4.95 24.7 5.5Q21.05 6.05 20.5 9.7Q19.95 6.05 16.3 5.5Q19.95 4.95 20.5 1.2999999999999998Z\" fill=\"currentColor\" stroke=\"none\"></path>"};
+const NXI={"err":"<circle cx=\"12\" cy=\"27\" r=\"5\" stroke-dasharray=\"2 2.6\"></circle><path d=\"M16 23L25 14\" opacity=\".7\"></path><path d=\"M29 2.5Q30.11 9.89 37.5 11Q30.11 12.11 29 19.5Q27.89 12.11 20.5 11Q27.89 9.89 29 2.5Z\" fill=\"currentColor\" stroke=\"none\"></path>","note":"<path d=\"M20 7Q21.69 18.31 33 20Q21.69 21.69 20 33Q18.31 21.69 7 20Q18.31 18.31 20 7Z\" fill=\"currentColor\" stroke=\"none\"></path><circle cx=\"32\" cy=\"9\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"8\" cy=\"31\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"></circle>","iv":"<path d=\"M12 27L27 13\" opacity=\".7\"></path><path d=\"M9 23Q9.91 29.09 16 30Q9.91 30.91 9 37Q8.09 30.91 2 30Q8.09 29.09 9 23Z\" fill=\"currentColor\" stroke=\"none\"></path><path d=\"M30 2Q31.04 8.96 38 10Q31.04 11.04 30 18Q28.96 11.04 22 10Q28.96 8.96 30 2Z\" fill=\"currentColor\" stroke=\"none\"></path>","rel":"<circle cx=\"7\" cy=\"29\" r=\"2.2\" fill=\"currentColor\" stroke=\"none\"></circle><path d=\"M10 24C13 15 19 11 25 12\" stroke-dasharray=\".1 3.6\" stroke-width=\"1.5\"></path><path d=\"M31 5.5Q32.10 12.89 39.5 14Q32.10 15.11 31 22.5Q29.89 15.11 22.5 14Q29.89 12.89 31 5.5Z\" fill=\"currentColor\" stroke=\"none\"></path>","ch":"<path d=\"M17 32L23 20L18 8\" opacity=\".7\"></path><path d=\"M16 27Q16.78 32.22 22 33Q16.78 33.78 16 39Q15.22 33.78 10 33Q15.22 32.22 16 27Z\" fill=\"currentColor\" stroke=\"none\"></path><path d=\"M23.5 12.5Q24.48 19.02 31.0 20Q24.48 20.98 23.5 27.5Q22.52 20.98 16.0 20Q22.52 19.02 23.5 12.5Z\" fill=\"currentColor\" stroke=\"none\"></path><path d=\"M17.5 1Q18.28 6.22 23.5 7Q18.28 7.78 17.5 13Q16.72 7.78 11.5 7Q16.72 6.22 17.5 1Z\" fill=\"currentColor\" stroke=\"none\"></path>","bars":"<path d=\"M4 18L10 12.5L15 14L20.5 6\" opacity=\".7\"></path><circle cx=\"4\" cy=\"18\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"10\" cy=\"12.5\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"></circle><circle cx=\"15\" cy=\"14\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"></circle><path d=\"M20.5 1.2999999999999998Q21.05 4.95 24.7 5.5Q21.05 6.05 20.5 9.7Q19.95 6.05 16.3 5.5Q19.95 4.95 20.5 1.2999999999999998Z\" fill=\"currentColor\" stroke=\"none\"></path>"};
 const nxi=(k,z)=>`<svg class="si" width="${z}" height="${z}" viewBox="0 0 ${k==='bars'?26:40} ${k==='bars'?26:40}" aria-hidden="true">${NXI[k]}</svg>`;
 const CHEV='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const COMET=`<svg class="comet" aria-hidden="true" viewBox="0 0 342 150" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M132 92L322 14" opacity=".8"/><path d="M136 104L262 56" opacity=".5"/><path d="M122 84L236 32" opacity=".5"/><path d="M104 68Q108.42 97.58 138 102Q108.42 106.42 104 136Q99.58 106.42 70 102Q99.58 97.58 104 68Z" fill="currentColor" stroke="none"/><g fill="currentColor" stroke="none"><circle cx="40" cy="40" r="1.6"/><circle cx="210" cy="120" r="1.4"/><circle cx="290" cy="84" r="1.6"/><circle cx="20" cy="120" r="1.2"/><circle cx="160" cy="22" r="1.3"/></g></svg>`;
@@ -1068,40 +1033,48 @@ const SKH=[['sk.chRoot',x=>x.mode==='ch'&&x.h===1],['sk.chInv',x=>x.mode==='ch'&
 const SK=[['sk.t',x=>!x.mode&&x.c==='t'],['sk.b',x=>!x.mode&&x.c==='b'],['sk.lm',x=>!x.mode&&x.lv===1],['sk.ledger',x=>!x.mode&&pos(x.c,x.i)==='ledger']];
 const SKQ=[['mode.iv',x=>x.mode==='iv'],['mode.rel',x=>x.mode==='rel']];
 const TABS=[['N','tab.N',x=>!x.mode],['Q','tab.Q',x=>x.mode==='iv'||x.mode==='rel'],['H','tab.H',x=>x.mode==='ch']];
-let allNotes=false,pTab='N';const TABN={N:'notes',Q:'intervals',H:'chords'};
-function skCards(list){let h='<div class="stats">';for(const [n,f] of list){const l=D.items.filter(f).slice(-30);const a=l.length?l.filter(x=>x.ok).length/l.length:null,m=med(l.filter(x=>x.ok).map(x=>x.rt));
-  h+=`<div><small>${tr(n)}</small><b>${a==null?'–':pct(a)}</b><small>${l.length?tr('prog.recent',{s:sec(m),n:l.length}):tr('prog.none')}</small></div>`}return h+'</div>'}
-function renderTabs(){$('ptabs').innerHTML=TABS.map(([k,n,f])=>{const l=D.items.filter(f).slice(-30);const a=l.length?l.filter(x=>x.ok).length/l.length:null,m=med(l.filter(x=>x.ok).map(x=>x.rt));return`<button role="tab" class="t${k}" data-t="${k}" aria-selected="${pTab===k}" aria-controls="tab${k}"><span>${tr(n)}</span><b>${a==null?'–':pct(a)}</b><small>${l.length?sec(m):tr('prog.none')}</small></button>`}).join('');
- for(const [k] of TABS)$('tab'+k).hidden=pTab!==k;renderPcta()}
-function renderPcta(){const el=$('pcta'),first=!D.sessions.length;let a,b=null,t;
- if(pTab==='N'){const ds=first?null:drillSet();a=[first?tr('home.startBase'):tr('pc.five',{n:D.level}),()=>start(first)];if(ds)b=[tr('mode.drill'),()=>{const d=drillSet();if(d)start(false,d)},'drill'];t=tr(first?'pc.subBase':ds?'pc.subN':'pc.subN1')}
- else if(pTab==='Q'){a=[tr('mode.iv'),()=>start(false,undefined,'iv'),'iv'];b=[tr('mode.rel'),()=>start(false,undefined,'rel'),'rel'];t=tr('pc.subQ')}
- else{a=[tr('mode.ch')+' · H'+(D.chStep||1),()=>start(false,undefined,'ch'),'ch'];t=tr('pc.subH')}
- el.innerHTML=`<button class="big" id="pcA">${a[0]}</button>${b?`<button class="sec" id="pcB">${b[0]}</button>`:''}<small>${t}</small>`;
+let allNotes=false,pTab='N';const TABI={N:'note',Q:'iv',H:'ch'};const TABN={N:'notes',Q:'intervals',H:'chords'};
+const pv=l=>l.length?{a:pct(l.filter(x=>x.ok).length/l.length),s:sec(med(l.filter(x=>x.ok).map(x=>x.rt)))}:null;
+const pgRow=(n,v)=>`<div class="li"><span class="g">${n}</span>${v?`<span class="p">${v.a}</span><span class="s">${v.s}</span>`:`<span class="cap">${tr('prog.none')}</span>`}</div>`;
+function renderTabs(){$('ptabs').innerHTML=TABS.map(([k,n,f])=>{const v=pv(D.items.filter(f).slice(-30));return`<button role="tab" data-t="${k}" aria-selected="${pTab===k}" aria-controls="tabP"><span class="h">${tr(n)}${nxi(TABI[k],28)}</span><span class="n-m">${v?v.a:'–'}</span><span class="cap">${v?v.s:tr('prog.none')}</span></button>`}).join('');
+ $('skills').innerHTML=(pTab==='N'?SK:pTab==='Q'?SKQ:SKH).map(([n,f])=>pgRow(tr(n),pv(D.items.filter(f).slice(-30)))).join('');
+ $('tabP').innerHTML=pTab==='N'?pgNotes():pTab==='Q'?pgIv():pgCh();const an=$('allNotes');if(an)an.onclick=()=>{allNotes=true;renderTabs()};
+ renderSteps();renderPcta()}
+// level (notes, intervals use the level's notes too) or chord step
+function renderSteps(){const h=pTab==='H';$('lvTtl').textContent=tr(h?'prog.chStep':'prog.levels');
+ if(h){const st=D.chStep||1,c=CH_STEPS[st-1];$('levels').innerHTML=CH_STEPS.map(c=>`<button data-h="${c.n}" aria-label="H${c.n}, ${c.name}" aria-pressed="${c.n===st}"${c.ready?'':' disabled'}>H${c.n}</button>`).join('');
+  $('lvTx').textContent=`H${st}: ${c.name}${chReady(st)?tr('prog.chPassed'):''}. ${c.d} ${tr('pg.soon')}`}
+ else{const l=LEVELS[D.level-1];$('levels').innerHTML=LEVELS.map(l=>`<button data-l="${l.n}" aria-label="${tr('lvl',{n:l.n})}, ${l.name}" aria-pressed="${l.n===D.level}">${l.n}</button>`).join('');
+  $('lvTx').textContent=`${tr('lvl',{n:l.n})}: ${l.name.charAt(0).toLowerCase()+l.name.slice(1)}. ${l.d}.`}}
+function renderPcta(){const el=$('pcta'),first=!D.sessions.length;let a,b=null;
+ if(pTab==='N'){const ds=first?null:drillSet(),f=[first?tr('home.startBase'):tr('pc.five',{n:D.level}),()=>start(first)];if(ds){a=[tr('mode.drill'),()=>{const d=drillSet();if(d)start(false,d)},'drill'];b=f}else a=f}
+ else if(pTab==='Q'){a=[tr('mode.iv'),()=>start(false,undefined,'iv'),'iv'];b=[tr('mode.rel'),()=>start(false,undefined,'rel'),'rel']}
+ else a=[tr('mode.ch')+', H'+(D.chStep||1),()=>start(false,undefined,'ch'),'ch'];
+ el.innerHTML=`<button class="btn" id="pcA">${a[0]}</button>${b?`<button id="pcB">${b[0]}</button>`:''}`;
  const go=(x,m)=>()=>{audioInit();track('progress_cta',{tab:TABN[pTab],mode:x[2]||(first?'baseline':'practice')});x[1]()};$('pcA').onclick=go(a);if(b)$('pcB').onclick=go(b)}
 $('ptabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;pTab=b.dataset.t;renderTabs();track('progress_tab',{tab:TABN[pTab]})};
-function renderCh(){const st=D.chStep||1;
- $('chSteps').innerHTML=CH_STEPS.map(c=>{const done=c.ready&&c.n!==st&&chReady(c.n);return`<button data-h="${c.n}" aria-pressed="${c.n===st}"${c.ready?'':' disabled'}><span class="n${done?' done':''}">${done?'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>':c.n}</span><span class="t">H${c.n} · ${c.name}<small>${c.n===st?tr('prog.chCurrent')+(chReady(c.n)?tr('prog.chPassed'):'')+' · ':c.ready?'':tr('prog.soon')}${c.d}</small></span></button>`}).join('');
- $('chSkills').innerHTML=skCards(SKH);
- const its=CI();if(!its.length){$('chTbl').innerHTML='<p class="mut">'+tr('prog.chNone')+'</p>';return}
+const pgBlk=(t,h)=>`<div class="blk"><h2 class="sec">${t}</h2>${h}</div>`;
+function pgCh(){const its=CI();if(!its.length)return'';
  const wk=weakCh(),by=chStats(its);
  const rows=CHN.map(n=>{const g=(by[n]||[]).slice(-20);return{n,g,acc:g.length?g.filter(x=>x.ok).length/g.length:0,m:med(g.filter(x=>x.ok).map(x=>x.rt))}}).sort((x,y)=>(y.g.length?1:0)-(x.g.length?1:0)||cost(y)-cost(x));
- $('chTbl').innerHTML='<h3>'+tr('prog.byCh')+' <span class="mut" style="font-size:14px;font-weight:600">'+tr('prog.byChSub')+'</span></h3><table><thead><tr><th>'+tr('th.ch')+'</th><th>'+tr('th.acc')+'</th><th>'+tr('th.time')+'</th></tr></thead><tbody>'+rows.map(x=>{if(!x.g.length)return`<tr><td><b>${x.n}</b></td><td class="mut">${tr('prog.none')}</td><td class="mut">–</td></tr>`;const w=wk.includes(x.n);return`<tr><td><b>${x.n}</b>${w?'<br><span class="tag">'+tr('prog.drillTag')+'</span>':''}</td><td><div class="hbar"><i style="width:${x.acc*100}%;background:${x.acc>=.9?'var(--ok)':x.acc>=.8?'#E8B923':'#E0473C'}"></i></div>${pct(x.acc)} · ${x.g.length}</td><td><b>${sec(x.m)}</b></td></tr>`}).join('')+'</tbody></table>'}
-$('chSteps').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;D.chStep=+b.dataset.h;setChanged();renderCh();renderPcta();track('setting_change',{setting:'chord_step',value:D.chStep})};
-function renderProg(){
- renderTabs();renderCh();$('ivSkills').innerHTML=skCards(SKQ);
- let h='<div class="stats">';for(const [n,f] of SK){const l=D.items.filter(f).slice(-30);const a=l.length?l.filter(x=>x.ok).length/l.length:null,m=med(l.filter(x=>x.ok).map(x=>x.rt));
-  h+=`<div><small>${tr(n)}</small><b>${a==null?'–':pct(a)}</b><small>${l.length?tr('prog.recent',{s:sec(m),n:l.length}):tr('prog.none')}</small></div>`}
- $('skills').innerHTML=h+'</div>';
- $('levels').innerHTML=LEVELS.map(l=>`<button data-l="${l.n}" aria-pressed="${l.n===D.level}"><span class="n${l.n<D.level?' done':''}">${l.n<D.level?'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>':l.n}</span><span class="t">${tr('lvl',{n:l.n})} · ${l.name}<small>${l.n===D.level?tr('prog.current'):''}${l.d}</small></span></button>`).join('');
- renderErrBtn();const st=streak();$('pgStreak').innerHTML=st?FLAME+tr('home.streak',{n:st}):'';$('pgTotal').textContent=D.items.length?tr('prog.total',{n:D.items.length}):'';
- const ns=noteStats(NI().slice(-600)).sort((a,b)=>cost(b)-cost(a)),NMAX=8;
- $('noteTbl').innerHTML=ns.length?'<h3>'+tr('prog.byNote')+' <span class="mut" style="font-size:14px;font-weight:600">'+tr('prog.byNoteSub')+'</span></h3><table><thead><tr><th>'+tr('th.note')+'</th><th>'+tr('th.acc')+'</th><th>'+tr('th.time')+'</th></tr></thead><tbody>'+ns.map((x,k)=>`<tr${k>=NMAX&&!allNotes?' hidden':''}><td><span class="nn ${L[x.i%7]}">${nm(x.i)}</span> <span class="mut" style="font-size:13px">${tr('clefS.'+x.c)}</span></td><td><div class="hbar"><i style="width:${x.acc*100}%;background:${x.acc>=.9?'var(--ok)':x.acc>=.8?'#E8B923':'#E0473C'}"></i></div>${pct(x.acc)} · ${x.n}</td><td><b>${sec(x.m)}</b></td></tr>`).join('')+'</tbody></table>'+(ns.length>NMAX&&!allNotes?'<div style="display:flex;justify-content:center;margin-top:10px"><button id="allNotes" style="border-radius:999px">'+tr('prog.all',{n:ns.length})+'</button></div>':''):'';
- $('ivTbl').innerHTML=[['iv',tr('mode.iv')],['rel',tr('mode.rel')]].map(([md,tt])=>{const its=D.items.filter(x=>x.mode===md&&x.iv);if(!its.length)return'';const wk=weakIv(md);
-  const cell=(q,up)=>{const g=its.filter(x=>x.iv===q&&x.up===up).slice(-20);if(!g.length)return'<td class="mut">–</td>';const a=g.filter(x=>x.ok).length/g.length;const w=wk.includes(q+(up?'u':'d'));return`<td${w?' class="wk"':''}><b>${pct(a)}</b> · ${sec(med(g.filter(x=>x.ok).map(x=>x.rt)))} <span class="mut" style="font-size:12px">(${g.length})</span>${w?'<br><span class="tag">'+tr('prog.drillTag')+'</span>':''}</td>`};
-  return`<div><h4>${tt}</h4><table><thead><tr><th>${tr('th.iv')}</th><th>${tr('th.up')}</th><th>${tr('th.down')}</th></tr></thead><tbody>`+[2,3,4,5].map(q=>`<tr><td><b>${q}</b></td>${cell(q,true)}${cell(q,false)}</tr>`).join('')+'</tbody></table></div>'}).join('');if($('ivTbl').innerHTML)$('ivTbl').innerHTML='<h3>'+tr('prog.byIv')+' <span class="mut" style="font-size:14px;font-weight:600">'+tr('prog.byIvSub')+'</span></h3><div class="ivg">'+$('ivTbl').innerHTML+'</div>';
- const an=$('allNotes');if(an)an.onclick=()=>{allNotes=true;renderProg()};
-}
+ return pgBlk(tr('pg.byCh'),'<div class="rows sm">'+rows.map(x=>pgRow(x.n+(wk.includes(x.n)?`<span class="tagx">${tr('prog.drillTag')}</span>`:''),pv(x.g))).join('')+'</div>')}
+function pgNotes(){const ns=noteStats(NI().slice(-600)).sort((a,b)=>cost(b)-cost(a)),NMAX=5;if(!ns.length)return'';
+ return pgBlk(tr('pg.byNote'),'<div class="rows sm">'+(allNotes?ns:ns.slice(0,NMAX)).map(x=>pgRow(`<span>${nm(x.i)} <span class="mut">${CLEF[x.c]}</span></span>`,{a:pct(x.acc),s:sec(x.m)})).join('')+'</div>'+(ns.length>NMAX&&!allNotes?`<button id="allNotes" class="txt">${tr('prog.all',{n:ns.length})}</button>`:''))}
+function pgIv(){const h=['iv','rel'].map(md=>{const its=D.items.filter(x=>x.mode===md&&x.iv);if(!its.length)return'';const wk=weakIv(md);
+  const cell=(q,up)=>{const g=its.filter(x=>x.iv===q&&x.up===up).slice(-20);if(!g.length)return'<td class="mut">–</td>';const v=pv(g);return`<td><b>${v.a}</b>, ${v.s}${wk.includes(q+(up?'u':'d'))?`<span class="tagx">${tr('prog.drillTag')}</span>`:''}</td>`};
+  return`<h3 class="t2">${tr('mode.'+md)}</h3><table><thead><tr><th>${tr('th.iv')}</th><th>${tr('th.up')}</th><th>${tr('th.down')}</th></tr></thead><tbody>${[2,3,4,5].map(q=>`<tr><td>${q}</td>${cell(q,true)}${cell(q,false)}</tr>`).join('')}</tbody></table>`}).join('');return h?pgBlk(tr('pg.byIv'),h):''}
+// streak as a constellation: one star per day in a row (last six), then a dashed ring for the next day
+function streakSky(n){const Y=[62,40,50,24,38,14,30],X=k=>14+k*50+(k===6?6:0),m=Math.min(n,6);let g='';
+ for(let k=0;k<m-1;k++)g+=`<path d="M${X(k)} ${Y[k]}L${X(k+1)} ${Y[k+1]}" opacity=".5"/>`;
+ if(m)g+=`<path d="M${X(m-1)} ${Y[m-1]}L${X(m)} ${Y[m]}" stroke-dasharray=".1 4" stroke-width="1.5"/>`;
+ for(let k=0;k<m;k++)g+=star(X(k),Y[k],8+k*.9);
+ g+=`<circle cx="${X(m)}" cy="${Y[m]}" r="5" stroke-dasharray="2 2.6" fill="var(--ground)"/>`;
+ for(let k=m+1;k<7;k++)g+=`<circle cx="${X(k)}" cy="${Y[k]}" r="1.8" fill="currentColor" stroke="none" opacity=".6"/>`;
+ for(const[x,y]of[[40,12],[92,72],[140,66],[190,74],[228,60],[286,64],[330,10],[166,8]])g+=`<circle cx="${x}" cy="${y}" r=".9" fill="currentColor" stroke="none"/>`;
+ return`<svg class="stars" viewBox="0 0 342 84" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">${g}</svg>`}
+function renderProg(){const st=streak(),n=D.items.length;$('pgStars').innerHTML=streakSky(st);
+ $('pgHead').innerHTML=st?tr('pg.head',{n:st}):tr(n?'pg.head0':'pg.headNew');$('pgTotal').textContent=n?tr('prog.total',{n:n.toLocaleString(LANG==='en'?'en-US':'vi-VN')}):tr('pg.none');
+ renderErrBtn();renderTabs()}
 
 function exportText(){
  const t0=D.items.length?D.items[0].t:0;
@@ -1117,7 +1090,7 @@ $('restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const
  const seen=new Set(D.items.map(i=>i.t+':'+i.i));let n=0;for(const it of x.items){if(!seen.has(it.t+':'+it.i)){D.items.push(it);n++}}D.items.sort((a,b)=>a.t-b.t);
  const ss=new Set(D.sessions.map(s=>s.id));for(const s2 of x.sessions)if(!ss.has(s2.id))D.sessions.push(s2);D.sessions.sort((a,b)=>a.start-b.start);
  if(x.level&&!D.sessions.length)D.level=x.level;save();$('wipeMsg').textContent=tr('bk.restored',{n});track('backup_import',{ok:true,n_answers_added:n})}catch(err){$('wipeMsg').textContent=tr('bk.badFile');track('backup_import',{ok:false})}e.target.value=''};
-$('levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;const was=D.level;D.level=+b.dataset.l;setChanged();renderProg();if(was!==D.level)track('setting_change',{setting:'level',value:D.level,from:was})};
+$('levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.h){D.chStep=+b.dataset.h;setChanged();renderSteps();renderPcta();return track('setting_change',{setting:'chord_step',value:D.chStep})}const was=D.level;D.level=+b.dataset.l;setChanged();renderProg();if(was!==D.level)track('setting_change',{setting:'level',value:D.level,from:was})};
 $('back').onclick=()=>show('home');
 $('toData').onclick=()=>{dataFrom='prog';show('data')};
 $('errBtn').onclick=()=>show('errs');$('eBack').onclick=()=>show('prog');
