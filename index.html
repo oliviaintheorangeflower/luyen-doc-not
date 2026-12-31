@@ -73,8 +73,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:800;background:var(--soft)}
 .pill svg{width:20px;height:20px;fill:none;stroke:#E2701B;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pill.fire{background:var(--d1);color:var(--d3)}.pill.fl{background:var(--accs);color:var(--acci)}.pill.fl.dn{background:var(--f1);color:var(--f3)}.pill.fl.up{background:var(--c1);color:var(--c3)}
-.drain{width:70%;max-width:420px;height:8px;margin:-4px auto 0;border-radius:999px;background:var(--line);overflow:hidden}.drain i{display:block;height:100%;width:100%;background:var(--acc);border-radius:999px}
-@media (prefers-reduced-motion:reduce){.drain i{transition:none!important}}.pill.ok{background:var(--f1);color:var(--f3)}.pill.pu{background:var(--b1);color:var(--b3)}
+.pill.ok{background:var(--f1);color:var(--f3)}.pill.pu{background:var(--b1);color:var(--b3)}
 .pill:empty{display:none}
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .sheet{border:none;border-radius:24px;padding:16px;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-sizing:border-box}
@@ -84,45 +83,11 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .srow svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .srow span{flex:1}.srow b{font-weight:800;color:var(--acci)}
 /* play */
-.ptop{display:flex;align-items:center;gap:12px}
 .bar{height:16px;background:var(--line);border-radius:999px;overflow:hidden;flex:1}
 .bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:999px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
 #pTime{font-size:15px;font-weight:800;color:var(--mut);flex:none;min-width:40px;text-align:right}
-#pInfo{font-size:15px;color:var(--mut)}
-.paper{width:100%;background:#fff;border-radius:24px;border:2px solid var(--line);border-bottom-width:5px;padding:12px 8px;display:flex;justify-content:center}
-.paper svg{display:block}
-.fb{min-height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 14px;font-size:18px;font-weight:800;color:var(--mut)}
-.fb:empty{visibility:hidden}
-.fb.bad{background:var(--bads);color:var(--badi)}
-.letters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:auto}
-.letters button{font-size:26px;font-weight:900;min-height:76px;padding:0;border-bottom-width:6px;transition:background .1s}
-.letters [data-l=c]{background:var(--c1);border-color:var(--c2);color:var(--c3)}
-.letters [data-l=d],.letters [data-l="5"]{background:var(--d1);border-color:var(--d2);color:var(--d3)}
-.letters [data-l=e]{background:var(--e1);border-color:var(--e2);color:var(--e3)}
-.letters [data-l=f]{background:var(--f1);border-color:var(--f2);color:var(--f3)}
-.letters [data-l=g],.letters [data-l="2"]{background:var(--g1);border-color:var(--g2);color:var(--g3)}
-.letters [data-l=a],.letters [data-l="3"]{background:var(--a1);border-color:var(--a2);color:var(--a3)}
-.letters [data-l=b],.letters [data-l="4"]{background:var(--b1);border-color:var(--b2);color:var(--b3)}
-.letters [data-l="2"],.letters [data-l="3"],.letters [data-l="4"],.letters [data-l="5"]{font-size:20px;min-height:80px;line-height:1.1}
-.letters.ch{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.letters.ch button{font-size:26px;min-height:68px}
-.letters.ch .wm{background:var(--d1);border-color:var(--d2);color:var(--d3)}
-.letters.ch .cl{background:var(--a1);border-color:var(--a2);color:var(--a3)}
-.letters button.ok{background:var(--ok);border-color:var(--okd);color:#fff}
-.letters button.bad{background:var(--bad);border-color:var(--badd);color:#fff}
-#kbHint{font-size:14px;text-align:center}
-.psnd{width:auto;padding:0 12px;gap:6px;font-size:15px}.psnd svg{width:20px;height:20px}
-.psnd[aria-pressed=true]{background:var(--accs);border-color:var(--acc);color:var(--acci)}.psnd[aria-pressed=false]{color:var(--mut)}
-.psnd[aria-pressed=false] .on,.psnd[aria-pressed=true] .off{display:none}
 #staff{cursor:pointer}
-.track{display:flex;flex-wrap:nowrap;gap:4px;min-height:40px;padding:5px 3px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px);mask-image:linear-gradient(90deg,transparent,#000 24px)}
-.track::-webkit-scrollbar{display:none}.track.start{-webkit-mask-image:none;mask-image:none}
-.track span{width:28px;height:28px;flex:none;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;background:var(--soft);color:var(--mut);border:2px solid transparent}
-.track span.cur{border-color:var(--acc);color:var(--acci);background:var(--accs)}
-.track span.ok{background:var(--ok);color:#fff}.track span.bad{background:var(--bad);color:#fff}.track span.new{animation:pop .35s}
-.track svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.track span.new{animation:none}}
 /* add to home screen */
 .inst{background:var(--e1);border:2px solid var(--e2);border-bottom-width:5px;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:12px}
 .inst .hd{display:flex;gap:12px;align-items:center}.inst .hd img{width:60px;height:60px;flex:none}
@@ -203,10 +168,6 @@ tr:last-child td{border-bottom:none}
 .acct input.code::placeholder{font:700 16px Nunito,ui-rounded,system-ui,sans-serif;letter-spacing:0}
 .acct details.alt summary{cursor:pointer;font-size:14px;color:var(--mut,inherit);padding:4px 0}.acct details.alt[open]>*+*{margin-top:10px}
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:800;z-index:9;max-width:90vw;text-align:center}
-.rush{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.hearts{display:flex;gap:6px}.hearts svg{width:34px;height:34px}.hearts path{stroke-width:1.8}.hearts .on path{fill:var(--bad);stroke:var(--badd)}.hearts .off path{fill:none;stroke:var(--mut);opacity:.5}
-.rsc{display:flex;flex-direction:column;align-items:flex-end}.rsc small{font-size:13px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}.rsc b{font-size:48px;font-weight:900;line-height:1}.rsc span{font-size:14px;font-weight:800;color:var(--acci)}
-.rtier{display:flex;flex-direction:column;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px}.rtier>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:800}.bar.thin{height:10px;flex:none}
 .qchip{align-self:center;border-radius:999px;padding:6px 16px;font-size:16px;font-weight:900;background:var(--soft);color:var(--ink)}.qchip.q-iv{background:var(--g1);color:var(--g3)}.qchip.q-rel{background:var(--a1);color:var(--a3)}.qchip.q-ch{background:var(--b1);color:var(--b3)}
 .mist{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.mist:first-of-type{border-top:none}.mist em{font-style:normal;font-weight:800;color:var(--badi);flex:none}
 .errc{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:20px;background:var(--bads);border:2px solid light-dark(#F4A3A3,#8E3F48);border-bottom-width:5px;text-align:left;color:var(--ink)}
@@ -230,9 +191,6 @@ button.wide{width:100%;min-height:56px}.mist em.okc{color:var(--oki)}
  .scr{max-width:1100px;padding:32px 40px 40px}
  h1{font-size:52px}
  .big{min-height:104px;font-size:28px}
- #play{max-width:800px}
- .paper{padding:20px}
- .letters{gap:12px}.letters button{min-height:92px;font-size:32px}
  .pcta{margin:auto -40px -40px;padding:12px 40px 16px;display:grid;grid-template-columns:2fr 1fr;align-items:center;column-gap:12px;row-gap:4px}.pcta .big{min-height:56px;font-size:20px}.pcta .sec{min-height:56px;margin:0}.pcta small{grid-column:1/-1}.pcta .big:only-of-type{grid-column:1/-1}
  #prog,#data{max-width:800px}
  #prog .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -340,6 +298,36 @@ body.nx{background:light-dark(#FBF1E4,#17122B)}
  #home .hmodes{padding-top:24px}#home .mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
  #home .mrow{flex-direction:column;align-items:flex-start;gap:4px;padding:14px 0 0}#home .mrow .si{width:40px;height:40px;margin-bottom:6px}#home .mrow b{flex:none;max-width:none}#home .mrow .cap{margin:0;text-align:left}
 }
+/* practice */
+#play{padding:max(16px,env(safe-area-inset-top)) max(20px,calc(50% - 280px)) max(28px,env(safe-area-inset-bottom))}
+#play .ptop{display:flex;align-items:center;gap:14px;margin:0 -10px}
+#play .rail{--p:0%;flex:1;position:relative;height:20px}#play .rail i{position:absolute;left:0;top:9px;width:100%;height:2px;border-radius:2px;background:var(--track)}#play .rail i+i{width:var(--p);background:var(--primary)}#play .rail b{position:absolute;left:clamp(0px,calc(var(--p) - 9px),calc(100% - 18px));top:1px;box-sizing:border-box;width:18px;height:18px;border-radius:9px;background:light-dark(#FFE08A,#FFD48A);border:1px solid var(--primary)}
+#play #pTime{color:var(--ink-muted);font-variant-numeric:tabular-nums;min-width:32px;text-align:right}
+#pSnd[aria-pressed=false] .on,#pSnd[aria-pressed=true] .off{display:none}
+#play .gap{flex:.8}#play .gap.g2{flex:1}
+#play .ask{margin:16px 0 14px;text-align:center;font:600 14px/1.3 var(--sans);color:var(--ink-muted);letter-spacing:0}#play .ask em{font-style:normal;color:var(--accent)}
+#play .drain{height:2px;margin:-6px 20% 12px;border-radius:2px;background:var(--track);overflow:hidden}#play .drain i{display:block;height:100%;width:100%;background:var(--primary)}
+#play .paper{--ph:min(270px,34dvh);background:var(--staff);border:1px solid var(--line);border-radius:20px;color:var(--staff-note);cursor:pointer}#play .paper svg{display:block;width:100%;height:var(--ph)}
+#play.rush .paper{--ph:min(232px,29dvh)}
+#pInfo{box-sizing:border-box;margin:0;min-height:64px;padding:12px 8px 0;text-align:center;font:500 14px/1.45 var(--sans);color:var(--ink-muted);transition:opacity .2s}#pInfo.off{opacity:0}#play.rush #pInfo{display:none}
+#play .ptr{display:flex;align-items:center;gap:12px;min-height:30px;margin-bottom:16px}#play .ptr .cap{white-space:nowrap}
+#play .track{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;color:var(--correct);-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px);mask-image:linear-gradient(90deg,transparent,#000 24px)}#play .track::-webkit-scrollbar{display:none}#play .track.start{-webkit-mask-image:none;mask-image:none}
+.tr-svg{display:block;fill:none;stroke:currentColor;stroke-width:1}.tr-svg .r{stroke:var(--wrong);stroke-width:2.2;stroke-dasharray:3 2.04}.tr-svg .new{transform-box:fill-box;transform-origin:center;animation:pop .35s}
+@media(prefers-reduced-motion:reduce){.tr-svg .new{animation:none}#play .drain i{transition:none!important}}
+#play.rush .ptr{display:none}#play.rush .gap{flex:.25}#play.rush .gap.g2{flex:1}
+#play .letters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}#play .letters.ch{grid-template-columns:repeat(3,minmax(0,1fr))}
+#play .letters button{box-sizing:border-box;height:clamp(68px,10dvh,84px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid var(--outline);border-radius:16px;background:var(--surface);color:var(--ink);font:600 25px/1 var(--sans);text-align:center;touch-action:manipulation}#play .letters.ch button{height:clamp(56px,8dvh,68px)}
+#play .letters button:active{opacity:1;background:var(--track)}
+#play .letters button.ok{background:var(--correct-fill);border:2px solid var(--correct);color:var(--on-correct-fill)}#play .letters button.ok::after{content:"";width:14px;height:14px;background:currentColor;clip-path:path('M7 .9Q7.8 6.2 13.1 7Q7.8 7.8 7 13.1Q6.2 7.8 .9 7Q6.2 6.2 7 .9Z')}#play .letters.ch button.ok{gap:4px}
+#play .letters button.bad{border:2px dashed var(--wrong);color:var(--wrong);background:var(--surface)}
+#play .rh{display:flex;justify-content:space-between;align-items:center;margin-top:12px}#play .rh>span{display:flex;flex-direction:column;gap:4px}#play .rh .n-l{font-size:64px;font-weight:400}#play .rh .rl{align-items:flex-end;gap:10px}#hearts svg{display:block;fill:none;stroke:currentColor;color:var(--accent)}
+#play .rt{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font:600 14px/1.2 var(--sans)}
+#kbHint{display:none}
+@media(min-width:900px){#play{padding:28px max(64px,calc(50% - 400px)) 32px}#play .paper{--ph:min(360px,42dvh)}#play.rush .paper{--ph:min(320px,34dvh)}#play .letters{gap:16px}#play .letters button{height:92px;font-size:32px}#play .letters.ch button{height:72px;font-size:28px}}
+@media(max-height:600px){#play .paper,#play.rush .paper{--ph:30dvh}}
+@media(min-width:700px) and (max-height:760px){#play{padding-top:16px;padding-bottom:20px}#play .paper{--ph:36dvh}#play .letters{gap:10px}#play .letters button{height:76px}#play .letters.ch button{height:58px}}
+@media(max-height:500px){#play{padding-top:4px;padding-bottom:12px}#play .ask{margin:2px 0 6px}#play .drain{margin:-2px 20% 6px}#play .paper,#play.rush .paper{--ph:38dvh}#pInfo{display:none}#play .ptr{margin:6px 0}#play .letters button,#play .letters.ch button{height:56px}#play .letters.ch{grid-template-columns:repeat(6,minmax(0,1fr))}#play .letters button.ok::after{display:none}#play .rh{margin-top:0}#play .rh .n-l{font-size:34px}#play .rh>span{flex-direction:row;align-items:center;gap:10px}#play .rt{margin-top:2px}#play .letters{margin-top:8px}}
+@media(min-width:900px) and (hover:hover){#kbHint{display:block;margin:16px 0 0;text-align:center}}
 </style>
 </head>
 <body>
@@ -384,19 +372,19 @@ body.nx{background:light-dark(#FBF1E4,#17122B)}
 <div class="ibody" id="instBody"></div>
 </dialog>
 
-<section class="scr" id="play">
-<div class="ptop"><button class="ib" id="stop" aria-label="Dừng" data-i18n-aria="a.stop"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bar"><i id="pBar"></i></div><span id="pTime"></span><button class="ib psnd" id="pSnd" aria-pressed="true"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><span id="pSndTx"></span></button></div>
-<div class="rush" id="rushTop" hidden><div class="hearts" id="hearts" role="img"></div><div class="rsc"><small data-i18n="rush.score">Câu đúng</small><b id="rScore">0</b><span id="rPbTx"></span></div></div>
-<div class="rtier" id="rTier" hidden><div><span id="rTierTx"></span><span class="mut" id="rTierNext"></span></div><div class="bar thin"><i id="rTierBar"></i></div></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap" id="pPills"><span class="pill ok" id="pOk"></span><span class="pill fire" id="pRun"></span><span class="pill fl" id="pFl" hidden></span></div>
-<p id="pInfo"></p>
-<span class="qchip" id="qChip" hidden></span>
-<div class="paper" id="staff"></div>
+<section class="scr nx" id="play">
+<div class="ptop"><button class="ib2" id="stop" aria-label="Dừng" data-i18n-aria="a.stop"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="rail" id="rail" aria-hidden="true"><i></i><i></i><b></b></div><span class="lab" id="pTime"></span><button class="ib2" id="pSnd" aria-pressed="true"><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><span id="pSndTx" class="sro"></span></button></div>
+<div id="rushTop" hidden><div class="rh"><span><span class="sro" data-i18n="rush.score">Câu đúng</span><b class="n-l" id="rScore">0</b><span class="cap" id="rPbTx"></span></span><span class="rl"><span id="hearts" aria-hidden="true"></span><span class="cap" id="rLives"></span></span></div>
+<div class="rt" id="rTier"><span id="rTierTx"></span><span class="mut" id="rTierNext"></span></div></div>
+<div class="gap"></div>
+<h1 class="ask" id="ask"></h1>
 <div class="drain" id="drain" hidden aria-hidden="true"><i></i></div>
-<div class="track" id="track" role="list"></div>
-<div class="fb" id="fb" hidden></div>
+<div class="paper" id="staff"></div>
+<p id="pInfo"></p>
+<div class="gap g2"></div>
+<div class="ptr" id="pTrail"><div class="track" id="track" aria-hidden="true"></div><span class="cap" id="pOk"></span></div>
 <div class="letters" id="letters"></div>
-<p class="mut" id="kbHint">Trên máy tính có thể gõ phím C D E F G A B.</p>
+<p class="cap" id="kbHint"></p>
 </section>
 
 <section class="scr nx" id="res">
@@ -486,13 +474,14 @@ const STR={vi:{
  'inst.inT':'Mở bằng {b} trước','inst.inB':'Trình duyệt trong {app} không có mục thêm app ra màn hình chính. {b} thì có.','inst.thisApp':'ứng dụng này','inst.open':'Mở bằng {b}','inst.fail':'Bấm mà {b} không mở?','inst.f1':'Bấm nút ⋯ ở góc trên bên phải','inst.f2_h':'Chọn <b>Mở trong trình duyệt bên ngoài</b>','inst.f2':'Mở trong trình duyệt bên ngoài',
  'inst.kT':'Muốn mang theo kết quả vừa tập?','inst.kB':'Đăng nhập ở đây, rồi đăng nhập lại trong app mới thêm.','inst.kInT':'Kết quả vừa tập nằm lại trong {app}','inst.kInB':'Muốn mang theo thì đăng nhập ở đây, rồi đăng nhập lại trong app mới thêm.','inst.kUserT':'Kết quả đã gắn với tài khoản của bạn','inst.kUserB':'Mở app mới thêm rồi đăng nhập lại để thấy kết quả.','inst.signin':'Đăng nhập bằng email',
  'inst.welT':'Đã tập trên trình duyệt?','inst.welB':'Nếu lúc đó bạn có đăng nhập, đăng nhập lại ở đây để lấy kết quả, khỏi đo mốc lần nữa.',
- 'a.share':'Chia sẻ app','err.title':'Báo cáo lỗi','err.sub':'{n} lỗi cần luyện · hay sai nhất: {k}','err.subNone':'Chưa có lỗi nào cần luyện','err.w7':'7 ngày','err.w30':'30 ngày','err.total':'lỗi trong {w} ngày','err.open':'cần luyện','err.fixed':'đã sửa','err.most':'Hay sai nhất','err.all':'Xem tất cả {n} lỗi','err.kinds':'Kiểu lỗi','err.k.lech1':'Lệch 1 bậc','err.k.lech1s':'đếm sai','err.k.lech2':'Lệch 2 bậc','err.k.lech2s':'nhầm dòng/khe hoặc nhầm khóa','err.k.slow':'Đúng nhưng chậm','err.k.slows':'trên 3 giây','err.k.khac':'Khác','err.k.khacs':'chọn hẳn sang đáp án khác','err.confuse':'Hay nhầm thành {a}','err.confuseIv':'Hay trả lời quãng {a}','err.slowD':'Đúng nhưng chậm: {s}','err.times':'{n} lần','err.prog':'Tiến độ sửa: {d}/7 ngày · {f}/3 nhanh','err.relapse':'tái phát','err.rule':'Một lỗi là một câu bạn trả lời sai, hoặc đúng nhưng mất hơn 3 giây. Lỗi được tính là đã sửa khi bạn trả lời đúng ở 7 ngày khác nhau, có ít nhất 3 lần dưới 1,5 giây. Sai một lần thì đếm lại. Lỗi về nốt còn được trộn vào bài Luyện 5 phút.','err.none':'Chưa có lỗi nào cần luyện. Giỏi lắm!','fix.btn':'Luyện lại {n} lỗi','fix.sub':'3 phút · trộn nốt, quãng, hợp âm · không tính vào cấp','fix.rush':'Luyện lại các câu vừa sai','fix.again':'Luyện lại tiếp','fix.title':'Luyện lại lỗi','fix.info':'Luyện lại {n} lỗi, không tính vào cấp.','fix.done':'Đã sửa xong: {list}','fix.byKey':'Tiến độ từng lỗi','fix.right':'đúng {k}/{n} lần','rush.name':'Rush 5 phút','rush.sub':'3 mạng, trộn mọi loại câu','rush.pb':'Kỷ lục','rush.score':'Câu đúng','rush.lives':'Còn {n}/3 mạng','rush.tier':'Bậc {n}/4 · {name}','rush.t1':'Nốt mốc','rush.t2':'+ Quãng','rush.t3':'+ Đọc từ nốt trước','rush.t4':'Trộn tất cả','rush.next':'{n} câu nữa lên bậc {t}','rush.top':'Bậc cao nhất','rush.pbGap':'Kỷ lục {pb} · còn {n} câu','rush.pbBeat':'Đang vượt kỷ lục!','rush.pbNone':'Lượt đầu tiên','rush.q.note':'Gọi tên nốt','rush.q.iv':'Quãng mấy?','rush.q.rel':'Nốt sau là gì?','rush.q.ch':'Hợp âm gì?','rush.unit':'câu đúng','rush.you':'bạn chọn {a}','rush.again':'Chơi lại','rush.kind.note':'Nốt','rush.kind.iv':'Quãng','rush.kind.rel':'Từ nốt','rush.kind.ch':'Hợp âm','rush.chord':'Hợp âm {ch}','a.settings':'Cài đặt','a.close':'Đóng','set.title':'Cài đặt','set.sound':'Âm thanh','set.lang':'Ngôn ngữ','set.on':'Bật','set.off':'Tắt','set.langName':'Tiếng Việt','share.text':'Mình đang luyện đọc nốt nhạc mỗi ngày vài phút với Clefinitely, thử xem nhé:','share.copied':'Đã chép link, dán gửi bạn bè nhé.',
+ 'a.share':'Chia sẻ app','err.title':'Báo cáo lỗi','err.sub':'{n} lỗi cần luyện · hay sai nhất: {k}','err.subNone':'Chưa có lỗi nào cần luyện','err.w7':'7 ngày','err.w30':'30 ngày','err.total':'lỗi trong {w} ngày','err.open':'cần luyện','err.fixed':'đã sửa','err.most':'Hay sai nhất','err.all':'Xem tất cả {n} lỗi','err.kinds':'Kiểu lỗi','err.k.lech1':'Lệch 1 bậc','err.k.lech1s':'đếm sai','err.k.lech2':'Lệch 2 bậc','err.k.lech2s':'nhầm dòng/khe hoặc nhầm khóa','err.k.slow':'Đúng nhưng chậm','err.k.slows':'trên 3 giây','err.k.khac':'Khác','err.k.khacs':'chọn hẳn sang đáp án khác','err.confuse':'Hay nhầm thành {a}','err.confuseIv':'Hay trả lời quãng {a}','err.slowD':'Đúng nhưng chậm: {s}','err.times':'{n} lần','err.prog':'Tiến độ sửa: {d}/7 ngày · {f}/3 nhanh','err.relapse':'tái phát','err.rule':'Một lỗi là một câu bạn trả lời sai, hoặc đúng nhưng mất hơn 3 giây. Lỗi được tính là đã sửa khi bạn trả lời đúng ở 7 ngày khác nhau, có ít nhất 3 lần dưới 1,5 giây. Sai một lần thì đếm lại. Lỗi về nốt còn được trộn vào bài Luyện 5 phút.','err.none':'Chưa có lỗi nào cần luyện. Giỏi lắm!','fix.btn':'Luyện lại {n} lỗi','fix.sub':'3 phút · trộn nốt, quãng, hợp âm · không tính vào cấp','fix.rush':'Luyện lại các câu vừa sai','fix.again':'Luyện lại tiếp','fix.title':'Luyện lại lỗi','fix.info':'Luyện lại {n} lỗi, không tính vào cấp.','fix.done':'Đã sửa xong: {list}','fix.byKey':'Tiến độ từng lỗi','fix.right':'đúng {k}/{n} lần','rush.name':'Rush 5 phút','rush.sub':'3 mạng, trộn mọi loại câu','rush.pb':'Kỷ lục','rush.score':'Câu đúng','rush.tier':'Bậc {n}, {name}','rush.t1':'nốt mốc','rush.t2':'thêm quãng','rush.t3':'thêm đọc từ nốt trước','rush.t4':'trộn tất cả','rush.next':'{n} câu nữa lên bậc {t}','rush.top':'Bậc cao nhất','rush.pbGap':'Kỷ lục {pb}, còn {n} câu','rush.pbBeat':'Đang vượt kỷ lục!','rush.pbNone':'Lượt đầu tiên','rush.unit':'câu đúng','rush.you':'bạn chọn {a}','rush.again':'Chơi lại','rush.kind.note':'Nốt','rush.kind.iv':'Quãng','rush.kind.rel':'Từ nốt','rush.kind.ch':'Hợp âm','rush.chord':'Hợp âm {ch}','a.settings':'Cài đặt','a.close':'Đóng','set.title':'Cài đặt','set.sound':'Âm thanh','set.lang':'Ngôn ngữ','set.on':'Bật','set.off':'Tắt','set.langName':'Tiếng Việt','share.text':'Mình đang luyện đọc nốt nhạc mỗi ngày vài phút với Clefinitely, thử xem nhé:','share.copied':'Đã chép link, dán gửi bạn bè nhé.',
  'a.sound':'Tiếng','a.soundOn':'Tiếng: bật','a.soundOff':'Tiếng: tắt','a.stop':'Dừng','a.back':'Về','a.lang':'English','loading':'Đang tải…',
  
  'home.practise5':'Luyện 5 phút','home.startBase':'Bắt đầu đo mốc',
  'home.streak':'{n} ngày liên tiếp',
  
  'hm.first_h':'Con đường<br><em>bắt đầu ở đây.</em>','hm.done_h':'Hôm nay<br><em>đủ sáng rồi.</em>','hm.roadN_h':'Còn {n} phút là<br><em>trăng lên.</em>','hm.roadD_h':'Còn {n} phút là<br><em>mặt trời lên.</em>','hm.boat_h':'Chèo thêm<br><em>{n} phút nữa.</em>','hm.steps_h':'Thêm {n} phút,<br><em>thêm một bậc.</em>','hm.stars_h':'Nhìn lên<br><em>là đọc được.</em>','hm.kite_h':'Gió lên rồi,<br><em>thả nốt thôi.</em>','hm.lamps_h':'Thắp từng nốt,<br><em>sáng cả trời.</em>','hm.fishN_h':'Tối nay câu<br><em>một vì sao.</em>','hm.fishD_h':'Hôm nay câu<br><em>một vì sao.</em>','hm.min':'{n}/5 phút','hm.streak':'Chuỗi {n} ngày','hm.start':'Bắt đầu','hm.login':'Đã có tài khoản? Đăng nhập','hm.intro':'Trước hết, xem bạn đang đọc nốt tới đâu.','hm.s1':'20 câu ngắn','hm.s1b':'Khoảng 2 phút','hm.s2':'Nhìn nốt, bấm chữ C đến B','hm.s2b':'Chưa biết thì cứ đoán','hm.s3':'Nhận cấp hợp với bạn','hm.s3b':'Đổi cấp lúc nào cũng được','hm.ch1':'Bước 1, thế gốc','hm.ch2':'Bước 2, nháy hợp âm','hm.ch3':'Bước 3, thế đảo',
+  'pl.note':'Nốt này là gì?','pl.ivU':'Từ nốt đầu lên nốt sau là quãng mấy?','pl.ivD':'Từ nốt đầu xuống nốt sau là quãng mấy?','pl.rel':'Nốt đầu là {n}. Nốt sau là gì?','pl.ch':'Đây là hợp âm nào?','pl.lives':'Còn {n} mạng','pl.count':'{a} đúng, {b} sai','pl.kb':'Gõ phím {keys} để trả lời, M để tắt tiếng','pl.kbCh':'Gõ C F G cho C F G, gõ D E A cho Dm Em Am, M để tắt tiếng',
   'home.shortLbl':'Bài ngắn 3 phút',
  'mode.drill':'Luyện nốt chậm','mode.iv':'Nhận quãng','mode.ivSub':'Quãng 2 đến 5','mode.rel':'Đọc từ nốt trước','mode.relSub':'Biết nốt đầu, tìm nốt sau',
  'lvl':'Cấp {n}',
@@ -504,11 +493,11 @@ const STR={vi:{
  'sk.t':'Khóa Sol','sk.b':'Khóa Fa','sk.lm':'Nốt mốc','sk.ledger':'Dòng kẻ phụ',
  'iv.2':'quãng 2: dòng sang khe kề bên (liền bậc)','iv.3':'quãng 3: dòng sang dòng kế tiếp, hoặc khe sang khe kế tiếp','iv.4':'quãng 4: dòng sang khe, cách một dòng','iv.5':'quãng 5: dòng sang dòng, cách một dòng',
  'iv.btn':'Quãng','iv.up':'quãng {q} đi lên','iv.down':'quãng {q} đi xuống','dir.up':'đi lên','dir.down':'đi xuống',
- 'play.kbHint':'Trên máy tính có thể gõ phím {keys}.',
+ 
  'play.infoIv':'Nhìn hình dạng, chọn quãng giữa hai nốt. Không cần gọi tên nốt.','play.infoRel':'Nốt đầu đã có tên. Đọc nốt thứ hai bằng khoảng cách từ nốt đầu.',
  'play.extra':' Luyện thêm: {list}.','play.infoDrill':'Nốt chậm: {notes}','play.infoAnchors':'. Nốt mốc bên cạnh: {notes}',
  'play.infoBase':'Đo mốc: 20 câu, từ dễ đến khó. Cứ trả lời theo tốc độ thật của bạn.','play.infoLevel':'Cấp {n}: {name}',
- 'play.correct':'{n} đúng','play.run':'Chuỗi {n}',
+ 
  'fb.iv':'Đây là {iv}','fb.rel':'Đây là {note}: {iv} {dir} từ {from}','fb.note':'Đây là {note} ({clef})',
  'res.title':'Kết quả','res.iv':'Kết quả nhận quãng','res.rel':'Kết quả đọc từ nốt trước','res.base':'Kết quả đo mốc','res.drill':'Kết quả luyện nốt chậm','res.practice':'Kết quả buổi luyện',
  'res.typical':'thời gian trả lời điển hình',
@@ -548,7 +537,7 @@ const STR={vi:{
  'mode.ch':'Nhận hợp âm','home.chFirst':'Lần đầu, đo mốc',
  'chs1.name':'Thế gốc','chs1.d':'3 nốt chồng nhau, khóa Sol. Nốt dưới cùng là tên hợp âm.','chs2.name':'Nháy hợp âm','chs2.d':'Hợp âm hiện ngắn rồi ẩn, nhìn cả khối thay vì đọc từng nốt.',
  'chs3.name':'Thế đảo','chs3.d':'Nốt trên của khoảng quãng 4 là tên hợp âm.','chs4.name':'Khóa Fa, rồi hai khóa','chs4.d':'Như bước 1–3 nhưng ở khóa Fa.',
- 'play.kbCh':'Trên máy tính: phím C F G cho C F G, phím D E A cho Dm Em Am.','play.infoChBase':'Đo mốc hợp âm: 20 câu. Nhìn 3 nốt chồng nhau như người tuyết, nốt dưới cùng là tên hợp âm.','play.infoCh':'Bước 1 · Thế gốc: nốt dưới cùng là tên hợp âm.',
+ 'play.infoChBase':'Đo mốc hợp âm: 20 câu. Nhìn 3 nốt chồng nhau như người tuyết, nốt dưới cùng là tên hợp âm.','play.infoCh':'Bước 1, thế gốc: nốt dưới cùng là tên hợp âm.',
  'fb.ch':'Đây là {ch}: nốt dưới cùng là {root}, 3 nốt cùng nằm trên dòng hoặc cùng trong khe.',
  'res.chBase':'Kết quả đo mốc hợp âm','res.ch':'Kết quả nhận hợp âm',
  'res.chMark':'Đây là mốc của bạn: {acc}, {s}.','res.chNext':'Từ buổi sau, mỗi buổi 3 phút ở bước 1 (thế gốc). Qua bước 1 khi đúng từ 90% và trả lời trong 1,5 giây, tính trên 30 câu gần nhất.',
@@ -565,13 +554,14 @@ en:{
  'inst.inT':'Open in {b} first','inst.inB':'The browser inside {app} can’t add apps to your Home Screen. {b} can.','inst.thisApp':'this app','inst.open':'Open in {b}','inst.fail':'{b} didn’t open?','inst.f1':'Tap ⋯ at the top right','inst.f2_h':'Tap <b>Open in external browser</b>','inst.f2':'Open in external browser',
  'inst.kT':'Want to keep today’s results?','inst.kB':'Sign in here, then sign in again in the app you just added.','inst.kInT':'Today’s results stay inside {app}','inst.kInB':'To bring them along, sign in here, then sign in again in the app you add.','inst.kUserT':'Your results are linked to your account','inst.kUserB':'Open the new app and sign in again to see them.','inst.signin':'Sign in with email',
  'inst.welT':'Practiced in your browser already?','inst.welB':'If you signed in there, sign in here too to get your results and skip the placement test.',
- 'a.share':'Share the app','err.title':'Mistake report','err.sub':'{n} to practice · most missed: {k}','err.subNone':'Nothing to practice','err.w7':'7 days','err.w30':'30 days','err.total':'mistakes in {w} days','err.open':'to practice','err.fixed':'fixed','err.most':'Most missed','err.all':'Show all {n}','err.kinds':'Kinds of mistakes','err.k.lech1':'One step off','err.k.lech1s':'a counting slip','err.k.lech2':'Two steps off','err.k.lech2s':'next line or space, or the wrong clef','err.k.slow':'Right but slow','err.k.slows':'over 3 seconds','err.k.khac':'Other','err.k.khacs':'a different answer','err.confuse':'Often answered {a}','err.confuseIv':'Often answered a {a}','err.slowD':'Right but slow: {s}','err.times':'{n}×','err.prog':'Fix progress: {d}/7 days · {f}/3 fast','err.relapse':'came back','err.rule':'A mistake is a question you got wrong, or got right but took over 3 seconds. It counts as fixed once you answer it right on 7 different days, at least 3 times under 1.5 seconds. One wrong answer starts the count again. Note mistakes are also mixed into the 5-minute practice.','err.none':'Nothing to practice. Nice work!','fix.btn':'Practice {n} mistakes','fix.sub':'3 minutes · notes, intervals, chords mixed · doesn’t affect your level','fix.rush':'Practice these mistakes','fix.again':'Practice again','fix.title':'Mistake practice','fix.info':'Practicing {n} mistakes; doesn’t affect your level.','fix.done':'Fixed: {list}','fix.byKey':'Progress per mistake','fix.right':'{k}/{n} right','rush.name':'5-min Rush','rush.sub':'3 lives, every question type','rush.pb':'Best','rush.score':'Correct','rush.lives':'{n} of 3 lives left','rush.tier':'Tier {n}/4 · {name}','rush.t1':'Landmark notes','rush.t2':'+ Intervals','rush.t3':'+ From the last note','rush.t4':'Everything mixed','rush.next':'{n} more to tier {t}','rush.top':'Top tier','rush.pbGap':'Best {pb} · {n} to beat it','rush.pbBeat':'Beating your best!','rush.pbNone':'First run','rush.q.note':'Name the note','rush.q.iv':'Which interval?','rush.q.rel':'What is the second note?','rush.q.ch':'Which chord?','rush.unit':'correct','rush.you':'you chose {a}','rush.again':'Play again','rush.kind.note':'Notes','rush.kind.iv':'Intervals','rush.kind.rel':'From note','rush.kind.ch':'Chords','rush.chord':'{ch} chord','a.settings':'Settings','a.close':'Close','set.title':'Settings','set.sound':'Sound','set.lang':'Language','set.on':'On','set.off':'Off','set.langName':'English','share.text':'I’m practicing reading music notes a few minutes a day with Clefinitely, give it a try:','share.copied':'Link copied. Paste it to a friend.',
+ 'a.share':'Share the app','err.title':'Mistake report','err.sub':'{n} to practice · most missed: {k}','err.subNone':'Nothing to practice','err.w7':'7 days','err.w30':'30 days','err.total':'mistakes in {w} days','err.open':'to practice','err.fixed':'fixed','err.most':'Most missed','err.all':'Show all {n}','err.kinds':'Kinds of mistakes','err.k.lech1':'One step off','err.k.lech1s':'a counting slip','err.k.lech2':'Two steps off','err.k.lech2s':'next line or space, or the wrong clef','err.k.slow':'Right but slow','err.k.slows':'over 3 seconds','err.k.khac':'Other','err.k.khacs':'a different answer','err.confuse':'Often answered {a}','err.confuseIv':'Often answered a {a}','err.slowD':'Right but slow: {s}','err.times':'{n}×','err.prog':'Fix progress: {d}/7 days · {f}/3 fast','err.relapse':'came back','err.rule':'A mistake is a question you got wrong, or got right but took over 3 seconds. It counts as fixed once you answer it right on 7 different days, at least 3 times under 1.5 seconds. One wrong answer starts the count again. Note mistakes are also mixed into the 5-minute practice.','err.none':'Nothing to practice. Nice work!','fix.btn':'Practice {n} mistakes','fix.sub':'3 minutes · notes, intervals, chords mixed · doesn’t affect your level','fix.rush':'Practice these mistakes','fix.again':'Practice again','fix.title':'Mistake practice','fix.info':'Practicing {n} mistakes; doesn’t affect your level.','fix.done':'Fixed: {list}','fix.byKey':'Progress per mistake','fix.right':'{k}/{n} right','rush.name':'5-min Rush','rush.sub':'3 lives, every question type','rush.pb':'Best','rush.score':'Correct','rush.tier':'Tier {n}, {name}','rush.t1':'landmark notes','rush.t2':'with intervals','rush.t3':'with second notes','rush.t4':'everything mixed','rush.next':'{n} more to tier {t}','rush.top':'Top tier','rush.pbGap':'Best {pb}, {n} to beat it','rush.pbBeat':'Beating your best!','rush.pbNone':'First run','rush.unit':'correct','rush.you':'you chose {a}','rush.again':'Play again','rush.kind.note':'Notes','rush.kind.iv':'Intervals','rush.kind.rel':'From note','rush.kind.ch':'Chords','rush.chord':'{ch} chord','a.settings':'Settings','a.close':'Close','set.title':'Settings','set.sound':'Sound','set.lang':'Language','set.on':'On','set.off':'Off','set.langName':'English','share.text':'I’m practicing reading music notes a few minutes a day with Clefinitely, give it a try:','share.copied':'Link copied. Paste it to a friend.',
  'a.sound':'Sound','a.soundOn':'Sound: on','a.soundOff':'Sound: off','a.stop':'Stop','a.back':'Back','a.lang':'Tiếng Việt','loading':'Loading…',
  
  'home.practise5':'Practice 5 min','home.startBase':'Start placement test',
  'home.streak':p=>p.n==1?'1-day streak':p.n+'-day streak',
  
  'hm.first_h':'The road<br><em>starts here.</em>','hm.done_h':'Today is<br><em>bright enough.</em>','hm.roadN_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to moonrise.</em>','hm.roadD_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to sunrise.</em>','hm.boat_h':p=>p.n+(p.n==1?' more minute,':' more minutes,')+'<br><em>keep rowing.</em>','hm.steps_h':p=>p.n+(p.n==1?' more minute':' more minutes')+',<br><em>one step higher.</em>','hm.stars_h':'Look up<br><em>and read.</em>','hm.kite_h':'The wind is up,<br><em>let notes fly.</em>','hm.lamps_h':'Light each note,<br><em>light the sky.</em>','hm.fishN_h':'Tonight, fish<br><em>for a star.</em>','hm.fishD_h':'Today, fish<br><em>for a star.</em>','hm.min':'{n}/5 min','hm.streak':'{n}-day streak','hm.start':'Start','hm.login':'Have an account? Sign in','hm.intro':'First, let’s see how well you read notes.','hm.s1':'20 quick questions','hm.s1b':'About 2 minutes','hm.s2':'See a note, tap its letter','hm.s2b':'Not sure? Just guess','hm.s3':'Get a level that fits you','hm.s3b':'Change it anytime','hm.ch1':'Step 1, root position','hm.ch2':'Step 2, chord flash','hm.ch3':'Step 3, inversions',
+  'pl.note':'What note is this?','pl.ivU':'What interval is it, going up?','pl.ivD':'What interval is it, going down?','pl.rel':'The first note is {n}. What’s the second?','pl.ch':'Which chord is this?','pl.lives':p=>p.n===1?'1 life left':p.n+' lives left','pl.count':'{a} right, {b} wrong','pl.kb':'Type {keys} to answer, M to mute','pl.kbCh':'Type C F G for C F G, D E A for Dm Em Am, M to mute',
   'home.shortLbl':'3-minute drills',
  'mode.drill':'Slow-note drill','mode.iv':'Name the interval','mode.ivSub':'2nd to 5th','mode.rel':'Read from the last note','mode.relSub':'First note given',
  'lvl':'Level {n}',
@@ -583,11 +573,11 @@ en:{
  'sk.t':'Treble clef','sk.b':'Bass clef','sk.lm':'Landmark notes','sk.ledger':'Ledger lines',
  'iv.2':'a 2nd: line to the next space (a step)','iv.3':'a 3rd: line to the next line, or space to the next space','iv.4':'a 4th: line to space, skipping one line','iv.5':'a 5th: line to line, skipping one line',
  'iv.btn':'Interval','iv.up':'rising {q}','iv.down':'falling {q}','dir.up':'up','dir.down':'down',
- 'play.kbHint':'On a computer you can type {keys}.',
+ 
  'play.infoIv':'Read the shape and pick the interval between the two notes. No need to name them.','play.infoRel':'The first note is labeled. Read the second one by its distance from the first.',
  'play.extra':' Extra practice: {list}.','play.infoDrill':'Slow notes: {notes}','play.infoAnchors':'. Nearby landmarks: {notes}',
  'play.infoBase':'Placement test: 20 questions, easy to hard. Just answer at your real speed.','play.infoLevel':'Level {n}: {name}',
- 'play.correct':'{n} correct','play.run':'{n} in a row',
+ 
  'fb.iv':'That’s {iv}','fb.rel':'That’s {note}: {iv}, going {dir} from {from}','fb.note':'That’s {note} ({clef})',
  'res.title':'Results','res.iv':'Interval results','res.rel':'Results: read from the last note','res.base':'Placement test results','res.drill':'Slow-note drill results','res.practice':'Session results',
  'res.typical':'typical answer time',
@@ -627,7 +617,7 @@ en:{
  'mode.ch':'Name the chord','home.chFirst':'First, a placement test',
  'chs1.name':'Root position','chs1.d':'3 stacked notes, treble clef. The bottom note is the chord name.','chs2.name':'Chord flash','chs2.d':'The chord shows briefly then hides, so you see the whole shape instead of reading note by note.',
  'chs3.name':'Inversions','chs3.d':'The top note of the 4th is the chord name.','chs4.name':'Bass clef, then both clefs','chs4.d':'Like steps 1–3 but in bass clef.',
- 'play.kbCh':'On a computer: keys C F G for C F G, keys D E A for Dm Em Am.','play.infoChBase':'Chord placement test: 20 questions. The 3 stacked notes look like a snowman; the bottom note is the chord name.','play.infoCh':'Step 1 · Root position: the bottom note is the chord name.',
+ 'play.infoChBase':'Chord placement test: 20 questions. The 3 stacked notes look like a snowman; the bottom note is the chord name.','play.infoCh':'Step 1, root position: the bottom note is the chord name.',
  'fb.ch':'That’s {ch}: the bottom note is {root}, and all 3 notes sit on lines or all in spaces.',
  'res.chBase':'Chord placement results','res.ch':'Chord results',
  'res.chMark':'This is your starting point: {acc}, {s}.','res.chNext':'From the next session on, each session is 3 minutes of step 1 (root position). You pass step 1 at 90% correct with answers within 1.5 seconds, over your last 30 answers.',
@@ -640,7 +630,7 @@ en:{
 const LOCALE={vi:'vi-VN',en:'en-US'};
 // guard: every language must use exactly the keys of STR.vi (a renamed key silently falls back to Vietnamese)
 for(const lg in STR)if(lg!=='vi'){const miss=Object.keys(STR.vi).filter(k=>!(k in STR[lg])),extra=Object.keys(STR[lg]).filter(k=>!(k in STR.vi));if(miss.length||extra.length)console.warn('i18n '+lg+': missing',miss,'unknown',extra)}
-Object.assign(STR.vi,{'a.sndOn':'Đang bật tiếng, bấm để tắt','a.sndOff':'Đang tắt tiếng, bấm để bật','tr.ok':'Câu {n}: đúng','tr.bad':'Câu {n}: sai',
+Object.assign(STR.vi,{'a.sndOn':'Đang bật tiếng, bấm để tắt','a.sndOff':'Đang tắt tiếng, bấm để bật',
  'hd.practice_h':'Đi thêm<br><em>một quãng.</em>','hd.iv_h':'Nhìn ra<br><em>từng quãng.</em>','hd.rel_h':'Từ nốt này<br><em>sang nốt kia.</em>','hd.drill_h':'Chậm lại<br><em>mà chắc.</em>','hd.ch_h':'Ba nốt,<br><em>một cái tên.</em>','hd.base_h':'Bắt đầu<br><em>từ đây.</em>','hd.fix_h':'Sửa<br><em>từng lỗi.</em>','r2.each':'mỗi câu','r2.faster':'mỗi câu, nhanh hơn {s}','r2.slower':'mỗi câu, chậm hơn {s}','r2.worst':'cần luyện nhất','r2.few':'chưa đủ lượt để xét','r2.worstIv':'quãng cần luyện nhất','r2.why':'Giải thích thêm','r2.ans':'Bấm thành {a}','r2.ansIv':'Trả lời quãng {a}','r2.clef':', đọc theo {c}','r2.legend':'Màu sẫm là đáp án đúng, màu đỏ là câu đã trả lời.','r2.all':'Xem tất cả {n} lỗi','catT.step':'Lệch một bậc','catT.skip':'Lệch hai bậc','catT.clef':'Đọc nhầm khóa','catT.far':'Lệch xa','catT.chord':'Nhầm hợp âm','catS.step':'Nhìn xem nốt nằm trên dòng hay trong khe.','catS.stepIv':'Hai nốt cùng trên dòng là quãng 3 hoặc 5.','catS.skip':'Đếm dòng từ dưới lên rồi mới gọi tên nốt.','catS.clef':'Liếc khóa nhạc trước, rồi mới đọc nốt.','catS.far':'Chậm lại một nhịp ở những nốt chưa chắc.','catS.chord':'Tìm nốt gốc trước, tên hợp âm đi theo nốt đó.','r2.pb':'Kỷ lục mới','r2.over':'Hơn kỷ lục cũ {n} câu','r2.first':'Kỷ lục đầu tiên','r2.cur':'Kỷ lục {n}','r2.unit':'câu đúng','r2.lives':'Hết 3 mạng.','r2.time':'Hết 5 phút.','r2.quit':'Dừng giữa chừng nên không tính kỷ lục.','r2.tier':'Lên tới bậc {n} trên 4, {s} mỗi câu đúng.','r2.kinds':'Theo loại câu',
   'fb2.main':'Lỗi chính, {k} trên {n} lỗi','fb2.noneH':'Không sai câu nào',
  'cat.step':'Lệch 1 bậc','cat.skip':'Lệch 2 bậc (dòng/khe kế bên)','cat.clef':'Đọc nhầm khóa','cat.far':'Lệch xa (3 bậc trở lên)','cat.chord':'Nhầm hợp âm',
@@ -662,9 +652,9 @@ Object.assign(STR.vi,{'a.sndOn':'Đang bật tiếng, bấm để tắt','a.sndO
  'tipR':'Từ {from} {dir} {k} bậc là <em>{to}</em>. Nhớ chuỗi quãng 3: C E G B D F A.',
  'tipC':'Nốt gốc là {r} (nốt dưới cùng), nên đây là hợp âm <em>{ch}</em>.',
  'tipCi':'Người tuyết bị gãy: khe quãng 4 nằm giữa {a} và {b}. Nốt trên của khe là <em>{b}</em>, nên đây là hợp âm <em>{ch}</em>.',
- 'play.infoCh3':'Bước 3 · Thế đảo: nếu người tuyết bị gãy, nốt trên của khe quãng 4 là tên hợp âm.','res.chPass3':'<b>Bạn đã qua cổng bước 3.</b><br>Cứ luyện tiếp để nhanh hơn. Thế đảo 2 sẽ được thêm sau.','sk.chInv':'Thế đảo',
- 'play.infoCh2':'Bước 2 · Nháy: hợp âm hiện ngắn rồi tắt. Nhìn cả khối, nốt dưới cùng là tên.','play.flash':'Nháy {s}','res.chPass2':'<b>Bạn đã qua cổng bước 2.</b><br>Nhìn hợp âm nháy 0,7 giây vẫn đúng từ 80% trở lên. Cứ luyện tiếp để nháy ngắn hơn nữa.'});
-Object.assign(STR.en,{'a.sndOn':'Sound on, tap to mute','a.sndOff':'Sound off, tap to turn on','tr.ok':'Question {n}: right','tr.bad':'Question {n}: wrong',
+ 'play.infoCh3':'Bước 3, thế đảo: nếu người tuyết bị gãy, nốt trên của khe quãng 4 là tên hợp âm.','res.chPass3':'<b>Bạn đã qua cổng bước 3.</b><br>Cứ luyện tiếp để nhanh hơn. Thế đảo 2 sẽ được thêm sau.','sk.chInv':'Thế đảo',
+ 'play.infoCh2':'Bước 2, nháy: hợp âm hiện ngắn rồi tắt. Nhìn cả khối, nốt dưới cùng là tên.','play.flash':'Nháy {s}','res.chPass2':'<b>Bạn đã qua cổng bước 2.</b><br>Nhìn hợp âm nháy 0,7 giây vẫn đúng từ 80% trở lên. Cứ luyện tiếp để nháy ngắn hơn nữa.'});
+Object.assign(STR.en,{'a.sndOn':'Sound on, tap to mute','a.sndOff':'Sound off, tap to turn on',
  'hd.practice_h':'A little<br><em>further on.</em>','hd.iv_h':'See every<br><em>interval.</em>','hd.rel_h':'From one note<br><em>to the next.</em>','hd.drill_h':'Slow,<br><em>then sure.</em>','hd.ch_h':'Three notes,<br><em>one name.</em>','hd.base_h':'The road<br><em>starts here.</em>','hd.fix_h':'Mend<br><em>every slip.</em>','r2.each':'per answer','r2.faster':'per answer, {s} faster','r2.slower':'per answer, {s} slower','r2.worst':'needs most practice','r2.few':'not enough tries yet','r2.worstIv':'interval to practice','r2.why':'Tell me more','r2.ans':'You picked {a}','r2.ansIv':'You picked {a}','r2.clef':', reading it in {c}','r2.legend':'Dark is the right answer, red is what you picked.','r2.all':'Show all {n} mistakes','catT.step':'One step off','catT.skip':'Two steps off','catT.clef':'Wrong clef','catT.far':'Far off','catT.chord':'Wrong chord','catS.step':'Check whether the note sits on a line or in a space.','catS.stepIv':'Two notes both on lines make a 3rd or a 5th.','catS.skip':'Count the lines from the bottom before naming the note.','catS.clef':'Glance at the clef first, then read the note.','catS.far':'Take one more beat on notes you’re unsure of.','catS.chord':'Find the root first; the chord is named after it.','r2.pb':'New best','r2.over':'{n} more than your old best','r2.first':'Your first best','r2.cur':'Best {n}','r2.unit':'correct','r2.lives':'Out of lives.','r2.time':'Five minutes are up.','r2.quit':'Stopped early, so it doesn’t count toward your best.','r2.tier':'Reached tier {n} of 4, {s} per correct answer.','r2.kinds':'By question type',
   'fb2.main':'Main slip, {k} of {n} mistakes','fb2.noneH':'No mistakes',
  'cat.step':'One step off','cat.skip':'Two steps off (next line/space)','cat.clef':'Wrong clef','cat.far':'Far off (3+ steps)','cat.chord':'Wrong chord',
@@ -686,8 +676,8 @@ Object.assign(STR.en,{'a.sndOn':'Sound on, tap to mute','a.sndOff':'Sound off, t
  'tipR':'From {from} go {dir} {k} steps to <em>{to}</em>. Remember the chain of thirds: C E G B D F A.',
  'tipC':'The root is {r} (the bottom note), so this is <em>{ch}</em>.',
  'tipCi':'The snowman is broken: the gap of a 4th sits between {a} and {b}. The top note of the gap is <em>{b}</em>, so this is the <em>{ch}</em> chord.',
- 'play.infoCh3':'Step 3 · Inversions: if the snowman is broken, the top note of the 4th gap is the chord name.','res.chPass3':'<b>You’ve passed step 3.</b><br>Keep practicing to get faster. Second inversions will be added later.','sk.chInv':'Inversions',
- 'play.infoCh2':'Step 2 · Flash: the chord shows briefly, then hides. Take in the whole shape; the bottom note is the name.','play.flash':'Flash {s}','res.chPass2':'<b>You’ve passed step 2.</b><br>You still get 80% or more with a 0.7-second flash. Keep practicing to go even shorter.'});
+ 'play.infoCh3':'Step 3, inversions: if the snowman is broken, the top note of the 4th gap is the chord name.','res.chPass3':'<b>You’ve passed step 3.</b><br>Keep practicing to get faster. Second inversions will be added later.','sk.chInv':'Inversions',
+ 'play.infoCh2':'Step 2, flash: the chord shows briefly, then hides. Take in the whole shape; the bottom note is the name.','play.flash':'Flash {s}','res.chPass2':'<b>You’ve passed step 2.</b><br>You still get 80% or more with a 0.7-second flash. Keep practicing to go even shorter.'});
 // first visit: follow the device language (Vietnamese device → vi, anything else → en); the VI/EN button on Home overrides it
 const autoLang=()=>{try{return (navigator.languages||[navigator.language||'']).some(l=>/^vi\b/i.test(l))?'vi':'en'}catch(e){return 'vi'}};
 let LANG=autoLang();
@@ -798,12 +788,13 @@ function playQ(){if(!Q||!D.sound)return;if(!syn){const q=Q;audioInit().then(()=>
  if(Q.ch)playChord(Q.i,Q.inv);else if(Q.i0!=null){playNote(Q.i0);const q=Q;setTimeout(()=>{if(Q===q)playNote(q.i)},250)}else playNote(Q.i)}
 let flT=0;
 const isFl=()=>!!(S&&S.mode==='ch'&&S.h===2);
-function showQ(){clearTimeout(flT);draw();const t=performance.now();Q.t0=t;renderTrack();playQ();flash()}
+function ask(){const t=Q.t||(S.mode==='iv'||S.mode==='rel'||S.mode==='ch'?S.mode:'note');$('ask').innerHTML=t==='iv'?tr(Q.i>Q.i0?'pl.ivU':'pl.ivD'):t==='rel'?tr('pl.rel',{n:U(L[Q.i0%7])}):tr('pl.'+t)+(isFl()?` <em>${tr('play.flash',{s:sec(S.fl)})}</em>`:'')}
+function showQ(){clearTimeout(flT);ask();draw();const t=performance.now();Q.t0=t;renderTrack();playQ();flash()}
 // step 2: hide the chord after S.fl ms; the orange bar drains over the same time. Answering early is allowed.
 function flash(){const dr=$('drain'),on=isFl()&&!!Q;dr.hidden=!on;if(!on)return;const q=Q,ms=S.fl,i=dr.firstChild;q.fl=ms;
  i.style.transition='none';i.style.width='100%';void i.offsetWidth;i.style.transition='width '+ms+'ms linear';i.style.width='0%';
  flT=setTimeout(()=>{if(Q===q){q.hid=true;draw()}},ms)}
-function flPill(dir){const p=$('pFl'),on=isFl();p.hidden=!on;if(!on)return;p.textContent=tr('play.flash',{s:sec(S.fl)});p.classList.toggle('dn',dir<0);p.classList.toggle('up',dir>0)}
+
 $('staff').addEventListener('click',()=>{if(S&&Q)playQ()});
 renderSnd();
 function renderLang(){$('langVal').textContent=tr('set.langName')}
@@ -845,14 +836,12 @@ function rushPick(){const t=rushTier();let r=Math.random(),qt='note';for(const [
  if(qt==='ch')q=pickChord();else if(qt==='iv'||qt==='rel')q=rushPair(p);else{let c,i;for(let n=0;n<20;n++){[c,i]=p[Math.floor(Math.random()*p.length)];if(!(Q&&Q.c===c&&Q.i===i&&Q.i0==null))break}q={c,i}}
  mixQ(q,qt)}
 function mixQ(q,qt){const pad=qt==='iv'?'iv':qt==='ch'?'ch':null;if(S.pad!==pad){setPad(pad);S.pad=pad}
- $('qChip').textContent=tr('rush.q.'+qt);$('qChip').className='qchip q-'+qt;
  Q={...q,t:qt,lv:null,t0:0};showQ()}
 function rushEl(){return Date.now()-S.start-S.pause-(S.ps?Date.now()-S.ps:0)}
 function renderRush(){if(!S||S.mode!=='rush')return;
- $('hearts').innerHTML=[0,1,2].map(k=>`<span class="${k<S.lives?'on':'off'}">${HEART}</span>`).join('');$('hearts').setAttribute('aria-label',tr('rush.lives',{n:S.lives}));
+ $('hearts').innerHTML='<svg width="84" height="26" viewBox="0 0 84 26">'+[0,1,2].map(k=>k<S.lives?star(14+k*28,13,11):`<circle class="r" cx="${14+k*28}" cy="13" r="8" stroke="var(--wrong)" stroke-width="2.2" stroke-dasharray="3 2.04"/>`).join('')+'</svg>';$('rLives').textContent=tr('pl.lives',{n:S.lives});
  $('rScore').textContent=S.score;const pb=S.pb0;$('rPbTx').textContent=pb==null?tr('rush.pbNone'):S.score>pb?tr('rush.pbBeat'):tr('rush.pbGap',{pb,n:pb-S.score+1});
- const t=rushTier(),into=S.score%10;$('rTierTx').textContent=tr('rush.tier',{n:t,name:tr('rush.t'+t)});$('rTierNext').textContent=t<4?tr('rush.next',{n:10-into,t:t+1}):tr('rush.top');$('rTierBar').style.width=(t<4?into*10:100)+'%'}
-const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.9 1.3 5.2 3 1.3-1.7 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+ const t=rushTier(),into=S.score%10;$('rTierTx').textContent=tr('rush.tier',{n:t,name:tr('rush.t'+t)});$('rTierNext').textContent=t<4?tr('rush.next',{n:10-into,t:t+1}):tr('rush.top')}
 function pick(){
  if(MIX(S.mode))return S.mode==="fix"?fixPick():rushPick();
  if(S.mode==='ch'){Q={...pickChord(),lv:null,t0:0};showQ();return}
@@ -864,31 +853,34 @@ function pick(){
   for(let t=0;t<20;t++){if(S.weak.length&&Math.random()<.25){const k=S.weak[Math.floor(Math.random()*S.weak.length)];c=k[0];i=+k.slice(1)}else[c,i]=p[Math.floor(Math.random()*p.length)];if(!(Q&&Q.c===c&&Q.i===i))break}}
  Q={c,i,lv,t0:0,tries:0};showQ()}
 
+// one staff per question; its width follows the paper so the notes stay large on a phone and the lines run long on a Mac
 function draw(){const V=window.VexFlow,el=$('staff');if(!V){el.textContent=tr('loading');return}
- el.innerHTML='<div></div>';const W=200,H=150;const r=new V.Renderer(el.firstChild,V.Renderer.Backends.SVG);r.resize(W,H);const ctx=r.getContext();
- const sv=el.querySelector('svg');sv.setAttribute('viewBox','0 0 '+W+' '+H);const box=el.firstChild;box.style.width='100%';box.style.maxWidth='600px';box.style.height='auto';sv.style.width='100%';sv.style.height='auto';
- const st=new V.Stave(10,25,W-20).addClef(Q.c==='t'?'treble':'bass').setContext(ctx);st.draw();
- const cl=Q.c==='t'?'treble':'bass';
- if(Q.ch){if(!Q.hid)V.Formatter.FormatAndDraw(ctx,st,[new V.StaveNote({clef:cl,keys:chKeys(Q.i,Q.inv||0),duration:'w'})]);return}
- if(Q.i0!=null){const n0=new V.StaveNote({clef:cl,keys:[key(Q.i0)],duration:'w'}),n1=new V.StaveNote({clef:cl,keys:[key(Q.i)],duration:'w'});
-  if(S&&(S.mode==='rel'||Q.t==='rel')){try{n0.addModifier(new V.Annotation(U(L[Q.i0%7])).setVerticalJustification(V.Annotation.VerticalJustify.BOTTOM),0)}catch(e){}}
-  V.Formatter.FormatAndDraw(ctx,st,[n0,n1]);return}
- V.Formatter.FormatAndDraw(ctx,st,[new V.StaveNote({clef:cl,keys:[key(Q.i)],duration:'w'})])}
+ el.innerHTML='<div></div>';const bw=el.clientWidth,H=150,INK='#1D1230';el.firstChild.style.height='var(--ph)';const bh=el.firstChild.clientHeight||270,W=bw?Math.max(190,Math.min(400,Math.round(H*bw/bh))):200;
+ const r=new V.Renderer(el.firstChild,V.Renderer.Backends.SVG);r.resize(W,H);const ctx=r.getContext();ctx.setFillStyle(INK);ctx.setStrokeStyle(INK);
+ const sv=el.querySelector('svg');sv.setAttribute('viewBox','0 0 '+W+' '+H);el.firstChild.style.width='100%';el.firstChild.style.height='var(--ph)';sv.style.width='100%';sv.style.height='100%';
+ const cl=Q.c==='t'?'treble':'bass',m=Math.max(12,W*.06),st=new V.Stave(m,17,W-2*m).addClef(cl).setBegBarType(V.Barline.type.NONE).setEndBarType(V.Barline.type.NONE);st.setStyle({strokeStyle:INK,fillStyle:INK,lineWidth:1});st.setContext(ctx).draw();
+ const put=(keys,fx,label)=>{const n=new V.StaveNote({clef:cl,keys,duration:'w'});n.setStyle({fillStyle:INK,strokeStyle:INK});try{n.setLedgerLineStyle({strokeStyle:INK,lineWidth:1.2})}catch(e){}
+  if(label)try{const a=new V.Annotation(label).setVerticalJustification(V.Annotation.VerticalJustify.BOTTOM);a.setFont('HG, sans-serif',11,'600');n.addModifier(a,0)}catch(e){}
+  n.setStave(st);const mc=new V.ModifierContext();n.addToModifierContext(mc);const tc=new V.TickContext();tc.addTickable(n).preFormat();tc.setX(0);n.setContext(ctx);tc.setX(W*fx-(n.getAbsoluteX()+n.getGlyphWidth()/2));n.draw()};
+ if(Q.ch){if(!Q.hid)put(chKeys(Q.i,Q.inv||0),.56);return}
+ if(Q.i0!=null){const rel=S&&(S.mode==='rel'||Q.t==='rel');put([key(Q.i0)],.47,rel?U(L[Q.i0%7]):'');put([key(Q.i)],.71,rel?'?':'');return}
+ put([key(Q.i)],.56)}
 
 // ---- session
 const IVTXT={get 2(){return tr('iv.2')},get 3(){return tr('iv.3')},get 4(){return tr('iv.4')},get 5(){return tr('iv.5')}};
-function setPad(mode){$('letters').classList.toggle('ch',mode==='ch');if(mode==='ch'){$('kbHint').textContent=tr('play.kbCh')+' · M: '+tr('set.sound').toLowerCase();$('letters').style.gridTemplateColumns='';$('letters').innerHTML=['C','F','G','Dm','Em','Am'].map((n,k)=>`<button data-l="${n}" class="${k<3?'wm':'cl'}">${n}</button>`).join('');return}$('kbHint').textContent=tr('play.kbHint',{keys:mode==='iv'?'2 3 4 5':'C D E F G A B'})+' · M: '+tr('set.sound').toLowerCase();$('letters').style.gridTemplateColumns=mode==='iv'?'repeat(4,minmax(0,1fr))':'';$('letters').innerHTML=(mode==='iv'?['2','3','4','5']:L.split('')).map(l=>`<button data-l="${l}">${mode==='iv'?'<small style="display:block;font-size:13px">'+tr('iv.btn')+'</small>'+l:U(l)}</button>`).join('')}
+function setPad(mode){const el=$('letters'),ks=mode==='ch'?['C','F','G','Dm','Em','Am']:mode==='iv'?['2','3','4','5']:L.split('');el.classList.toggle('ch',mode==='ch');el.style.gridTemplateColumns=mode==='iv'?'repeat(4,minmax(0,1fr))':'';
+ el.innerHTML=ks.map(l=>`<button data-l="${l}"${mode==='iv'?` aria-label="${tr('iv.btn')} ${l}"`:''}>${mode==='ch'?l:U(l)}</button>`).join('');$('kbHint').textContent=mode==='ch'?tr('pl.kbCh'):tr('pl.kb',{keys:mode==='iv'?'2 3 4 5':'C D E F G A B'})}
 function start(base,drill,mode,fixKeys){resScene(mode);
  const plan=[];if(base){for(let k=0;k<BASE_N;k++)plan.push(1+Math.floor(k/5))}
  const cb=mode==='ch'&&!D.sessions.some(x=>x.mode==='ch');
  S={id:Date.now(),start:Date.now(),base,cb,drill:drill||null,mode:mode||null,plan,n:0,items:[],weak:base?[]:weakSet(D.level),wiv:mode&&mode!=='ch'?weakIv(mode):[],wch:mode==='ch'&&!cb?weakCh():[],h:mode==='ch'?(cb?1:(D.chStep||1)):undefined};if(S.h===2&&mode==='ch')Object.assign(S,{fl:FL0,flRun:0});Q=null;const rush=mode==='rush',mix=MIX(mode);if(mix){Object.assign(S,{pad:undefined,wiv:[],wch:[]});if(rush)Object.assign(S,{lives:3,score:0,pause:0,ps:null,maxT:1,pb0:rushPB()});else S.fix=(fixKeys&&fixKeys.length?fixKeys:openErrs().slice(0,12).map(e=>e.k))}else setPad(mode);
  if(!base&&!drill&&!mode){const pool=new Set(LEVELS[D.level-1].pool.map(([c,i])=>c+i));for(const e of openErrs())if(e.k[0]==='n'&&pool.has(e.k.slice(2))&&!S.weak.includes(e.k.slice(2))&&S.weak.length<6)S.weak.push(e.k.slice(2))}
- for(const id of ['rushTop','rTier'])$(id).hidden=!rush;$('qChip').hidden=!mix;$('pPills').hidden=rush;$('pInfo').hidden=rush;
+ $('rushTop').hidden=!rush;$('play').classList.toggle('rush',rush);
  $('pInfo').textContent=rush?'':mode==='fix'?tr('fix.info',{n:S.fix.length}):mode==='ch'?(cb?tr('play.infoChBase'):tr({2:'play.infoCh2',3:'play.infoCh3'}[S.h]||'play.infoCh')+(S.wch.length?tr('play.extra',{list:S.wch.join(', ')}):'')):mode==='iv'?tr('play.infoIv')+wivTxt():mode==='rel'?tr('play.infoRel')+wivTxt():drill?(tr('play.infoDrill',{notes:drill.slow.map(kName).join(', ')})+(drill.anchors.length?tr('play.infoAnchors',{notes:drill.anchors.map(kName).join(', ')}):'')):base?tr('play.infoBase'):tr('play.infoLevel',{n:D.level,name:LEVELS[D.level-1].name});
  track('session_start',{mode:aMode(S),level:mode==='ch'||mix?null:D.level,...(mode==='fix'?{n_errors:S.fix.length}:{}),...(rush?{rush_pb:S.pb0}:{}),is_baseline:!!(base||cb),...aFirstSrc()});
- show('play');$('fb').textContent='';$('fb').className='fb';pStats();flPill(0);renderRush();tick();pick()}
-function pStats(){if(!S)return;const its=S.items;let r=0;for(let k=its.length-1;k>=0&&its[k].ok;k--)r++;$('pOk').textContent=its.length?tr('play.correct',{n:its.filter(x=>x.ok).length}):'';$('pRun').innerHTML=r>=3?FLAME+tr('play.run',{n:r}):''}
-function tick(){if(!S)return;const cnt=S.base||S.cb,rush=S.mode==='rush',dur=rush?SESSION_MS:S.drill||S.mode?DRILL_MS:SESSION_MS,el=rush?rushEl():Date.now()-S.start,f=cnt?S.n/BASE_N:el/dur;$('pBar').style.width=Math.min(100,f*100)+'%';const left=Math.max(0,Math.ceil((dur-el)/1000)),tt=cnt?S.n+'/'+BASE_N:Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if($('pTime').textContent!==tt)$('pTime').textContent=tt;if(!cnt&&f>=1)return finish(false,rush?'time':undefined);if(S)requestAnimationFrame(tick)}
+ show('play');pStats();renderRush();tick();pick()}
+function pStats(){if(!S)return;const n=S.items.length,a=S.items.filter(x=>x.ok).length;$('pOk').textContent=n?tr('pl.count',{a,b:n-a}):'';$('pInfo').classList.toggle('off',n>0)}
+function tick(){if(!S)return;const cnt=S.base||S.cb,rush=S.mode==='rush',dur=rush?SESSION_MS:S.drill||S.mode?DRILL_MS:SESSION_MS,el=rush?rushEl():Date.now()-S.start,f=cnt?S.n/BASE_N:el/dur;$('rail').style.setProperty('--p',Math.min(100,f*100)+'%');const left=Math.max(0,Math.ceil((dur-el)/1000)),tt=cnt?S.n+'/'+BASE_N:Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if($('pTime').textContent!==tt)$('pTime').textContent=tt;if(!cnt&&f>=1)return finish(false,rush?'time':undefined);if(S)requestAnimationFrame(tick)}
 $('letters').innerHTML=L.split('').map(l=>`<button data-l="${l}">${U(l)}</button>`).join('');
 $('letters').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();if(D.sound&&!syn)audioInit();answer(b.dataset.l,b)}});
 document.addEventListener('keydown',e=>{if(!$('play').classList.contains('on'))return;if(e.key.toLowerCase()==='m'&&!e.metaKey&&!e.ctrlKey){sndToggle('play');return}const k=e.key.toLowerCase(),md=S&&MIX(S.mode)?(Q&&(Q.t==='ch'||Q.t==='iv')?Q.t:null):S&&S.mode;if(md==='ch'){const n=CH_KEY[k];if(n)answer(n,$('letters').querySelector(`[data-l="${n}"]`));return}if(k.length===1&&(md==='iv'?'2345'.includes(k):L.includes(k)))answer(k,$('letters').querySelector(`[data-l="${k}"]`))});
@@ -896,9 +888,9 @@ function stepDiff(a,b){let d=(L.indexOf(a)-L.indexOf(b)+7)%7;return Math.min(d,7
 function answer(l,btn){if(!S||!Q||lock)return;const rt=performance.now()-Q.t0,rush=S.mode==='rush',mix=MIX(S.mode),iv=S.mode==='iv'||Q.t==='iv',ch=S.mode==='ch'||Q.t==='ch',rel=S.mode==='rel'||Q.t==='rel',right=ch?Q.ch:iv?String(Q.d+1):L[Q.i%7],ok=l===right;
  const it={t:Date.now(),s:S.id,c:Q.c,i:Q.i,lv:Q.lv,a:l,ok,rt:Math.round(rt),base:S.base};if(S.drill)it.drill=1;if(mix){it.mode=S.mode;it.q=Q.t;delete it.lv;if(ch)it.ch=Q.ch;else if(Q.i0!=null){it.i0=Q.i0;it.iv=Q.d+1;it.up=Q.i>Q.i0}}else if(ch){it.mode='ch';it.ch=Q.ch;it.h=S.h||1;it.inv=Q.inv||0;delete it.lv;if(S.cb)it.cb=1;if(Q.fl)it.fl=Q.fl}else if(S.mode){it.mode=S.mode;it.i0=Q.i0;it.iv=Q.d+1;it.up=Q.i>Q.i0}
  if(!ok&&!iv&&!ch){const d=stepDiff(l,right);it.err=d===1?'lech1':d===2?'lech2':'khac'}else if(ok&&!S.mode&&rt>3000)it.slow=true;
- if(isFl()&&Q.fl){const o=S.fl;if(ok){if(++S.flRun>=2){S.fl=Math.max(FL_MIN,Math.round(S.fl*.85));S.flRun=0}}else{S.fl=Math.min(FL_MAX,Math.round(S.fl*1.2));S.flRun=0}flPill(S.fl-o)}
+ if(isFl()&&Q.fl){if(ok){if(++S.flRun>=2){S.fl=Math.max(FL_MIN,Math.round(S.fl*.85));S.flRun=0}}else{S.fl=Math.min(FL_MAX,Math.round(S.fl*1.2));S.flRun=0}}
  S.items.push(it);D.items.push(it);if(D.items.length>5000)D.items=D.items.slice(-5000);save();
- lock=true;if(ok&&btn)btn.classList.add('ok');let wait=160;
+ lock=true;{const kb=v=>$('letters').querySelector(`[data-l="${v}"]`),r=kb(right),w=ok?null:kb(l);if(r)r.classList.add('ok');if(w)w.classList.add('bad')}let wait=160;
  if(!ok){wait=400;if(rush){S.lives--;S.ps=Date.now()}}else if(rush){S.score++;S.maxT=Math.max(S.maxT,rushTier())}pStats();renderRush();renderTrack();
  setTimeout(()=>{for(const b of $('letters').children)b.classList.remove('ok','bad');lock=false;if(!S)return;S.n++;if(rush){if(S.ps){S.pause+=Date.now()-S.ps;S.ps=null}if(S.lives<=0)return finish(false,'lives')}if((S.base||S.cb)&&S.n>=BASE_N)return finish();pick()},wait)}
 $('stop').onclick=()=>finish(true);
@@ -959,11 +951,12 @@ function renderErrs(){const all=errModel(),op=all.filter(e=>e.open).sort((a,b)=>
  $('eFix').disabled=!op.length;$('eFix').innerHTML=REDO_SVG+'<span>'+tr('fix.btn',{n:Math.min(op.length,12)})+'</span>';$('eFixSub').textContent=tr('fix.sub')}
 const REDO_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
 // ---- answer track under the staff: one dot per answered question (green tick / red cross) + the current one; scrolls sideways
-const TCHK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',TX='<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
-function renderTrack(){const el=$('track');if(!el||!S)return;const it=S.items,from=Math.max(0,it.length-80);let h='';
- for(let k=from;k<it.length;k++){const x=it[k];h+=`<span role="listitem" class="${x.ok?'ok':'bad'}${!x.ok&&k===it.length-1&&lock?' new':''}" aria-label="${tr(x.ok?'tr.ok':'tr.bad',{n:k+1})}">${x.ok?TCHK:TX}</span>`}
- if(Q&&!lock)h+=`<span role="listitem" class="cur">${it.length+1}</span>`;
- el.innerHTML=h;el.scrollLeft=el.scrollWidth;el.classList.toggle('start',el.scrollLeft<2)}
+// answers so far as a small constellation: right answers are linked stars, a wrong one is a dashed ring that breaks the line
+const TY=[14,9,12,18,11,7,13,8,12,6,10],star=(x,y,r)=>{const k=r*.13,f=v=>+v.toFixed(2);return`<path d="M${f(x)} ${f(y-r)}Q${f(x+k)} ${f(y-k)} ${f(x+r)} ${f(y)}Q${f(x+k)} ${f(y+k)} ${f(x)} ${f(y+r)}Q${f(x-k)} ${f(y+k)} ${f(x-r)} ${f(y)}Q${f(x-k)} ${f(y-k)} ${f(x)} ${f(y-r)}Z" fill="currentColor" stroke="none"/>`};
+function renderTrack(){const el=$('track');if(!el||!S)return;const from=Math.max(0,S.items.length-80),it=S.items.slice(from),n=it.length,X=k=>9+k*19,Y=k=>TY[(from+k)%TY.length];let h='';
+ for(let k=0;k<n-1;k++)if(it[k].ok&&it[k+1].ok)h+=`<path d="M${X(k)} ${Y(k)}L${X(k+1)} ${Y(k+1)}" opacity=".55"/>`;
+ for(let k=0;k<n;k++)h+=it[k].ok?star(X(k),Y(k),6):`<circle class="r${k===n-1&&lock?' new':''}" cx="${X(k)}" cy="${Y(k)}" r="5.6"/>`;
+ const w=Math.max(18,X(n-1)+9);el.innerHTML=n?`<svg class="tr-svg" width="${w}" height="28" viewBox="0 -1 ${w} 28">${h}</svg>`:'';el.scrollLeft=el.scrollWidth;el.classList.toggle('start',el.scrollLeft<2)}
 $('track').addEventListener('scroll',e=>e.target.classList.toggle('start',e.target.scrollLeft<2),{passive:true});
 
 // ---- end-of-session mistake review: main thinking slip + each missed question with the right answer (green) and the pick (red)
