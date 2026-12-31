@@ -143,8 +143,16 @@ body{background:var(--ground)}
 #home .rushb .tx{flex:1;display:flex;flex-direction:column;gap:2px}#home .rushb .tx b{font:600 16px/1.15 var(--sans)}#home .rushb .pb{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
 #home .sec{padding:20px 0 10px}
 #home .mrow{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 0;border-top:1px solid var(--line);text-align:left}#home .mrow b{flex:1 0 auto;max-width:62%;font:600 16px/1.2 var(--sans)}#home .mrow .cap{flex:0 1 auto;margin-left:auto;text-align:right}
-#home #steps p{margin:0 0 14px;font-size:16px}#home .st{display:flex;align-items:center;gap:12px;min-height:62px;border-top:1px solid var(--line)}#home .st>span{display:flex;flex-direction:column;gap:2px}#home .st b{font:600 16px/1.2 var(--sans)}
-#home.first{--sh:clamp(360px,111.8vw,480px)}#home.first .head{padding-top:12px}#home.first .hmain{flex:1}#home.first #go{margin-top:auto}#home.first #steps{padding-bottom:20px}
+/* first run: the first question is on the home screen, a tap on a letter starts the baseline */
+#home.first{--sh:clamp(214px,37dvh,340px);padding-bottom:max(16px,env(safe-area-inset-bottom))}#home.first .head{padding-top:12px;min-height:calc(var(--sh) - 50px - var(--st))}#home.first .hmain{flex:1}#home.first #go{display:none}#home.first .scene img{object-position:42% 100%}
+#hq{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px}#hq p{margin:0}#hq .lead{font-size:16px;line-height:1.4}#hq .q{font:600 16px/1.3 var(--sans);text-align:center;margin-bottom:-4px}#hq .cap{text-align:center}
+#hq .paper{--ph:clamp(138px,25dvh,230px);background:var(--staff);border:1px solid var(--line);border-radius:20px;color:var(--staff-note)}#hq .paper svg{display:block}
+#hq .letters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:0 -4px}#hq .letters button{box-sizing:border-box;height:clamp(58px,10dvh,84px);display:flex;align-items:center;justify-content:center;border:1px solid var(--outline);border-radius:16px;background:var(--surface);color:var(--ink);font:600 25px/1 var(--sans);touch-action:manipulation}#hq .letters button:active{opacity:1;background:var(--track)}
+@media(min-height:760px) and (max-width:599px){#home.first .scene img{object-position:58% 100%}}
+@media(max-height:600px){#home.first{--sh:178px}#home.first .head{font-size:34px}#hq{gap:8px}#hq .paper{--ph:118px}}
+@media(max-height:500px){#hq .lead{display:none}#hq .paper{--ph:88px}}
+@media(min-width:600px){#hq{justify-content:flex-start;gap:16px}#home.first .hmain{flex:none}}
+@media(min-width:600px) and (max-height:760px){#hq{gap:12px}}
 #home .txt2{text-align:center;margin-top:4px}
 .ikeep{display:flex;flex-direction:column;align-items:flex-start;background:var(--surface);border:1px solid var(--outline);border-radius:20px;padding:16px;gap:6px}#instWel{margin-bottom:20px}.ikeep b{font:600 17px/1.25 var(--sans)}.ikeep p{font:500 14px/1.4 var(--sans);color:var(--ink-muted)}.nx .ikeep button{height:48px;margin-top:8px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);padding:0 20px;width:100%;text-align:center}
 .ibody{display:flex;flex-direction:column;gap:20px}.ibody .btn{display:flex;align-items:center;justify-content:center;gap:10px}.ibody .btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -158,11 +166,11 @@ body{background:var(--ground)}
 .dlg .dh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -10px 12px 0}
 .nx .srow{display:flex;align-items:center;width:100%;text-align:left;min-height:58px;gap:12px;border-top:1px solid var(--line);font:600 16px/1.2 var(--sans)}.srow svg{flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;width:24px;height:24px;stroke-width:1.7;color:var(--accent)}.srow span{flex:1}#snd[aria-pressed=false] .on,#snd[aria-pressed=true] .off{display:none}.srow b{font-weight:500;color:var(--ink-muted)}
 .tn{display:none}@media(prefers-color-scheme:dark){.tn{display:inline}.td{display:none}}
-@media(min-width:600px){#home,#home.first{--sh:clamp(480px,42.1875vw,640px)}#home .head{font-size:48px}#home .scene img{object-position:85% 100%}.dlg{margin:auto;border-radius:28px}}
+@media(min-width:600px){#home{--sh:clamp(480px,42.1875vw,640px)}#home .head{font-size:48px}#home .scene img{object-position:85% 100%}.dlg{margin:auto;border-radius:28px}}
 @media(max-width:899px){#home .brand:not(.alone){display:none}}
 @media(min-width:900px){
- #home .ht{--st:24px}#home .stk{margin-right:12px}#home .head,#home.first .head{--st:24px;font-size:84px;padding-top:36px;min-height:calc(var(--sh) - 168px - 68px)}
- #home .hmain{width:440px}#home.first .hmain{flex:none}#home.first #go{margin-top:0}#home.first .head{min-height:calc(var(--sh) - 236px)}#home .hrow{color:var(--ink)}
+ #home .ht{--st:24px}#home .stk{margin-right:12px}#home .head{--st:24px;font-size:84px;padding-top:36px;min-height:calc(var(--sh) - 168px - 68px)}
+ #home .hmain{width:440px}#home.first{--sh:clamp(300px,44dvh,420px)}#home.first .head{--st:24px;font-size:72px;padding-top:16px;min-height:calc(var(--sh) - 90px)}#home.first .hmain{flex:none;width:640px}#home.first .scene img{object-position:85% 100%}#hq .q,#hq .cap{text-align:left}#hq .letters{margin:0}#home.first #hLogin{align-self:flex-start;padding-left:0}#home .hrow{color:var(--ink)}
  #home .hmodes{padding-top:24px}#home .mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
  #home .mrow{flex-direction:column;align-items:flex-start;gap:4px;padding:14px 0 0}#home .mrow .si{width:40px;height:40px;margin-bottom:6px}#home .mrow b{flex:none;max-width:none}#home .mrow .cap{margin:0;text-align:left}
 }
@@ -242,11 +250,11 @@ body{background:var(--ground)}
 <div class="hmain" id="hMain">
 <div class="ikeep" id="instWel" hidden><b data-i18n="inst.welT"></b><p data-i18n="inst.welB"></p><button id="instWelIn" class="btn-o" data-i18n="inst.signin"></button></div>
 <div class="hrow" id="goal"><span id="hLevel"></span><span id="gTxt"></span></div>
-<div id="steps" hidden><p data-i18n="hm.intro"></p>
-<div class="st"><svg class="si" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7Q21.69 18.31 33 20Q21.69 21.69 20 33Q18.31 21.69 7 20Q18.31 18.31 20 7Z" fill="currentColor" stroke="none"/><circle cx="32" cy="9" r="1.4" fill="currentColor" stroke="none"/><circle cx="8" cy="31" r="1.1" fill="currentColor" stroke="none"/></svg><span><b data-i18n="hm.s1"></b><small class="cap" data-i18n="hm.s1b"></small></span></div>
-<div class="st"><svg class="si" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 27L27 13" opacity=".7"/><path d="M9 23Q9.91 29.09 16 30Q9.91 30.91 9 37Q8.09 30.91 2 30Q8.09 29.09 9 23Z" fill="currentColor" stroke="none"/><path d="M30 2Q31.04 8.96 38 10Q31.04 11.04 30 18Q28.96 11.04 22 10Q28.96 8.96 30 2Z" fill="currentColor" stroke="none"/></svg><span><b data-i18n="hm.s2"></b><small class="cap" data-i18n="hm.s2b"></small></span></div>
-<div class="st"><svg class="si" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M17 32L23 20L18 8" opacity=".7"/><path d="M16 27Q16.78 32.22 22 33Q16.78 33.78 16 39Q15.22 33.78 10 33Q15.22 32.22 16 27Z" fill="currentColor" stroke="none"/><path d="M23.5 12.5Q24.48 19.02 31.0 20Q24.48 20.98 23.5 27.5Q22.52 20.98 16.0 20Q22.52 19.02 23.5 12.5Z" fill="currentColor" stroke="none"/><path d="M17.5 1Q18.28 6.22 23.5 7Q18.28 7.78 17.5 13Q16.72 7.78 11.5 7Q16.72 6.22 17.5 1Z" fill="currentColor" stroke="none"/></svg><span><b data-i18n="hm.s3"></b><small class="cap" data-i18n="hm.s3b"></small></span></div>
-</div>
+<div id="hq" hidden><p class="lead" data-i18n="hm.lead"></p>
+<p class="q" id="hAsk" data-i18n="hm.q"></p>
+<div class="paper" id="hStaff"></div>
+<div class="letters" id="hLetters" role="group" aria-labelledby="hAsk"></div>
+<p class="cap" data-i18n="hm.guess"></p></div>
 <button class="btn" id="go"><span id="goTxt">Luyện 5 phút</span></button>
 <button class="txt2" id="hLogin" data-i18n="hm.login"></button>
 <button class="rushb" id="rushBtn" hidden><svg class="si" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 18.5Q14.11 25.89 21.5 27Q14.11 28.11 13 35.5Q11.89 28.11 4.5 27Q11.89 25.89 13 18.5Z" fill="currentColor" stroke="none"/><path d="M19 21L35 5"/><path d="M20 27L31 16" opacity=".6"/><path d="M13 20L24 9" opacity=".6"/></svg><span class="tx"><b data-i18n="rush.name">Rush 5 phút</b><small class="cap" data-i18n="rush.sub"></small></span><span class="pb"><small class="cap" data-i18n="rush.pb">Kỷ lục</small><b class="n-s" id="rushPb">–</b></span></button>
@@ -390,7 +398,7 @@ const STR={vi:{
  'home.practise5':'Luyện 5 phút','home.startBase':'Bắt đầu đo mốc',
  
  
- 'hm.first_h':'Con đường<br><em>bắt đầu ở đây.</em>','hm.done_h':'Hôm nay<br><em>đủ sáng rồi.</em>','hm.roadN_h':'Còn {n} phút là<br><em>trăng lên.</em>','hm.roadD_h':'Còn {n} phút là<br><em>mặt trời lên.</em>','hm.boat_h':'Chèo thêm<br><em>{n} phút nữa.</em>','hm.steps_h':'Thêm {n} phút,<br><em>thêm một bậc.</em>','hm.stars_h':'Nhìn lên<br><em>là đọc được.</em>','hm.kite_h':'Gió lên rồi,<br><em>thả nốt thôi.</em>','hm.lamps_h':'Thắp từng nốt,<br><em>sáng cả trời.</em>','hm.fishN_h':'Tối nay câu<br><em>một vì sao.</em>','hm.fishD_h':'Hôm nay câu<br><em>một vì sao.</em>','hm.whale_h':'Nghe kìa,<br><em>trời đang hát.</em>','hm.swing_h':'Hai nốt,<br><em>một nhịp đưa.</em>','hm.light_h':'Một vệt sáng,<br><em>năm dòng kẻ.</em>','hm.train_h':'Còn {n} phút<br><em>là tàu chạy.</em>','hm.piano_h':'Mở nắp đàn,<br><em>sao bay ra.</em>','hm.tree_h':'Mỗi ngày hái<br><em>một nốt chín.</em>','hm.puff_h':'Thổi nhẹ thôi,<br><em>nốt bay rồi.</em>','hm.triadN_h':'Trăng, bóng và ta,<br><em>thành một hợp âm.</em>','hm.triadD_h':'Nắng, bóng và ta,<br><em>thành một hợp âm.</em>','hm.storey_h':'Muốn nhìn xa hơn,<br><em>lên thêm một tầng.</em>','hm.egrets_h':'Tám cánh cò,<br><em>một gam đi lên.</em>','hm.pearls_h':'Từng nốt rơi<br><em>trên mâm ngọc.</em>','hm.bambooN_h':'Đàn một mình,<br><em>có trăng nghe.</em>','hm.bambooD_h':'Đàn một mình,<br><em>có nắng nghe.</em>','hm.falls_h':'Ngân Hà<br><em>đổ xuống phím đàn.</em>','hm.town_h':'Mỗi nốt đúng,<br><em>một ô đèn sáng.</em>','hm.pond_h':'Ao cũ động,<br><em>một nốt vang.</em>','hm.snail_h':'Chậm thôi,<br><em>rồi cũng tới đỉnh.</em>','hm.bell_h':'Trước tiếng chuông,<br><em>một khoảng lặng.</em>','hm.windowN_h':'Trăng còn đây,<br><em>bên cửa sổ.</em>','hm.windowD_h':'Nắng còn đây,<br><em>bên cửa sổ.</em>','hm.petal_h':'Nốt vừa rơi<br><em>lại bay về.</em>','hm.milky_h':'Ngân Hà<br><em>trên năm dòng kẻ.</em>','hm.min':'{n}/5 phút','hm.streak':'Chuỗi {n} ngày','hm.start':'Bắt đầu','hm.login':'Đã có tài khoản? Đăng nhập','hm.intro':'Trước hết, xem bạn đang đọc nốt tới đâu.','hm.s1':'20 câu ngắn','hm.s1b':'Khoảng 2 phút','hm.s2':'Nhìn nốt, bấm chữ C đến B','hm.s2b':'Chưa biết thì cứ đoán','hm.s3':'Nhận cấp hợp với bạn','hm.s3b':'Đổi cấp lúc nào cũng được','hm.ch1':'Bước 1, thế gốc','hm.ch2':'Bước 2, nháy hợp âm','hm.ch3':'Bước 3, thế đảo',
+ 'hm.first_h':'Con đường<br><em>bắt đầu ở đây.</em>','hm.done_h':'Hôm nay<br><em>đủ sáng rồi.</em>','hm.roadN_h':'Còn {n} phút là<br><em>trăng lên.</em>','hm.roadD_h':'Còn {n} phút là<br><em>mặt trời lên.</em>','hm.boat_h':'Chèo thêm<br><em>{n} phút nữa.</em>','hm.steps_h':'Thêm {n} phút,<br><em>thêm một bậc.</em>','hm.stars_h':'Nhìn lên<br><em>là đọc được.</em>','hm.kite_h':'Gió lên rồi,<br><em>thả nốt thôi.</em>','hm.lamps_h':'Thắp từng nốt,<br><em>sáng cả trời.</em>','hm.fishN_h':'Tối nay câu<br><em>một vì sao.</em>','hm.fishD_h':'Hôm nay câu<br><em>một vì sao.</em>','hm.whale_h':'Nghe kìa,<br><em>trời đang hát.</em>','hm.swing_h':'Hai nốt,<br><em>một nhịp đưa.</em>','hm.light_h':'Một vệt sáng,<br><em>năm dòng kẻ.</em>','hm.train_h':'Còn {n} phút<br><em>là tàu chạy.</em>','hm.piano_h':'Mở nắp đàn,<br><em>sao bay ra.</em>','hm.tree_h':'Mỗi ngày hái<br><em>một nốt chín.</em>','hm.puff_h':'Thổi nhẹ thôi,<br><em>nốt bay rồi.</em>','hm.triadN_h':'Trăng, bóng và ta,<br><em>thành một hợp âm.</em>','hm.triadD_h':'Nắng, bóng và ta,<br><em>thành một hợp âm.</em>','hm.storey_h':'Muốn nhìn xa hơn,<br><em>lên thêm một tầng.</em>','hm.egrets_h':'Tám cánh cò,<br><em>một gam đi lên.</em>','hm.pearls_h':'Từng nốt rơi<br><em>trên mâm ngọc.</em>','hm.bambooN_h':'Đàn một mình,<br><em>có trăng nghe.</em>','hm.bambooD_h':'Đàn một mình,<br><em>có nắng nghe.</em>','hm.falls_h':'Ngân Hà<br><em>đổ xuống phím đàn.</em>','hm.town_h':'Mỗi nốt đúng,<br><em>một ô đèn sáng.</em>','hm.pond_h':'Ao cũ động,<br><em>một nốt vang.</em>','hm.snail_h':'Chậm thôi,<br><em>rồi cũng tới đỉnh.</em>','hm.bell_h':'Trước tiếng chuông,<br><em>một khoảng lặng.</em>','hm.windowN_h':'Trăng còn đây,<br><em>bên cửa sổ.</em>','hm.windowD_h':'Nắng còn đây,<br><em>bên cửa sổ.</em>','hm.petal_h':'Nốt vừa rơi<br><em>lại bay về.</em>','hm.milky_h':'Ngân Hà<br><em>trên năm dòng kẻ.</em>','hm.min':'{n}/5 phút','hm.streak':'Chuỗi {n} ngày','hm.login':'Đã có tài khoản? Đăng nhập','hm.lead':'Luyện đọc nốt piano, vài phút mỗi ngày.','hm.q':'Nốt này là gì? Bấm một chữ.','hm.guess':'Chưa biết thì cứ đoán.','hm.ch1':'Bước 1, thế gốc','hm.ch2':'Bước 2, nháy hợp âm','hm.ch3':'Bước 3, thế đảo',
   'pl.note':'Nốt này là gì?','pl.ivU':'Từ nốt đầu lên nốt sau là quãng mấy?','pl.ivD':'Từ nốt đầu xuống nốt sau là quãng mấy?','pl.rel':'Nốt đầu là {n}. Nốt sau là gì?','pl.ch':'Đây là hợp âm nào?','pl.lives':'Còn {n} mạng','pl.count':'{a} đúng, {b} sai','pl.kb':'Gõ phím {keys} để trả lời, M để tắt tiếng','pl.kbCh':'Gõ C F G cho C F G, gõ D E A cho Dm Em Am, M để tắt tiếng',
   'home.shortLbl':'Bài ngắn 3 phút',
  'mode.drill':'Luyện nốt chậm','mode.iv':'Nhận quãng','mode.ivSub':'Quãng 2 đến 5','mode.rel':'Đọc từ nốt trước','mode.relSub':'Biết nốt đầu, tìm nốt sau',
@@ -472,7 +480,7 @@ en:{
  'home.practise5':'Practice 5 min','home.startBase':'Start placement test',
  
  
- 'hm.first_h':'The road<br><em>starts here.</em>','hm.done_h':'Today is<br><em>bright enough.</em>','hm.roadN_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to moonrise.</em>','hm.roadD_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to sunrise.</em>','hm.boat_h':p=>p.n+(p.n==1?' more minute,':' more minutes,')+'<br><em>keep rowing.</em>','hm.steps_h':p=>p.n+(p.n==1?' more minute':' more minutes')+',<br><em>one step higher.</em>','hm.stars_h':'Look up<br><em>and read.</em>','hm.kite_h':'The wind is up,<br><em>let notes fly.</em>','hm.lamps_h':'Light each note,<br><em>light the sky.</em>','hm.fishN_h':'Tonight, fish<br><em>for a star.</em>','hm.fishD_h':'Today, fish<br><em>for a star.</em>','hm.whale_h':'Listen,<br><em>the sky is singing.</em>','hm.swing_h':'Two notes,<br><em>one long swing.</em>','hm.light_h':'One light,<br><em>five lines.</em>','hm.train_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to departure.</em>','hm.piano_h':'Lift the lid,<br><em>let the stars out.</em>','hm.tree_h':'Pick one<br><em>ripe note a day.</em>','hm.puff_h':'One soft breath,<br><em>notes take flight.</em>','hm.triadN_h':'Moon, shadow, me:<br><em>one chord.</em>','hm.triadD_h':'Sun, shadow, me:<br><em>one chord.</em>','hm.storey_h':'To see farther,<br><em>climb one floor.</em>','hm.egrets_h':'Eight egrets,<br><em>one rising scale.</em>','hm.pearls_h':'Every note,<br><em>a pearl on jade.</em>','hm.bambooN_h':'Playing alone,<br><em>the moon listens.</em>','hm.bambooD_h':'Playing alone,<br><em>the sun listens.</em>','hm.falls_h':'The Milky Way<br><em>falls onto the keys.</em>','hm.town_h':'Every right note<br><em>lights a window.</em>','hm.pond_h':'Old pond,<br><em>one new note.</em>','hm.snail_h':'Slowly, slowly,<br><em>up the mountain.</em>','hm.bell_h':'Before the bell,<br><em>a quiet rest.</em>','hm.windowN_h':'The moon stayed,<br><em>here at the window.</em>','hm.windowD_h':'The sun stayed,<br><em>here at the window.</em>','hm.petal_h':'A fallen note<br><em>flies back again.</em>','hm.milky_h':'The Milky Way,<br><em>on five lines.</em>','hm.min':'{n}/5 min','hm.streak':'{n}-day streak','hm.start':'Start','hm.login':'Have an account? Sign in','hm.intro':'First, let’s see how well you read notes.','hm.s1':'20 quick questions','hm.s1b':'About 2 minutes','hm.s2':'See a note, tap its letter','hm.s2b':'Not sure? Just guess','hm.s3':'Get a level that fits you','hm.s3b':'Change it anytime','hm.ch1':'Step 1, root position','hm.ch2':'Step 2, chord flash','hm.ch3':'Step 3, inversions',
+ 'hm.first_h':'The road<br><em>starts here.</em>','hm.done_h':'Today is<br><em>bright enough.</em>','hm.roadN_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to moonrise.</em>','hm.roadD_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to sunrise.</em>','hm.boat_h':p=>p.n+(p.n==1?' more minute,':' more minutes,')+'<br><em>keep rowing.</em>','hm.steps_h':p=>p.n+(p.n==1?' more minute':' more minutes')+',<br><em>one step higher.</em>','hm.stars_h':'Look up<br><em>and read.</em>','hm.kite_h':'The wind is up,<br><em>let notes fly.</em>','hm.lamps_h':'Light each note,<br><em>light the sky.</em>','hm.fishN_h':'Tonight, fish<br><em>for a star.</em>','hm.fishD_h':'Today, fish<br><em>for a star.</em>','hm.whale_h':'Listen,<br><em>the sky is singing.</em>','hm.swing_h':'Two notes,<br><em>one long swing.</em>','hm.light_h':'One light,<br><em>five lines.</em>','hm.train_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to departure.</em>','hm.piano_h':'Lift the lid,<br><em>let the stars out.</em>','hm.tree_h':'Pick one<br><em>ripe note a day.</em>','hm.puff_h':'One soft breath,<br><em>notes take flight.</em>','hm.triadN_h':'Moon, shadow, me:<br><em>one chord.</em>','hm.triadD_h':'Sun, shadow, me:<br><em>one chord.</em>','hm.storey_h':'To see farther,<br><em>climb one floor.</em>','hm.egrets_h':'Eight egrets,<br><em>one rising scale.</em>','hm.pearls_h':'Every note,<br><em>a pearl on jade.</em>','hm.bambooN_h':'Playing alone,<br><em>the moon listens.</em>','hm.bambooD_h':'Playing alone,<br><em>the sun listens.</em>','hm.falls_h':'The Milky Way<br><em>falls onto the keys.</em>','hm.town_h':'Every right note<br><em>lights a window.</em>','hm.pond_h':'Old pond,<br><em>one new note.</em>','hm.snail_h':'Slowly, slowly,<br><em>up the mountain.</em>','hm.bell_h':'Before the bell,<br><em>a quiet rest.</em>','hm.windowN_h':'The moon stayed,<br><em>here at the window.</em>','hm.windowD_h':'The sun stayed,<br><em>here at the window.</em>','hm.petal_h':'A fallen note<br><em>flies back again.</em>','hm.milky_h':'The Milky Way,<br><em>on five lines.</em>','hm.min':'{n}/5 min','hm.streak':'{n}-day streak','hm.login':'Have an account? Sign in','hm.lead':'Learn to read piano notes, a few minutes a day.','hm.q':'Which note is this? Tap a letter.','hm.guess':'Not sure? Just guess.','hm.ch1':'Step 1, root position','hm.ch2':'Step 2, chord flash','hm.ch3':'Step 3, inversions',
   'pl.note':'What note is this?','pl.ivU':'What interval is it, going up?','pl.ivD':'What interval is it, going down?','pl.rel':'The first note is {n}. What’s the second?','pl.ch':'Which chord is this?','pl.lives':p=>p.n===1?'1 life left':p.n+' lives left','pl.count':'{a} right, {b} wrong','pl.kb':'Type {keys} to answer, M to mute','pl.kbCh':'Type C F G for C F G, D E A for Dm Em Am, M to mute',
   'home.shortLbl':'3-minute drills',
  'mode.drill':'Slow-note drill','mode.iv':'Name the interval','mode.ivSub':'2nd to 5th','mode.rel':'Read from the last note','mode.relSub':'First note given',
@@ -657,12 +665,24 @@ function todayMin(){const k=dayKey(Date.now());return Math.round(D.sessions.filt
 // a different scene every day of a 27-day cycle, counted in local days
 const HSC=['piano','road','storey','whale','boat','bamboo','pond','steps','triad','swing','stars','egrets','snail','window','pearls','tree','petal','puff','milky','town','kite','train','lamps','falls','bell','fish','light'];
 function dayScene(){const d=new Date();return HSC[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%HSC.length]}
-function renderHome(){const lv=LEVELS[D.level-1],first=!D.sessions.length,k=first?'road':dayScene(),sc=$('hScene');if(sc.dataset.k!==k){sc.dataset.k=k;putScene(sc,'h-'+k,'h-'+k+'-w')}
- $('home').classList.toggle('first',first);for(const i of['modes','goal','rushBtn','toProg'])$(i).hidden=first;$('steps').hidden=!first;$('hLogin').hidden=!first||!!user;
+// first run: question 1 (G4, a landmark note) waits on the home screen
+const HQ={c:'t',i:32,lv:1};let hqAt=0;
+const homeFirst=()=>$('home').classList.contains('on')&&$('home').classList.contains('first');
+function homeQ(){if(!hqAt)hqAt=performance.now();$('hLetters').innerHTML=L.split('').map(l=>`<button data-l="${l}">${U(l)}</button>`).join('');draw($('hStaff'),HQ,96)}
+// time spent with the page hidden doesn't count
+let hqHid=0;document.addEventListener('visibilitychange',()=>{if(!hqAt)return;if(document.visibilityState==='hidden')hqHid=performance.now();else if(hqHid){hqAt+=performance.now()-hqHid;hqHid=0}});
+// reading the page takes time too, so this answer's time is capped and never counts as slow
+function homeAnswer(l){if(!homeFirst()||S)return;const rt=Math.min(3000,performance.now()-hqAt),seen=homeSeen();audioInit();start(true,undefined,undefined,undefined,{...HQ},seen);Q.t0=performance.now()-rt;answer(l,$('letters').querySelector(`[data-l="${l}"]`),700)}
+$('hLetters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)homeAnswer(b.dataset.l)});
+// what the first-run home screen looked like to this visitor, for the anonymous stats
+let hqScr=false;window.addEventListener('scroll',()=>{if(homeFirst()&&window.scrollY>8)hqScr=true},{passive:true});
+function homeSeen(){const b=$('hLetters').getBoundingClientRect();return{home_s:Math.round((performance.now()-hqAt)/1000),scrolled:hqScr,keys_visible:b.top>=0&&b.bottom<=window.innerHeight,vh:window.innerHeight}}
+function renderHome(){const lv=LEVELS[D.level-1],first=!D.sessions.length,k=first?'road':dayScene(),sc=$('hScene'),sk=first?'first':k;if(sc.dataset.k!==sk){sc.dataset.k=sk;putScene(sc,'h-'+k+(first?'-w':''),'h-'+k+'-w')}
+ $('home').classList.toggle('first',first);for(const i of['modes','goal','rushBtn','toProg'])$(i).hidden=first;$('hq').hidden=!first;if(first)homeQ();$('hLogin').hidden=!first||!!user;
  const tm=Math.min(5,todayMin()),n=5-tm;$('gTxt').textContent=tr('hm.min',{n:tm});$('hLevel').textContent=tr('lvl',{n:lv.n})+', '+lv.name.charAt(0).toLowerCase()+lv.name.slice(1);
  const two=x=>`<span class="tn">${tr(x+'N_h',{n})}</span><span class="td">${tr(x+'D_h',{n})}</span>`;
  $('hTitle').innerHTML=first?tr('hm.first_h'):!n?tr('hm.done_h'):['road','fish','window','triad','bamboo'].includes(k)?two('hm.'+k):tr('hm.'+k+'_h',{n});
- $('goTxt').textContent=tr(first?'hm.start':'home.practise5');{const pb=rushPB();$('rushPb').textContent=pb==null?'–':pb}
+ $('goTxt').textContent=tr('home.practise5');{const pb=rushPB();$('rushPb').textContent=pb==null?'–':pb}
  const ds=first?null:drillSet(),db=$('drill');db.style.display=ds?'':'none';if(ds)$('drillTxt').textContent=ds.slow.map(kName).join(', ');
  $('chTxt').textContent=D.sessions.some(x=>x.mode==='ch')?tr('hm.ch'+(D.chStep||1)):tr('home.chFirst');
  instHome();const s=streak();$('streak').textContent=s?tr('hm.streak',{n:s}):'';$('hBrand').classList.toggle('alone',!s)}
@@ -757,51 +777,52 @@ function pick(){
  if(S.mode==='ch'){Q={...pickChord(),lv:null,t0:0};showQ();return}
  if(S.mode){const pr=pickPair();Q={...pr,lv:D.level,t0:0};showQ();return}
  let c,i,lv;
- if(S.base){lv=S.plan[S.n];const p=LEVELS[lv-1].pool;do{[c,i]=p[Math.floor(Math.random()*p.length)]}while(Q&&Q.c===c&&Q.i===i&&p.length>1)}
+ if(S.first){({c,i,lv}=S.first);S.first=null}
+ else if(S.base){lv=S.plan[S.n];const p=LEVELS[lv-1].pool;do{[c,i]=p[Math.floor(Math.random()*p.length)]}while(Q&&Q.c===c&&Q.i===i&&p.length>1)}
  else if(S.drill){lv=D.level;const dr=S.drill;for(let t=0;t<20;t++){const arr=(dr.anchors.length&&Math.random()<.25)?dr.anchors:dr.slow;const k=arr[Math.floor(Math.random()*arr.length)];c=k[0];i=+k.slice(1);if(!(Q&&Q.c===c&&Q.i===i))break}}
  else{lv=D.level;const p=LEVELS[lv-1].pool;
   for(let t=0;t<20;t++){if(S.weak.length&&Math.random()<.25){const k=S.weak[Math.floor(Math.random()*S.weak.length)];c=k[0];i=+k.slice(1)}else[c,i]=p[Math.floor(Math.random()*p.length)];if(!(Q&&Q.c===c&&Q.i===i))break}}
  Q={c,i,lv,t0:0,tries:0};showQ()}
 
 // one staff per question; its width follows the paper so the notes stay large on a phone and the lines run long on a Mac
-function draw(){const V=window.VexFlow,el=$('staff');if(!V){el.textContent=tr('loading');return}
- el.innerHTML='<div></div>';const bw=el.clientWidth,H=150,INK='#1D1230';el.firstChild.style.height='var(--ph)';const bh=el.firstChild.clientHeight||270,W=bw?Math.max(190,Math.min(400,Math.round(H*bw/bh))):200;
- const r=new V.Renderer(el.firstChild,V.Renderer.Backends.SVG);r.resize(W,H);const ctx=r.getContext();ctx.setFillStyle(INK);ctx.setStrokeStyle(INK);
- const sv=el.querySelector('svg');sv.setAttribute('viewBox','0 0 '+W+' '+H);el.firstChild.style.width='100%';el.firstChild.style.height='var(--ph)';sv.style.width='100%';sv.style.height='100%';
- const cl=Q.c==='t'?'treble':'bass',m=Math.max(12,W*.06),st=new V.Stave(m,17,W-2*m).addClef(cl).setBegBarType(V.Barline.type.NONE).setEndBarType(V.Barline.type.NONE);st.setStyle({strokeStyle:INK,fillStyle:INK,lineWidth:1});st.setContext(ctx).draw();
+function draw(el=$('staff'),q=Q,H=150){const V=window.VexFlow;if(!V){el.textContent=tr('loading');return}
+ el.innerHTML='<div></div>';const bw=el.clientWidth,INK='#1D1230';el.firstChild.style.height='var(--ph)';const bh=el.firstChild.clientHeight||270,W=bw?Math.max(190,Math.min(400,Math.round(H*bw/bh))):200;
+ const r=new V.Renderer(el.firstChild,V.Renderer.Backends.SVG);r.resize(W,150);const ctx=r.getContext();ctx.setFillStyle(INK);ctx.setStrokeStyle(INK);
+ const sv=el.querySelector('svg');sv.setAttribute('viewBox','0 '+(150-H)/2+' '+W+' '+H);el.firstChild.style.width='100%';el.firstChild.style.height='var(--ph)';sv.style.width='100%';sv.style.height='100%';
+ const cl=q.c==='t'?'treble':'bass',m=Math.max(12,W*.06),st=new V.Stave(m,17,W-2*m).addClef(cl).setBegBarType(V.Barline.type.NONE).setEndBarType(V.Barline.type.NONE);st.setStyle({strokeStyle:INK,fillStyle:INK,lineWidth:1});st.setContext(ctx).draw();
  const put=(keys,fx,label)=>{const n=new V.StaveNote({clef:cl,keys,duration:'w'});n.setStyle({fillStyle:INK,strokeStyle:INK});try{n.setLedgerLineStyle({strokeStyle:INK,lineWidth:1.2})}catch(e){}
   if(label)try{const a=new V.Annotation(label).setVerticalJustification(V.Annotation.VerticalJustify.BOTTOM);a.setFont('HG, sans-serif',11,'600');n.addModifier(a,0)}catch(e){}
   n.setStave(st);const mc=new V.ModifierContext();n.addToModifierContext(mc);const tc=new V.TickContext();tc.addTickable(n).preFormat();tc.setX(0);n.setContext(ctx);tc.setX(W*fx-(n.getAbsoluteX()+n.getGlyphWidth()/2));n.draw()};
- if(Q.ch){if(!Q.hid)put(chKeys(Q.i,Q.inv||0),.56);return}
- if(Q.i0!=null){const rel=S&&(S.mode==='rel'||Q.t==='rel');put([key(Q.i0)],.47,rel?U(L[Q.i0%7]):'');put([key(Q.i)],.71,rel?'?':'');return}
- put([key(Q.i)],.56)}
+ if(q.ch){if(!q.hid)put(chKeys(q.i,q.inv||0),.56);return}
+ if(q.i0!=null){const rel=S&&(S.mode==='rel'||q.t==='rel');put([key(q.i0)],.47,rel?U(L[q.i0%7]):'');put([key(q.i)],.71,rel?'?':'');return}
+ put([key(q.i)],.56)}
 
 // ---- session
 const IVTXT={get 2(){return tr('iv.2')},get 3(){return tr('iv.3')},get 4(){return tr('iv.4')},get 5(){return tr('iv.5')}};
 function setPad(mode){const el=$('letters'),ks=mode==='ch'?['C','F','G','Dm','Em','Am']:mode==='iv'?['2','3','4','5']:L.split('');el.classList.toggle('ch',mode==='ch');el.style.gridTemplateColumns=mode==='iv'?'repeat(4,minmax(0,1fr))':'';
  el.innerHTML=ks.map(l=>`<button data-l="${l}"${mode==='iv'?` aria-label="${tr('iv.btn')} ${l}"`:''}>${mode==='ch'?l:U(l)}</button>`).join('');$('kbHint').textContent=mode==='ch'?tr('pl.kbCh'):tr('pl.kb',{keys:mode==='iv'?'2 3 4 5':'C D E F G A B'})}
-function start(base,drill,mode,fixKeys){resScene(mode);
+function start(base,drill,mode,fixKeys,first,seen){resScene(mode);
  const plan=[];if(base){for(let k=0;k<BASE_N;k++)plan.push(1+Math.floor(k/5))}
  const cb=mode==='ch'&&!D.sessions.some(x=>x.mode==='ch');
- S={id:Date.now(),start:Date.now(),base,cb,drill:drill||null,mode:mode||null,plan,n:0,items:[],weak:base?[]:weakSet(D.level),wiv:mode&&mode!=='ch'?weakIv(mode):[],wch:mode==='ch'&&!cb?weakCh():[],h:mode==='ch'?(cb?1:(D.chStep||1)):undefined};if(S.h===2&&mode==='ch')Object.assign(S,{fl:FL0,flRun:0});Q=null;const rush=mode==='rush',mix=MIX(mode);if(mix){Object.assign(S,{pad:undefined,wiv:[],wch:[]});if(rush)Object.assign(S,{lives:3,score:0,pause:0,ps:null,maxT:1,pb0:rushPB()});else S.fix=(fixKeys&&fixKeys.length?fixKeys:openErrs().slice(0,12).map(e=>e.k))}else setPad(mode);
+ S={id:Date.now(),start:Date.now(),base,cb,drill:drill||null,mode:mode||null,plan,n:0,items:[],weak:base?[]:weakSet(D.level),wiv:mode&&mode!=='ch'?weakIv(mode):[],wch:mode==='ch'&&!cb?weakCh():[],h:mode==='ch'?(cb?1:(D.chStep||1)):undefined};if(S.h===2&&mode==='ch')Object.assign(S,{fl:FL0,flRun:0});if(first)S.first=first;Q=null;const rush=mode==='rush',mix=MIX(mode);if(mix){Object.assign(S,{pad:undefined,wiv:[],wch:[]});if(rush)Object.assign(S,{lives:3,score:0,pause:0,ps:null,maxT:1,pb0:rushPB()});else S.fix=(fixKeys&&fixKeys.length?fixKeys:openErrs().slice(0,12).map(e=>e.k))}else setPad(mode);
  if(!base&&!drill&&!mode){const pool=new Set(LEVELS[D.level-1].pool.map(([c,i])=>c+i));for(const e of openErrs())if(e.k[0]==='n'&&pool.has(e.k.slice(2))&&!S.weak.includes(e.k.slice(2))&&S.weak.length<6)S.weak.push(e.k.slice(2))}
  $('rushTop').hidden=!rush;$('play').classList.toggle('rush',rush);
  $('pInfo').textContent=rush?'':mode==='fix'?tr('fix.info',{n:S.fix.length}):mode==='ch'?(cb?tr('play.infoChBase'):tr({2:'play.infoCh2',3:'play.infoCh3'}[S.h]||'play.infoCh')+(S.wch.length?tr('play.extra',{list:S.wch.join(', ')}):'')):mode==='iv'?tr('play.infoIv')+wivTxt():mode==='rel'?tr('play.infoRel')+wivTxt():drill?(tr('play.infoDrill',{notes:drill.slow.map(kName).join(', ')})+(drill.anchors.length?tr('play.infoAnchors',{notes:drill.anchors.map(kName).join(', ')}):'')):base?tr('play.infoBase'):tr('play.infoLevel',{n:D.level,name:LEVELS[D.level-1].name});
- track('session_start',{mode:aMode(S),level:mode==='ch'||mix?null:D.level,...(mode==='fix'?{n_errors:S.fix.length}:{}),...(rush?{rush_pb:S.pb0}:{}),is_baseline:!!(base||cb),...aFirstSrc()});
+ track('session_start',{mode:aMode(S),level:mode==='ch'||mix?null:D.level,...(mode==='fix'?{n_errors:S.fix.length}:{}),...(rush?{rush_pb:S.pb0}:{}),is_baseline:!!(base||cb),...(seen||{}),...aFirstSrc()});
  show('play');pStats();renderRush();tick();pick()}
 function pStats(){if(!S)return;const n=S.items.length,a=S.items.filter(x=>x.ok).length;$('pOk').textContent=n?tr('pl.count',{a,b:n-a}):'';$('pInfo').classList.toggle('off',n>0)}
 function tick(){if(!S)return;const cnt=S.base||S.cb,rush=S.mode==='rush',dur=rush?SESSION_MS:S.drill||S.mode?DRILL_MS:SESSION_MS,el=rush?rushEl():Date.now()-S.start,f=cnt?S.n/BASE_N:el/dur;$('rail').style.setProperty('--p',Math.min(100,f*100)+'%');const left=Math.max(0,Math.ceil((dur-el)/1000)),tt=cnt?S.n+'/'+BASE_N:Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if($('pTime').textContent!==tt)$('pTime').textContent=tt;if(!cnt&&f>=1)return finish(false,rush?'time':undefined);if(S)requestAnimationFrame(tick)}
 $('letters').innerHTML=L.split('').map(l=>`<button data-l="${l}">${U(l)}</button>`).join('');
 $('letters').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();if(D.sound&&!syn)audioInit();answer(b.dataset.l,b)}});
-document.addEventListener('keydown',e=>{if(!$('play').classList.contains('on'))return;if(e.key.toLowerCase()==='m'&&!e.metaKey&&!e.ctrlKey){sndToggle('play');return}const k=e.key.toLowerCase(),md=S&&MIX(S.mode)?(Q&&(Q.t==='ch'||Q.t==='iv')?Q.t:null):S&&S.mode;if(md==='ch'){const n=CH_KEY[k];if(n)answer(n,$('letters').querySelector(`[data-l="${n}"]`));return}if(k.length===1&&(md==='iv'?'2345'.includes(k):L.includes(k)))answer(k,$('letters').querySelector(`[data-l="${k}"]`))});
+document.addEventListener('keydown',e=>{if(homeFirst()&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!document.querySelector('dialog[open]')){const l=e.key.toLowerCase();if(l.length===1&&L.includes(l)){e.preventDefault();homeAnswer(l)}return}if(!$('play').classList.contains('on'))return;if(e.key.toLowerCase()==='m'&&!e.metaKey&&!e.ctrlKey){sndToggle('play');return}const k=e.key.toLowerCase(),md=S&&MIX(S.mode)?(Q&&(Q.t==='ch'||Q.t==='iv')?Q.t:null):S&&S.mode;if(md==='ch'){const n=CH_KEY[k];if(n)answer(n,$('letters').querySelector(`[data-l="${n}"]`));return}if(k.length===1&&(md==='iv'?'2345'.includes(k):L.includes(k)))answer(k,$('letters').querySelector(`[data-l="${k}"]`))});
 function stepDiff(a,b){let d=(L.indexOf(a)-L.indexOf(b)+7)%7;return Math.min(d,7-d)}
-function answer(l,btn){if(!S||!Q||lock)return;const rt=performance.now()-Q.t0,rush=S.mode==='rush',mix=MIX(S.mode),iv=S.mode==='iv'||Q.t==='iv',ch=S.mode==='ch'||Q.t==='ch',rel=S.mode==='rel'||Q.t==='rel',right=ch?Q.ch:iv?String(Q.d+1):L[Q.i%7],ok=l===right;
+function answer(l,btn,hold){if(!S||!Q||lock)return;const rt=performance.now()-Q.t0,rush=S.mode==='rush',mix=MIX(S.mode),iv=S.mode==='iv'||Q.t==='iv',ch=S.mode==='ch'||Q.t==='ch',rel=S.mode==='rel'||Q.t==='rel',right=ch?Q.ch:iv?String(Q.d+1):L[Q.i%7],ok=l===right;
  const it={t:Date.now(),s:S.id,c:Q.c,i:Q.i,lv:Q.lv,a:l,ok,rt:Math.round(rt),base:S.base};if(S.drill)it.drill=1;if(mix){it.mode=S.mode;it.q=Q.t;delete it.lv;if(ch)it.ch=Q.ch;else if(Q.i0!=null){it.i0=Q.i0;it.iv=Q.d+1;it.up=Q.i>Q.i0}}else if(ch){it.mode='ch';it.ch=Q.ch;it.h=S.h||1;it.inv=Q.inv||0;delete it.lv;if(S.cb)it.cb=1;if(Q.fl)it.fl=Q.fl}else if(S.mode){it.mode=S.mode;it.i0=Q.i0;it.iv=Q.d+1;it.up=Q.i>Q.i0}
  if(!ok&&!iv&&!ch){const d=stepDiff(l,right);it.err=d===1?'lech1':d===2?'lech2':'khac'}else if(ok&&!S.mode&&rt>3000)it.slow=true;
  if(isFl()&&Q.fl){if(ok){if(++S.flRun>=2){S.fl=Math.max(FL_MIN,Math.round(S.fl*.85));S.flRun=0}}else{S.fl=Math.min(FL_MAX,Math.round(S.fl*1.2));S.flRun=0}}
  S.items.push(it);D.items.push(it);if(D.items.length>5000)D.items=D.items.slice(-5000);save();
- lock=true;{const kb=v=>$('letters').querySelector(`[data-l="${v}"]`),r=kb(right),w=ok?null:kb(l);if(r)r.classList.add('ok');if(w)w.classList.add('bad')}let wait=160;
- if(!ok){wait=400;if(rush){S.lives--;S.ps=Date.now()}}else if(rush){S.score++;S.maxT=Math.max(S.maxT,rushTier())}pStats();renderRush();renderTrack();
+ lock=true;{const kb=v=>$('letters').querySelector(`[data-l="${v}"]`),r=kb(right),w=ok?null:kb(l);if(r)r.classList.add('ok');if(w)w.classList.add('bad')}let wait=hold||160;
+ if(!ok){wait=hold||400;if(rush){S.lives--;S.ps=Date.now()}}else if(rush){S.score++;S.maxT=Math.max(S.maxT,rushTier())}pStats();renderRush();renderTrack();
  setTimeout(()=>{for(const b of $('letters').children)b.classList.remove('ok','bad');lock=false;if(!S)return;S.n++;if(rush){if(S.ps){S.pause+=Date.now()-S.ps;S.ps=null}if(S.lives<=0)return finish(false,'lives')}if((S.base||S.cb)&&S.n>=BASE_N)return finish();pick()},wait)}
 $('stop').onclick=()=>finish(true);
 
@@ -1158,7 +1179,7 @@ renderAcct();
 
 // ---- analytics (PostHog, anonymous; see README "Số liệu sử dụng")
 // Only behaviour events, never email or account id. Events wait in localStorage when offline.
-const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v29';
+const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v30';
 let aid=null,aFirst=false,aQ=[],aBusy=false,aLast=Date.now(),aOff=false,aErrN=0,aFly=new Set();const AOFF_KEY='docnot.statsOff';
 try{aOff=localStorage.getItem(AOFF_KEY)==='1'}catch(e){}
 try{aid=localStorage.getItem(AID_KEY);aQ=JSON.parse(localStorage.getItem(AQ_KEY))||[]}catch(e){}
@@ -1167,9 +1188,10 @@ if(!aid){aid=uuid();aFirst=!D.sessions.length;try{localStorage.setItem(AID_KEY,a
 const aPlat=()=>{const u=navigator.userAgent;return/iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Mac/.test(u)?'mac':/Win/.test(u)?'windows':'other'};
 const aStandalone=()=>!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
 function aSave(){try{localStorage.setItem(AQ_KEY,JSON.stringify(aQ))}catch(e){}}
-function track(name,props){try{if(aOff)return;
+// hold: only queue it. Used while the page is being hidden, where a fetch may be cut off; aBeacon sends it instead.
+function track(name,props,hold){try{if(aOff)return;
  aQ.push({event:name,uuid:uuid(),timestamp:new Date().toISOString(),properties:{distinct_id:aid,$process_person_profile:false,$lib:'clefinitely',app_version:APP_VER,lang:LANG,platform:aPlat(),standalone:aStandalone(),signed_in:!!user,online:navigator.onLine,...props}});
- if(aQ.length>500)aQ=aQ.slice(-500);aSave();aLast=Date.now();aFlush()}catch(e){}}
+ if(aQ.length>500)aQ=aQ.slice(-500);aSave();aLast=Date.now();if(!hold)aFlush()}catch(e){}}
 async function aFlush(){if(!PH_KEY||aBusy||!aQ.length||!navigator.onLine)return;aBusy=true;const batch=aQ.slice(0,50);aFly=new Set(batch.map(e=>e.uuid));
  try{const r=await fetch(PH_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:PH_KEY,batch})});
   if(r.ok){const ids=new Set(batch.map(e=>e.uuid));aQ=aQ.filter(e=>!ids.has(e.uuid));aSave();aBusy=false;aFly.clear();if(aQ.length)setTimeout(aFlush,500);return}}catch(e){}
@@ -1194,13 +1216,16 @@ $('statsOn').checked=!aOff;$('statsOn').onchange=e=>{aOff=!e.target.checked;try{
 const aClean=m=>String(m||'').replace(/\S+@\S+/g,'[email]').slice(0,100);
 window.addEventListener('error',e=>{if(aErrN++<5)track('app_error',{where:'error',message:aClean(e.message),line:e.lineno||null})});
 window.addEventListener('unhandledrejection',e=>{if(aErrN++<5)track('app_error',{where:'promise',message:aClean(e.reason&&e.reason.message||e.reason)})});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(S&&!S.ab){S.ab=1;track('session_abandon',{mode:aMode(S),n_questions:S.items.length,seconds_in:Math.round((Date.now()-S.start)/1000)})}aBeacon()}else{if(Date.now()-aLast>30*60*1000)track('app_open',{first_open:false,resumed:true});else aFlush()}});
+// a first-time visitor left without answering: how long they stayed and whether the letters were on screen. Once per page load.
+let aLeft=false;function aHomeLeave(){if(aLeft||!homeFirst()||!hqAt)return;aLeft=true;track('home_leave',{...homeSeen(),in_app:iIn()},true)}
+window.addEventListener('pagehide',()=>{aHomeLeave();aBeacon()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(S&&!S.ab){S.ab=1;track('session_abandon',{mode:aMode(S),n_questions:S.items.length,seconds_in:Math.round((Date.now()-S.start)/1000)},true)}aHomeLeave();aBeacon()}else{if(Date.now()-aLast>30*60*1000)track('app_open',{first_open:false,resumed:true});else aFlush()}});
 // Share button: link carries utm_source=share so visits from friends can be counted.
 $('share').onclick=async()=>{const url=location.origin+'/?utm_source=share',text=tr('share.text');let how='none';
  try{if(navigator.share){await navigator.share({title:'Clefinitely',text,url});how='native'}else{await navigator.clipboard.writeText(text+' '+url);how='copy';toast(tr('share.copied'))}}
  catch(e){if(e&&e.name==='AbortError')how='cancel';else{try{await navigator.clipboard.writeText(text+' '+url);how='copy';toast(tr('share.copied'))}catch(x){}}}
  track('share_click',{how})};
-setTimeout(()=>track('app_open',{first_open:aFirst,resumed:false,...aSrc,...aFirstSrc()}),1500);
+setTimeout(()=>track('app_open',{first_open:aFirst,resumed:false,in_app:iIn(),vh:window.innerHeight,...aSrc,...aFirstSrc()}),1500);
 
 // ---- add to home screen: card at three moments (results on a later day, level up, just signed in) + how-to sheet per device
 // The three share one count. A level-up card right after the results card of the same session is the same invitation moving along, so it isn't counted again.
