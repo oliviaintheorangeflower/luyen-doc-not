@@ -17,6 +17,16 @@ Mọi chữ hiển thị nằm trong bảng `STR` ở đầu phần script của
 
 Thẻ hiện ở ba lúc: màn kết quả khi đã từng tập vào một ngày trước đó (nêu nốt chậm nhất hôm nay nếu có nốt chậm rõ, không thì dùng câu chung), màn chính ngay sau khi bấm lên cấp, và màn tài khoản ngay sau khi đăng nhập. Điều kiện chung: đang mở trong trình duyệt, trên điện thoại, đã trả lời từ 20 câu (màn kết quả tính trong phiên vừa rồi), và chưa bị tắt. "Để sau" thì nghỉ 3 phiên, cả ba lúc cộng lại hiện tối đa 3 lần (thẻ lên cấp hiện ngay sau thẻ kết quả của cùng phiên không tính thêm); "Đã hiểu" hoặc đã cài thì thôi hẳn. Trạng thái nằm ở `docnot.inst` (riêng từng máy). Link `/?install=1` mở thẳng hướng dẫn, dùng khi chuyển từ trình duyệt trong Threads sang Safari.
 
+## Nhắc tập mỗi ngày (web push)
+
+Đang chạy thử: chỉ máy nào bật chế độ thử mới thấy (bấm 5 lần liền vào chữ "Cài đặt" ở đầu bảng Cài đặt; bấm 5 lần nữa để tắt).
+
+- **App** (`docnot.rem`, riêng từng máy): thẻ hỏi ở màn kết quả sau phiên từ 20 câu, nghỉ 3 phiên sau "Để sau", hiện tối đa 3 lần, không bao giờ cạnh thẻ mời thêm ra màn hình chính. iPhone chỉ nhận được khi mở app từ màn hình chính.
+- **Gửi**: `supabase/remind.sql` (bảng, luật chọn máy đến giờ, lịch mỗi phút) và `supabase/functions/remind` (Edge Function, tắt Verify JWT). Hôm nào tập rồi thì không gửi, mỗi ngày tối đa một lần, ngày thứ 7 không tập gửi câu tạm nghỉ rồi thôi cho tới khi tập lại.
+- Lưu trên máy chủ: địa chỉ nhận thông báo, giờ nhắc, múi giờ, ngôn ngữ, ngày tập gần nhất, chuỗi ngày, nốt chậm nhất của phiên gần nhất. Không gắn với tài khoản. Tắt nhắc là xóa dòng đó.
+- Function tự tạo cặp khóa ký thông báo ở lần gọi đầu và giữ trong bảng `push_conf`. Đừng xóa bảng này: mất khóa thì mọi máy phải bật nhắc lại.
+- Event: `reminder_card_shown`, `reminder_card_later`, `reminder_permission`, `reminder_on`, `reminder_off`, `reminder_time`, `reminder_open`, `reminder_error`.
+
 ## Số liệu sử dụng (PostHog)
 
 App gửi vài event ẩn danh lên PostHog (máy chủ US, đã bật bỏ IP) để biết người dùng mở app, bắt đầu và luyện xong phiên ra sao. Mọi thứ nằm ở khối `// ---- analytics` gần cuối `index.html`.
