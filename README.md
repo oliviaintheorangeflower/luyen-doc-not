@@ -28,3 +28,7 @@ App gửi vài event ẩn danh lên PostHog (máy chủ US, đã bật bỏ IP) 
 - Nguồn truy cập: `app_open` lúc mở trang có `utm_source` / `utm_medium` / `utm_campaign` (lấy từ link, ví dụ `https://clefinitely.com/?utm_source=zalo`) và `$referring_domain` (chỉ tên miền trang dẫn tới, hoặc `$direct`). Nguồn của lần đầu tiên lưu ở `docnot.src1` và gửi kèm `app_open` và `session_start` dưới tên `first_source` / `first_medium` / `first_campaign`. Sau khi đọc, tham số `utm_*` được xoá khỏi thanh địa chỉ để không bị lưu vào bookmark hay app ngoài màn hình chính.
 - Mời thêm ra màn hình chính: `install_card_shown`, `install_card_click`, `install_card_later`, `install_guide_open` (`variant` = in_app / s27 / s26 / s18 / sOther / android), `install_open_browser`, `install_guide_done`, `install_signin_click`, `install_prompt`, `app_installed`. Mở từ màn hình chính là `app_open` có `standalone = true`.
 - Nút tắt ở màn Tài khoản và sao lưu, lưu ở `docnot.statsOff` (riêng từng máy). Tắt là xoá hàng đợi và ngừng gửi.
+
+## Giữ Supabase không bị tạm dừng
+
+`.github/workflows/supabase-keep-alive.yml` gọi nhẹ vào database 3 lần mỗi ngày, vì gói miễn phí tạm dừng dự án có quá ít truy vấn trong 7 ngày. Lệnh chỉ dùng khóa publishable và không đọc được dữ liệu nào. GitHub tự tắt lịch chạy nếu repo không có hoạt động trong 60 ngày; bật lại ở tab Actions.
