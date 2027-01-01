@@ -233,6 +233,28 @@ body{background:var(--ground)}
 #play .letters button.bad{border:2px dashed var(--wrong);color:var(--wrong);background:var(--surface)}
 #play .rh{display:flex;justify-content:space-between;align-items:center;margin-top:12px}#play .rh>span{display:flex;flex-direction:column;gap:4px}#play .rh .n-l{font-size:64px;font-weight:400}#play .rh .rl{align-items:flex-end;gap:10px}#hearts svg{display:block;fill:none;stroke:currentColor;color:var(--accent)}
 #play .rt{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font:600 14px/1.2 var(--sans)}
+/* placement test: short phrases of real tunes on one staff */
+#mTop,#mPaper,#mTrk,#mFoot{display:none}#play.mel #mTop{display:flex}#play.mel #mPaper,#play.mel #mTrk{display:block}
+#play.mel>.gap:not(.g2),#play.mel #ask,#play.mel #staff,#play.mel #track{display:none}
+#play.mel .gap.g2{flex:1 0 0px}#play.mel .ptr{min-height:40px}#play.mel #pInfo{min-height:32px}
+#mTop{position:relative;flex:.8 0 0px;min-height:76px;flex-direction:column;justify-content:flex-end}#mTop .ask2{margin:16px 0 14px;text-align:center;font:600 14px/1.3 var(--sans);color:var(--ink-muted);letter-spacing:0}
+#mRev{position:absolute;left:0;right:0;bottom:0;padding-bottom:16px}#mRev .head{font-size:clamp(34px,10.6vw,46px);text-wrap:balance}#mRev p{margin:6px 0 0;font:500 15px/1.4 var(--sans);color:var(--ink-muted)}
+#play #mPaper{position:relative;cursor:default;background:none;border:0}#mPaper::before{content:"";position:absolute;inset:0;box-sizing:border-box;background:var(--staff);border:1px solid var(--line);border-radius:20px}
+.mbox{height:var(--ph);position:relative}#play .mbox svg,#hq .mbox svg{position:relative;display:block;width:auto;height:100%}
+.mcur{position:absolute;width:27px;margin-left:-13.5px;border-radius:14px;background:#FFD97699}#mCur{top:16%;bottom:19%;transition:left .3s cubic-bezier(.4,0,.2,1)}
+#mBox .done{opacity:.38}#mBox .nm{position:absolute;bottom:9px;transform:translateX(-50%);width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:600 15px/1 var(--sans);color:var(--staff-note)}#mBox .nm.x{border:2px dashed #A8322A;color:#A8322A}
+#mTrk{flex:1;color:var(--correct)}#mTrk svg{overflow:visible}
+#mFoot{min-height:clamp(68px,10dvh,84px);align-items:flex-end;gap:12px}#mFoot .btn{flex:1}
+#play.mel.isrev #mFoot{display:flex}#play.isrev #letters,#play.isrev .ask2,#play:not(.isrev) #mRev{display:none}
+#play.mel .letters button{transition:background-color .35s,border-color .35s,color .35s}#play.mel .letters button.ok,#play.mel .letters button.bad{transition-duration:.09s}
+/* home to test: the home screen blurs away while the staff and the keys drift to their place; nothing is redrawn while moving */
+#play.pre,#play.mo{display:flex;position:fixed;inset:0;background:none}#play.pre{visibility:hidden;pointer-events:none;z-index:-1}#play.mo{z-index:5}
+#home.out{pointer-events:none}#home.out #hStaff,#home.out #hLetters{visibility:hidden}
+#home.first #hLetters button{height:var(--kh,70px)}#hStaff{overflow:hidden}
+.mrow button,.mrow>div{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;border-top:1px solid var(--line);text-align:left}.mrow>div{color:var(--ink-muted)}.mrow .c{flex:none;width:84px;color:var(--correct)}.mrow .g{flex:1;display:flex;flex-direction:column;gap:3px;font:600 16px/1.2 var(--sans)}.mrow .pl{flex:none;width:22px;height:22px;color:var(--accent);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}.mrow .on .pl{fill:currentColor}
+@media(min-width:900px){#home.first .hmain{width:var(--pw,640px)}#mTop{min-height:104px}#mRev .head{font-size:48px}#mBox .nm{font-size:18px;bottom:16px}.mcur{width:44px;margin-left:-22px;border-radius:22px}#mFoot .btn{flex:0 0 320px}}
+@media(max-height:620px){#mRev{padding-bottom:10px}#mRev .head{font-size:30px}}
+@media(max-height:500px){#mTop{min-height:58px}#mTop .ask2{margin:2px 0 6px}#mRev .head{font-size:24px}#mRev{padding-bottom:4px}#mBox .nm{bottom:2px}#play.mel .ptr{min-height:28px}}
 #kbHint{display:none}
 @media(min-width:900px){#play{padding:28px max(64px,calc(50% - 400px)) 32px}#play .paper{--ph:min(360px,42dvh)}#play.rush .paper{--ph:min(320px,34dvh)}#play .letters{gap:16px}#play .letters button{height:92px;font-size:32px}#play .letters.ch button{height:72px;font-size:28px}}
 @media(max-height:600px){#play .paper,#play.rush .paper{--ph:30dvh}}
@@ -297,11 +319,14 @@ body{background:var(--ground)}
 <div class="gap"></div>
 <h1 class="ask" id="ask"></h1>
 <div class="drain" id="drain" hidden aria-hidden="true"><i></i></div>
+<div id="mTop"><h1 class="ask2" id="mAsk" data-i18n="mel.ask"></h1><div id="mRev" aria-live="polite"><h1 class="head" id="mRevT"></h1><p id="mRevS"></p></div></div>
 <div class="paper" id="staff"></div>
+<div class="paper" id="mPaper"><div class="mbox" id="mBox"><div class="mcur" id="mCur"></div><div id="mSvg"></div><div id="mNm"></div></div></div>
 <p id="pInfo"></p>
 <div class="gap g2"></div>
-<div class="ptr" id="pTrail"><div class="track" id="track" aria-hidden="true"></div><span class="cap" id="pOk"></span></div>
+<div class="ptr" id="pTrail"><div class="track" id="track" aria-hidden="true"></div><div id="mTrk" aria-hidden="true"></div><span class="cap" id="pOk"></span></div>
 <div class="letters" id="letters"></div>
+<div id="mFoot"><button class="btn-r" id="mReplay" data-i18n-aria="mel.replay"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 1 1 2.2 5.1"/><path d="M4.5 19v-4h4"/></svg></button><button class="btn" id="mNext"></button></div>
 <p class="cap" id="kbHint"></p>
 </section>
 
@@ -398,7 +423,7 @@ const STR={vi:{
  'home.practise5':'Luyện 5 phút','home.startBase':'Bắt đầu đo mốc',
  
  
- 'hm.first_h':'Con đường<br><em>bắt đầu ở đây.</em>','hm.done_h':'Hôm nay<br><em>đủ sáng rồi.</em>','hm.roadN_h':'Còn {n} phút là<br><em>trăng lên.</em>','hm.roadD_h':'Còn {n} phút là<br><em>mặt trời lên.</em>','hm.boat_h':'Chèo thêm<br><em>{n} phút nữa.</em>','hm.steps_h':'Thêm {n} phút,<br><em>thêm một bậc.</em>','hm.stars_h':'Nhìn lên<br><em>là đọc được.</em>','hm.kite_h':'Gió lên rồi,<br><em>thả nốt thôi.</em>','hm.lamps_h':'Thắp từng nốt,<br><em>sáng cả trời.</em>','hm.fishN_h':'Tối nay câu<br><em>một vì sao.</em>','hm.fishD_h':'Hôm nay câu<br><em>một vì sao.</em>','hm.whale_h':'Nghe kìa,<br><em>trời đang hát.</em>','hm.swing_h':'Hai nốt,<br><em>một nhịp đưa.</em>','hm.light_h':'Một vệt sáng,<br><em>năm dòng kẻ.</em>','hm.train_h':'Còn {n} phút<br><em>là tàu chạy.</em>','hm.piano_h':'Mở nắp đàn,<br><em>sao bay ra.</em>','hm.tree_h':'Mỗi ngày hái<br><em>một nốt chín.</em>','hm.puff_h':'Thổi nhẹ thôi,<br><em>nốt bay rồi.</em>','hm.triadN_h':'Trăng, bóng và ta,<br><em>thành một hợp âm.</em>','hm.triadD_h':'Nắng, bóng và ta,<br><em>thành một hợp âm.</em>','hm.storey_h':'Muốn nhìn xa hơn,<br><em>lên thêm một tầng.</em>','hm.egrets_h':'Tám cánh cò,<br><em>một gam đi lên.</em>','hm.pearls_h':'Từng nốt rơi<br><em>trên mâm ngọc.</em>','hm.bambooN_h':'Đàn một mình,<br><em>có trăng nghe.</em>','hm.bambooD_h':'Đàn một mình,<br><em>có nắng nghe.</em>','hm.falls_h':'Ngân Hà<br><em>đổ xuống phím đàn.</em>','hm.town_h':'Mỗi nốt đúng,<br><em>một ô đèn sáng.</em>','hm.pond_h':'Ao cũ động,<br><em>một nốt vang.</em>','hm.snail_h':'Chậm thôi,<br><em>rồi cũng tới đỉnh.</em>','hm.bell_h':'Trước tiếng chuông,<br><em>một khoảng lặng.</em>','hm.windowN_h':'Trăng còn đây,<br><em>bên cửa sổ.</em>','hm.windowD_h':'Nắng còn đây,<br><em>bên cửa sổ.</em>','hm.petal_h':'Nốt vừa rơi<br><em>lại bay về.</em>','hm.milky_h':'Ngân Hà<br><em>trên năm dòng kẻ.</em>','hm.min':'{n}/5 phút','hm.streak':'Chuỗi {n} ngày','hm.login':'Đã có tài khoản? Đăng nhập','hm.lead':'Luyện đọc nốt piano, vài phút mỗi ngày.','hm.q':'Nốt này là gì? Bấm một chữ.','hm.guess':'Chưa biết thì cứ đoán.','hm.ch1':'Bước 1, thế gốc','hm.ch2':'Bước 2, nháy hợp âm','hm.ch3':'Bước 3, thế đảo',
+ 'hm.first_h':'Con đường<br><em>bắt đầu ở đây.</em>','hm.done_h':'Hôm nay<br><em>đủ sáng rồi.</em>','hm.roadN_h':'Còn {n} phút là<br><em>trăng lên.</em>','hm.roadD_h':'Còn {n} phút là<br><em>mặt trời lên.</em>','hm.boat_h':'Chèo thêm<br><em>{n} phút nữa.</em>','hm.steps_h':'Thêm {n} phút,<br><em>thêm một bậc.</em>','hm.stars_h':'Nhìn lên<br><em>là đọc được.</em>','hm.kite_h':'Gió lên rồi,<br><em>thả nốt thôi.</em>','hm.lamps_h':'Thắp từng nốt,<br><em>sáng cả trời.</em>','hm.fishN_h':'Tối nay câu<br><em>một vì sao.</em>','hm.fishD_h':'Hôm nay câu<br><em>một vì sao.</em>','hm.whale_h':'Nghe kìa,<br><em>trời đang hát.</em>','hm.swing_h':'Hai nốt,<br><em>một nhịp đưa.</em>','hm.light_h':'Một vệt sáng,<br><em>năm dòng kẻ.</em>','hm.train_h':'Còn {n} phút<br><em>là tàu chạy.</em>','hm.piano_h':'Mở nắp đàn,<br><em>sao bay ra.</em>','hm.tree_h':'Mỗi ngày hái<br><em>một nốt chín.</em>','hm.puff_h':'Thổi nhẹ thôi,<br><em>nốt bay rồi.</em>','hm.triadN_h':'Trăng, bóng và ta,<br><em>thành một hợp âm.</em>','hm.triadD_h':'Nắng, bóng và ta,<br><em>thành một hợp âm.</em>','hm.storey_h':'Muốn nhìn xa hơn,<br><em>lên thêm một tầng.</em>','hm.egrets_h':'Tám cánh cò,<br><em>một gam đi lên.</em>','hm.pearls_h':'Từng nốt rơi<br><em>trên mâm ngọc.</em>','hm.bambooN_h':'Đàn một mình,<br><em>có trăng nghe.</em>','hm.bambooD_h':'Đàn một mình,<br><em>có nắng nghe.</em>','hm.falls_h':'Ngân Hà<br><em>đổ xuống phím đàn.</em>','hm.town_h':'Mỗi nốt đúng,<br><em>một ô đèn sáng.</em>','hm.pond_h':'Ao cũ động,<br><em>một nốt vang.</em>','hm.snail_h':'Chậm thôi,<br><em>rồi cũng tới đỉnh.</em>','hm.bell_h':'Trước tiếng chuông,<br><em>một khoảng lặng.</em>','hm.windowN_h':'Trăng còn đây,<br><em>bên cửa sổ.</em>','hm.windowD_h':'Nắng còn đây,<br><em>bên cửa sổ.</em>','hm.petal_h':'Nốt vừa rơi<br><em>lại bay về.</em>','hm.milky_h':'Ngân Hà<br><em>trên năm dòng kẻ.</em>','hm.min':'{n}/5 phút','hm.streak':'Chuỗi {n} ngày','hm.login':'Đã có tài khoản? Đăng nhập','hm.lead':'Luyện đọc nốt piano, vài phút mỗi ngày.','hm.q':'Nốt được tô sáng là gì? Bấm một chữ.','hm.guess':'Chưa biết thì cứ đoán. Hết câu sẽ ra một bài hát.','hm.ch1':'Bước 1, thế gốc','hm.ch2':'Bước 2, nháy hợp âm','hm.ch3':'Bước 3, thế đảo',
   'pl.note':'Nốt này là gì?','pl.ivU':'Từ nốt đầu lên nốt sau là quãng mấy?','pl.ivD':'Từ nốt đầu xuống nốt sau là quãng mấy?','pl.rel':'Nốt đầu là {n}. Nốt sau là gì?','pl.ch':'Đây là hợp âm nào?','pl.lives':'Còn {n} mạng','pl.count':'{a} đúng, {b} sai','pl.kb':'Gõ phím {keys} để trả lời, M để tắt tiếng','pl.kbCh':'Gõ C F G cho C F G, gõ D E A cho Dm Em Am, M để tắt tiếng',
   'home.shortLbl':'Bài ngắn 3 phút',
  'mode.drill':'Luyện nốt chậm','mode.iv':'Nhận quãng','mode.ivSub':'Quãng 2 đến 5','mode.rel':'Đọc từ nốt trước','mode.relSub':'Biết nốt đầu, tìm nốt sau',
@@ -414,13 +439,15 @@ const STR={vi:{
  
  'play.infoIv':'Nhìn hình dạng, chọn quãng giữa hai nốt. Không cần gọi tên nốt.','play.infoRel':'Nốt đầu đã có tên. Đọc nốt thứ hai bằng khoảng cách từ nốt đầu.',
  'play.extra':' Luyện thêm: {list}.','play.infoDrill':'Nốt chậm: {notes}','play.infoAnchors':'. Nốt mốc bên cạnh: {notes}',
- 'play.infoBase':'Đo mốc: 20 câu, từ dễ đến khó. Cứ trả lời theo tốc độ thật của bạn.','play.infoLevel':'Cấp {n}: {name}',
+ 'mel.ask':'Đọc từ trái sang phải. Bài gì đây?','mel.info':'Câu {p}/4, {c}','mel.enough':'Vậy là đủ để biết cấp của bạn.','mel.next':'Câu tiếp theo','mel.end':'Xem kết quả','mel.replay':'Nghe lại','mel.notes':'{a}/{n} nốt đúng','mel.kbNext':'Nhấn Enter để sang câu tiếp theo','mel.kbEnd':'Nhấn Enter để xem kết quả',
+ 'mel.head_h':'Bắt đầu từ<br><em>cấp {n}.</em>','mel.acc':'nốt đúng','mel.each':'mỗi nốt','mel.passed':'câu đã qua','mel.lv_h':'<b>Cấp {n}, {name}.</b> {why}','mel.whyAll':'Bạn đọc tốt cả 4 câu, nên luyện ở cấp cao nhất hiện có.','mel.whyAcc':'Ở câu {n} bạn đọc đúng {r} nốt, nên luyện cấp này trước.','mel.whySlow':'Câu {n} bạn đọc đúng {r} nốt nhưng còn chậm, {s} mỗi nốt.','mel.whyStop':'Bạn dừng ở câu {n}, nên bắt đầu từ cấp này.',
+ 'mel.list':'4 câu, chạm để nghe lại','mel.row':'Cấp {n}, {r} nốt đúng, {s}','mel.none':'Cấp {n}, chưa đo','mel.noneS':'Dành cho lúc bạn lên cấp','mel.cut':'Chưa đọc hết câu','mel.bad':'Nốt cần xem lại','play.infoLevel':'Cấp {n}: {name}',
  
  'fb.iv':'Đây là {iv}','fb.rel':'Đây là {note}: {iv} {dir} từ {from}','fb.note':'Đây là {note} ({clef})',
  'res.title':'Kết quả','res.iv':'Kết quả nhận quãng','res.rel':'Kết quả đọc từ nốt trước','res.base':'Kết quả đo mốc','res.drill':'Kết quả luyện nốt chậm','res.practice':'Kết quả buổi luyện',
  'res.typical':'thời gian trả lời điển hình',
  'res.accSub':'đúng, {n} câu',
- 'res.suggest_h':'<b>Đề xuất: bắt đầu ở cấp {n}</b>, {name}.','res.rule':'Qua một cấp khi đúng từ 80% và trả lời trong 2 giây. Bạn đổi cấp được trong màn Tiến độ.',
+ 'res.rule':'Qua một cấp khi đúng từ 80% và trả lời trong 2 giây. Bạn đổi cấp được trong màn Tiến độ.',
  'tip.e1':'{n} lần chọn lệch 1 nốt, thường là do đếm nhầm','tip.e2':'{n} lần lệch 2 nốt, tức nhầm sang dòng hoặc khe kề bên','tip.e2both':', hoặc đọc nhầm khóa Sol với khóa Fa','tip.slow':'{n} lần đúng nhưng mất hơn 3 giây, có thể bạn vẫn đang đếm từ C',
  'res.byIv':'Theo từng quãng','th.iv':'Quãng','th.up':'Đi lên','th.down':'Đi xuống','th.note':'Nốt','th.acc':'Đúng','th.time':'Thời gian',
  'res.byNote':'Từng nốt trong buổi này','res.byNoteSub':'(so với trước buổi)','res.ready':'Bạn đã đủ điều kiện lên cấp {n}.','res.up':'Lên cấp {n}',
@@ -480,7 +507,7 @@ en:{
  'home.practise5':'Practice 5 min','home.startBase':'Start placement test',
  
  
- 'hm.first_h':'The road<br><em>starts here.</em>','hm.done_h':'Today is<br><em>bright enough.</em>','hm.roadN_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to moonrise.</em>','hm.roadD_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to sunrise.</em>','hm.boat_h':p=>p.n+(p.n==1?' more minute,':' more minutes,')+'<br><em>keep rowing.</em>','hm.steps_h':p=>p.n+(p.n==1?' more minute':' more minutes')+',<br><em>one step higher.</em>','hm.stars_h':'Look up<br><em>and read.</em>','hm.kite_h':'The wind is up,<br><em>let notes fly.</em>','hm.lamps_h':'Light each note,<br><em>light the sky.</em>','hm.fishN_h':'Tonight, fish<br><em>for a star.</em>','hm.fishD_h':'Today, fish<br><em>for a star.</em>','hm.whale_h':'Listen,<br><em>the sky is singing.</em>','hm.swing_h':'Two notes,<br><em>one long swing.</em>','hm.light_h':'One light,<br><em>five lines.</em>','hm.train_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to departure.</em>','hm.piano_h':'Lift the lid,<br><em>let the stars out.</em>','hm.tree_h':'Pick one<br><em>ripe note a day.</em>','hm.puff_h':'One soft breath,<br><em>notes take flight.</em>','hm.triadN_h':'Moon, shadow, me:<br><em>one chord.</em>','hm.triadD_h':'Sun, shadow, me:<br><em>one chord.</em>','hm.storey_h':'To see farther,<br><em>climb one floor.</em>','hm.egrets_h':'Eight egrets,<br><em>one rising scale.</em>','hm.pearls_h':'Every note,<br><em>a pearl on jade.</em>','hm.bambooN_h':'Playing alone,<br><em>the moon listens.</em>','hm.bambooD_h':'Playing alone,<br><em>the sun listens.</em>','hm.falls_h':'The Milky Way<br><em>falls onto the keys.</em>','hm.town_h':'Every right note<br><em>lights a window.</em>','hm.pond_h':'Old pond,<br><em>one new note.</em>','hm.snail_h':'Slowly, slowly,<br><em>up the mountain.</em>','hm.bell_h':'Before the bell,<br><em>a quiet rest.</em>','hm.windowN_h':'The moon stayed,<br><em>here at the window.</em>','hm.windowD_h':'The sun stayed,<br><em>here at the window.</em>','hm.petal_h':'A fallen note<br><em>flies back again.</em>','hm.milky_h':'The Milky Way,<br><em>on five lines.</em>','hm.min':'{n}/5 min','hm.streak':'{n}-day streak','hm.login':'Have an account? Sign in','hm.lead':'Learn to read piano notes, a few minutes a day.','hm.q':'Which note is this? Tap a letter.','hm.guess':'Not sure? Just guess.','hm.ch1':'Step 1, root position','hm.ch2':'Step 2, chord flash','hm.ch3':'Step 3, inversions',
+ 'hm.first_h':'The road<br><em>starts here.</em>','hm.done_h':'Today is<br><em>bright enough.</em>','hm.roadN_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to moonrise.</em>','hm.roadD_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to sunrise.</em>','hm.boat_h':p=>p.n+(p.n==1?' more minute,':' more minutes,')+'<br><em>keep rowing.</em>','hm.steps_h':p=>p.n+(p.n==1?' more minute':' more minutes')+',<br><em>one step higher.</em>','hm.stars_h':'Look up<br><em>and read.</em>','hm.kite_h':'The wind is up,<br><em>let notes fly.</em>','hm.lamps_h':'Light each note,<br><em>light the sky.</em>','hm.fishN_h':'Tonight, fish<br><em>for a star.</em>','hm.fishD_h':'Today, fish<br><em>for a star.</em>','hm.whale_h':'Listen,<br><em>the sky is singing.</em>','hm.swing_h':'Two notes,<br><em>one long swing.</em>','hm.light_h':'One light,<br><em>five lines.</em>','hm.train_h':p=>p.n+(p.n==1?' minute':' minutes')+'<br><em>to departure.</em>','hm.piano_h':'Lift the lid,<br><em>let the stars out.</em>','hm.tree_h':'Pick one<br><em>ripe note a day.</em>','hm.puff_h':'One soft breath,<br><em>notes take flight.</em>','hm.triadN_h':'Moon, shadow, me:<br><em>one chord.</em>','hm.triadD_h':'Sun, shadow, me:<br><em>one chord.</em>','hm.storey_h':'To see farther,<br><em>climb one floor.</em>','hm.egrets_h':'Eight egrets,<br><em>one rising scale.</em>','hm.pearls_h':'Every note,<br><em>a pearl on jade.</em>','hm.bambooN_h':'Playing alone,<br><em>the moon listens.</em>','hm.bambooD_h':'Playing alone,<br><em>the sun listens.</em>','hm.falls_h':'The Milky Way<br><em>falls onto the keys.</em>','hm.town_h':'Every right note<br><em>lights a window.</em>','hm.pond_h':'Old pond,<br><em>one new note.</em>','hm.snail_h':'Slowly, slowly,<br><em>up the mountain.</em>','hm.bell_h':'Before the bell,<br><em>a quiet rest.</em>','hm.windowN_h':'The moon stayed,<br><em>here at the window.</em>','hm.windowD_h':'The sun stayed,<br><em>here at the window.</em>','hm.petal_h':'A fallen note<br><em>flies back again.</em>','hm.milky_h':'The Milky Way,<br><em>on five lines.</em>','hm.min':'{n}/5 min','hm.streak':'{n}-day streak','hm.login':'Have an account? Sign in','hm.lead':'Learn to read piano notes, a few minutes a day.','hm.q':'Which note is highlighted? Tap a letter.','hm.guess':'Not sure? Just guess. Finish the line to hear the tune.','hm.ch1':'Step 1, root position','hm.ch2':'Step 2, chord flash','hm.ch3':'Step 3, inversions',
   'pl.note':'What note is this?','pl.ivU':'What interval is it, going up?','pl.ivD':'What interval is it, going down?','pl.rel':'The first note is {n}. What’s the second?','pl.ch':'Which chord is this?','pl.lives':p=>p.n===1?'1 life left':p.n+' lives left','pl.count':'{a} right, {b} wrong','pl.kb':'Type {keys} to answer, M to mute','pl.kbCh':'Type C F G for C F G, D E A for Dm Em Am, M to mute',
   'home.shortLbl':'3-minute drills',
  'mode.drill':'Slow-note drill','mode.iv':'Name the interval','mode.ivSub':'2nd to 5th','mode.rel':'Read from the last note','mode.relSub':'First note given',
@@ -496,13 +523,15 @@ en:{
  
  'play.infoIv':'Read the shape and pick the interval between the two notes. No need to name them.','play.infoRel':'The first note is labeled. Read the second one by its distance from the first.',
  'play.extra':' Extra practice: {list}.','play.infoDrill':'Slow notes: {notes}','play.infoAnchors':'. Nearby landmarks: {notes}',
- 'play.infoBase':'Placement test: 20 questions, easy to hard. Just answer at your real speed.','play.infoLevel':'Level {n}: {name}',
+ 'mel.ask':'Read from left to right. Which tune is it?','mel.info':'Line {p} of 4, {c}','mel.enough':'That’s enough to find your level.','mel.next':'Next line','mel.end':'See results','mel.replay':'Play again','mel.notes':'{a}/{n} notes right','mel.kbNext':'Press Enter for the next line','mel.kbEnd':'Press Enter to see your results',
+ 'mel.head_h':'Start from<br><em>level {n}.</em>','mel.acc':'notes right','mel.each':'per note','mel.passed':'lines passed','mel.lv_h':'<b>Level {n}, {name}.</b> {why}','mel.whyAll':'You read all 4 lines well, so practice at the highest level available.','mel.whyAcc':'On line {n} you got {r} notes right, so practice this level first.','mel.whySlow':'On line {n} you got {r} notes right, but still slowly: {s} per note.','mel.whyStop':'You stopped at line {n}, so start from this level.',
+ 'mel.list':'4 lines, tap to listen again','mel.row':'Level {n}, {r} notes right, {s}','mel.none':'Level {n}, not tested','mel.noneS':'For when you move up','mel.cut':'Line not finished','mel.bad':'Notes to review','play.infoLevel':'Level {n}: {name}',
  
  'fb.iv':'That’s {iv}','fb.rel':'That’s {note}: {iv}, going {dir} from {from}','fb.note':'That’s {note} ({clef})',
  'res.title':'Results','res.iv':'Interval results','res.rel':'Results: read from the last note','res.base':'Placement test results','res.drill':'Slow-note drill results','res.practice':'Session results',
  'res.typical':'typical answer time',
  'res.accSub':p=>'correct, '+p.n+(p.n==1?' question':' questions'),
- 'res.suggest_h':'<b>Suggested: start at level {n}</b>, {name}.','res.rule':'You pass a level at 80% correct with answers under 2 seconds. You can change level on the Progress screen.',
+ 'res.rule':'You pass a level at 80% correct with answers under 2 seconds. You can change level on the Progress screen.',
  'tip.e1':p=>p.n+(p.n==1?' answer was':' answers were')+' one note off, usually a counting slip','tip.e2':p=>p.n+(p.n==1?' answer was':' answers were')+' two notes off, i.e. the next line or space over','tip.e2both':', or treble read as bass','tip.slow':p=>p.n+(p.n==1?' answer was':' answers were')+' right but took over 3 seconds; you may still be counting up from C',
  'res.byIv':'By interval','th.iv':'Interval','th.up':'Rising','th.down':'Falling','th.note':'Note','th.acc':'Correct','th.time':'Time',
  'res.byNote':'Each note this session','res.byNoteSub':'(before → now)','res.ready':'You’re ready for level {n}.','res.up':'Go to level {n}',
@@ -609,6 +638,16 @@ function applyStatic(){document.documentElement.lang=LANG;for(const el of docume
 applyStatic();
 const L='cdefgab',U=l=>l.toUpperCase();
 const SESSION_MS=5*60*1000,DRILL_MS=3*60*1000,BASE_N=20;
+// placement test: one phrase per level (tunes in the public domain, melody only). n = [note index, duration]; bar = notes that start a new bar
+const MEL=[
+ {vi:['Kìa con bướm vàng','Frère Jacques, dân ca Pháp, khoảng 1780'],en:['Frère Jacques','French folk tune, c. 1780'],c:'t',bpm:120,n:[[32,'8'],[33,'8'],[32,'8'],[31,'8'],[30,'q'],[28,'q']],bar:[]},
+ {vi:['El vito','Dân ca Andalusia, Tây Ban Nha'],en:['El vito','Folk tune from Andalusia, Spain'],c:'t',bpm:108,n:[[33,'8'],[34,'8'],[35,'8'],[33,'q'],[34,'8'],[32,'q'],[31,'q'],[30,'8']],bar:[2,4,6]},
+ {vi:['Hoa nhài','Mò lì huā, dân ca Giang Tô, Trung Quốc'],en:['Jasmine Flower','Mò lì huā, folk tune from Jiangsu, China'],c:'b',bpm:84,n:[[23,'q'],[22,'8'],[23,'8'],[25,'q'],[23,'8'],[22,'8'],[21,'q']],bar:[6]},
+ {vi:['Trăng trên thành cổ','Kōjō no Tsuki, Taki Rentarō, 1901'],en:['Moon over the Ruined Castle','Kōjō no Tsuki, Taki Rentarō, 1901'],c:'t',bpm:76,n:[[28,'q.'],[28,'8'],[27,'q'],[26,'q'],[31,'q'],[31,'q'],[30,'h']],bar:[4]}];
+const MEL_N=MEL.reduce((a,q)=>a+q.n.length,0),BEAT={8:.5,q:1,'q.':1.5,h:2};
+const melT=p=>MEL[p][LANG]||MEL[p].vi;
+// a note repeated right after itself only needs a second tap, so it is not scored
+const melRep=(p,k)=>k>0&&MEL[p].n[k][0]===MEL[p].n[k-1][0];
 // diatonic index: octave*7+letter. Treble staff lines E4(30)..F5(38), bass G2(18)..A3(26)
 const nm=i=>U(L[i%7])+Math.floor(i/7);
 const key=i=>L[i%7]+'/'+Math.floor(i/7);
@@ -648,7 +687,7 @@ const sec=ms=>ms==null?'–':dec((ms/1000).toFixed(1))+' s';
 const pct=x=>Math.round(x*100)+'%';
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 
-function show(id){for(const s of document.querySelectorAll('.scr'))s.classList.toggle('on',s.id===id);if(id!=='home')$('instUp').hidden=true;if(id!=='data')$('instAcc').hidden=true;if(id!=='play'&&typeof track==='function')track('screen_view',{screen:id,tab:id==='prog'?TABN[pTab]:undefined});if(id==='home')renderHome();if(id==='prog')renderProg();if(id==='errs'){eAll=false;renderErrs()}if(id==='data'){bkInfo();$('wipeMsg').textContent=$('expMsg').textContent=''}window.scrollTo(0,0)}
+function show(id){melHush();if(id!=='home')$('play').classList.remove('pre');for(const s of document.querySelectorAll('.scr'))s.classList.toggle('on',s.id===id);if(id!=='home')$('instUp').hidden=true;if(id!=='data')$('instAcc').hidden=true;if(id!=='play'&&typeof track==='function')track('screen_view',{screen:id,tab:id==='prog'?TABN[pTab]:undefined});if(id==='home')renderHome();if(id==='prog')renderProg();if(id==='errs'){eAll=false;renderErrs()}if(id==='data'){bkInfo();$('wipeMsg').textContent=$('expMsg').textContent=''}window.scrollTo(0,0)}
 
 // ---- home
 function streak(){const days=new Set(D.sessions.map(s=>dayKey(s.start)));let n=0,d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -665,19 +704,19 @@ function todayMin(){const k=dayKey(Date.now());return Math.round(D.sessions.filt
 // a different scene every day of a 27-day cycle, counted in local days
 const HSC=['piano','road','storey','whale','boat','bamboo','pond','steps','triad','swing','stars','egrets','snail','window','pearls','tree','petal','puff','milky','town','kite','train','lamps','falls','bell','fish','light'];
 function dayScene(){const d=new Date();return HSC[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%HSC.length]}
-// first run: question 1 (G4, a landmark note) waits on the home screen
-const HQ={c:'t',i:32,lv:1};let hqAt=0;
+// first run: the first phrase of the placement test waits on the home screen, its first note (G4, a landmark) lit
+let hqAt=0;
 const homeFirst=()=>$('home').classList.contains('on')&&$('home').classList.contains('first');
-function homeQ(){if(!hqAt)hqAt=performance.now();$('hLetters').innerHTML=L.split('').map(l=>`<button data-l="${l}">${U(l)}</button>`).join('');draw($('hStaff'),HQ,96)}
+function homeQ(){if(!hqAt)hqAt=performance.now();$('hLetters').innerHTML=L.split('').map(l=>`<button data-l="${l}">${U(l)}</button>`).join('');audioPre();melHome()}
 // time spent with the page hidden doesn't count
 let hqHid=0;document.addEventListener('visibilitychange',()=>{if(!hqAt)return;if(document.visibilityState==='hidden')hqHid=performance.now();else if(hqHid){hqAt+=performance.now()-hqHid;hqHid=0}});
 // reading the page takes time too, so this answer's time is capped and never counts as slow
-function homeAnswer(l){if(!homeFirst()||S)return;const rt=Math.min(3000,performance.now()-hqAt),seen=homeSeen();audioInit();start(true,undefined,undefined,undefined,{...HQ},seen);Q.t0=performance.now()-rt;answer(l,$('letters').querySelector(`[data-l="${l}"]`),700)}
+function homeAnswer(l){if(!homeFirst()||S||MO)return;const rt=Math.min(3000,performance.now()-hqAt),seen=homeSeen();audioInit();start(true,undefined,undefined,undefined,seen);Q.t0=performance.now()-rt;answer(l,null,760)}
 $('hLetters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)homeAnswer(b.dataset.l)});
 // what the first-run home screen looked like to this visitor, for the anonymous stats
 let hqScr=false;window.addEventListener('scroll',()=>{if(homeFirst()&&window.scrollY>8)hqScr=true},{passive:true});
 function homeSeen(){const b=$('hLetters').getBoundingClientRect();return{home_s:Math.round((performance.now()-hqAt)/1000),scrolled:hqScr,keys_visible:b.top>=0&&b.bottom<=window.innerHeight,vh:window.innerHeight}}
-function renderHome(){const lv=LEVELS[D.level-1],first=!D.sessions.length,k=first?'road':dayScene(),sc=$('hScene'),sk=first?'first':k;if(sc.dataset.k!==sk){sc.dataset.k=sk;putScene(sc,'h-'+k+(first?'-w':''),'h-'+k+'-w')}
+function renderHome(){if(MO)return;const lv=LEVELS[D.level-1],first=!D.sessions.length,k=first?'road':dayScene(),sc=$('hScene'),sk=first?'first':k;if(sc.dataset.k!==sk){sc.dataset.k=sk;putScene(sc,'h-'+k+(first?'-w':''),'h-'+k+'-w')}
  $('home').classList.toggle('first',first);for(const i of['modes','goal','rushBtn','toProg'])$(i).hidden=first;$('hq').hidden=!first;if(first)homeQ();$('hLogin').hidden=!first||!!user;
  const tm=Math.min(5,todayMin()),n=5-tm;$('gTxt').textContent=tr('hm.min',{n:tm});$('hLevel').textContent=tr('lvl',{n:lv.n})+', '+lv.name.charAt(0).toLowerCase()+lv.name.slice(1);
  const two=x=>`<span class="tn">${tr(x+'N_h',{n})}</span><span class="td">${tr(x+'D_h',{n})}</span>`;
@@ -705,16 +744,20 @@ let dataFrom='prog';$('setData').onclick=()=>{$('setDlg').close();dataFrom='home
 let syn=null,aP=null;
 function audioInit(){if(!D.sound||syn||!window.Tone)return Promise.resolve();return aP||(aP=_audioInit().finally(()=>{aP=null}))}
 async function _audioInit(){try{Tone.getContext().lookAhead=0;await Tone.start();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(pn&&pn.loaded){syn=pn;return}
  syn=new Tone.PolySynth(Tone.Synth,{oscillator:{type:'triangle'},envelope:{attack:.005,decay:.6,sustain:.15,release:.8}}).toDestination();syn.volume.value=-6;
- const urls={};for(const n of ['C','Ds','Fs','A'])for(const o of [2,3,4,5,6])urls[n.replace('s','#')+o]=n+o+'.mp3';
- const pn=new Tone.Sampler({urls,baseUrl:'samples/',release:1,onload:()=>{syn=pn}}).toDestination()}catch(e){syn=null}}
-function playNote(i){if(!D.sound||!syn)return;try{syn.triggerAttackRelease(U(L[i%7])+Math.floor(i/7),1)}catch(e){}}
+ if(!pn)pn=piano()}catch(e){syn=null}}
+// the piano samples; on the first-run home they load before the first tap, so that tap already sounds like a piano
+let pn=null;
+function piano(){const urls={};for(const n of ['C','Ds','Fs','A'])for(const o of [2,3,4,5,6])urls[n.replace('s','#')+o]=n+o+'.mp3';return new Tone.Sampler({urls,baseUrl:'samples/',release:1,onload:()=>{if(syn)syn=pn}}).toDestination()}
+function audioPre(){if(pn||!D.sound||!window.Tone)return;try{pn=piano()}catch(e){pn=null}}
+function playNote(i,len){if(!D.sound||!syn)return;try{syn.triggerAttackRelease(U(L[i%7])+Math.floor(i/7),len||1)}catch(e){}}
 function playChord(i,inv){if(!D.sound||!syn)return;try{syn.triggerAttackRelease(chIdx(i,inv||0).map(j=>U(L[j%7])+Math.floor(j/7)),1.2)}catch(e){}}
 function renderSnd(){$('snd').setAttribute('aria-pressed',D.sound);$('sndVal').textContent=tr(D.sound?'set.on':'set.off');const p=$('pSnd');p.setAttribute('aria-pressed',D.sound);p.setAttribute('aria-label',tr(D.sound?'a.sndOn':'a.sndOff'));$('pSndTx').textContent=tr(D.sound?'set.on':'set.off')}
 function sndToggle(where){D.sound=!D.sound;setChanged();renderSnd();if(D.sound){if(where==='play'&&S&&Q&&!lock)playQ();else audioInit()}else if(syn){try{syn.releaseAll()}catch(e){}}track('setting_change',{setting:'sound',value:D.sound,where})}
 $('snd').onclick=()=>sndToggle('settings');$('pSnd').onclick=()=>sndToggle('play');
 // the question's own sound plays as soon as it is shown (notes: the note; intervals: both notes; chords: the chord)
-function playQ(){if(!Q||!D.sound)return;if(!syn){const q=Q;audioInit().then(()=>{if(Q===q&&syn&&!lock)playQ()});return}
+function playQ(){if(!Q||!D.sound)return;if(S&&S.mel){audioInit();return}if(!syn){const q=Q;audioInit().then(()=>{if(Q===q&&syn&&!lock)playQ()});return}
  if(Q.ch)playChord(Q.i,Q.inv);else if(Q.i0!=null){playNote(Q.i0);const q=Q;setTimeout(()=>{if(Q===q)playNote(q.i)},250)}else playNote(Q.i)}
 let flT=0;
 const isFl=()=>!!(S&&S.mode==='ch'&&S.h===2);
@@ -777,9 +820,7 @@ function pick(){
  if(S.mode==='ch'){Q={...pickChord(),lv:null,t0:0};showQ();return}
  if(S.mode){const pr=pickPair();Q={...pr,lv:D.level,t0:0};showQ();return}
  let c,i,lv;
- if(S.first){({c,i,lv}=S.first);S.first=null}
- else if(S.base){lv=S.plan[S.n];const p=LEVELS[lv-1].pool;do{[c,i]=p[Math.floor(Math.random()*p.length)]}while(Q&&Q.c===c&&Q.i===i&&p.length>1)}
- else if(S.drill){lv=D.level;const dr=S.drill;for(let t=0;t<20;t++){const arr=(dr.anchors.length&&Math.random()<.25)?dr.anchors:dr.slow;const k=arr[Math.floor(Math.random()*arr.length)];c=k[0];i=+k.slice(1);if(!(Q&&Q.c===c&&Q.i===i))break}}
+ if(S.drill){lv=D.level;const dr=S.drill;for(let t=0;t<20;t++){const arr=(dr.anchors.length&&Math.random()<.25)?dr.anchors:dr.slow;const k=arr[Math.floor(Math.random()*arr.length)];c=k[0];i=+k.slice(1);if(!(Q&&Q.c===c&&Q.i===i))break}}
  else{lv=D.level;const p=LEVELS[lv-1].pool;
   for(let t=0;t<20;t++){if(S.weak.length&&Math.random()<.25){const k=S.weak[Math.floor(Math.random()*S.weak.length)];c=k[0];i=+k.slice(1)}else[c,i]=p[Math.floor(Math.random()*p.length)];if(!(Q&&Q.c===c&&Q.i===i))break}}
  Q={c,i,lv,t0:0,tries:0};showQ()}
@@ -801,43 +842,108 @@ function draw(el=$('staff'),q=Q,H=150){const V=window.VexFlow;if(!V){el.textCont
 const IVTXT={get 2(){return tr('iv.2')},get 3(){return tr('iv.3')},get 4(){return tr('iv.4')},get 5(){return tr('iv.5')}};
 function setPad(mode){const el=$('letters'),ks=mode==='ch'?['C','F','G','Dm','Em','Am']:mode==='iv'?['2','3','4','5']:L.split('');el.classList.toggle('ch',mode==='ch');el.style.gridTemplateColumns=mode==='iv'?'repeat(4,minmax(0,1fr))':'';
  el.innerHTML=ks.map(l=>`<button data-l="${l}"${mode==='iv'?` aria-label="${tr('iv.btn')} ${l}"`:''}>${mode==='ch'?l:U(l)}</button>`).join('');$('kbHint').textContent=mode==='ch'?tr('pl.kbCh'):tr('pl.kb',{keys:mode==='iv'?'2 3 4 5':'C D E F G A B'})}
-function start(base,drill,mode,fixKeys,first,seen){resScene(mode);
- const plan=[];if(base){for(let k=0;k<BASE_N;k++)plan.push(1+Math.floor(k/5))}
+function start(base,drill,mode,fixKeys,seen){resScene(mode);
  const cb=mode==='ch'&&!D.sessions.some(x=>x.mode==='ch');
- S={id:Date.now(),start:Date.now(),base,cb,drill:drill||null,mode:mode||null,plan,n:0,items:[],weak:base?[]:weakSet(D.level),wiv:mode&&mode!=='ch'?weakIv(mode):[],wch:mode==='ch'&&!cb?weakCh():[],h:mode==='ch'?(cb?1:(D.chStep||1)):undefined};if(S.h===2&&mode==='ch')Object.assign(S,{fl:FL0,flRun:0});if(first)S.first=first;Q=null;const rush=mode==='rush',mix=MIX(mode);if(mix){Object.assign(S,{pad:undefined,wiv:[],wch:[]});if(rush)Object.assign(S,{lives:3,score:0,pause:0,ps:null,maxT:1,pb0:rushPB()});else S.fix=(fixKeys&&fixKeys.length?fixKeys:openErrs().slice(0,12).map(e=>e.k))}else setPad(mode);
+ S={id:Date.now(),start:Date.now(),base,cb,drill:drill||null,mode:mode||null,n:0,items:[],weak:base?[]:weakSet(D.level),wiv:mode&&mode!=='ch'?weakIv(mode):[],wch:mode==='ch'&&!cb?weakCh():[],h:mode==='ch'?(cb?1:(D.chStep||1)):undefined};if(S.h===2&&mode==='ch')Object.assign(S,{fl:FL0,flRun:0});if(base)S.mel={p:0,k:0,a:MEL.map(()=>[]),rev:false};Q=null;const rush=mode==='rush',mix=MIX(mode);if(mix){Object.assign(S,{pad:undefined,wiv:[],wch:[]});if(rush)Object.assign(S,{lives:3,score:0,pause:0,ps:null,maxT:1,pb0:rushPB()});else S.fix=(fixKeys&&fixKeys.length?fixKeys:openErrs().slice(0,12).map(e=>e.k))}else setPad(mode);
  if(!base&&!drill&&!mode){const pool=new Set(LEVELS[D.level-1].pool.map(([c,i])=>c+i));for(const e of openErrs())if(e.k[0]==='n'&&pool.has(e.k.slice(2))&&!S.weak.includes(e.k.slice(2))&&S.weak.length<6)S.weak.push(e.k.slice(2))}
- $('rushTop').hidden=!rush;$('play').classList.toggle('rush',rush);
- $('pInfo').textContent=rush?'':mode==='fix'?tr('fix.info',{n:S.fix.length}):mode==='ch'?(cb?tr('play.infoChBase'):tr({2:'play.infoCh2',3:'play.infoCh3'}[S.h]||'play.infoCh')+(S.wch.length?tr('play.extra',{list:S.wch.join(', ')}):'')):mode==='iv'?tr('play.infoIv')+wivTxt():mode==='rel'?tr('play.infoRel')+wivTxt():drill?(tr('play.infoDrill',{notes:drill.slow.map(kName).join(', ')})+(drill.anchors.length?tr('play.infoAnchors',{notes:drill.anchors.map(kName).join(', ')}):'')):base?tr('play.infoBase'):tr('play.infoLevel',{n:D.level,name:LEVELS[D.level-1].name});
+ $('rushTop').hidden=!rush;$('play').classList.toggle('rush',rush);$('play').classList.toggle('mel',!!base);$('play').classList.remove('isrev');
+ $('pInfo').textContent=rush?'':mode==='fix'?tr('fix.info',{n:S.fix.length}):mode==='ch'?(cb?tr('play.infoChBase'):tr({2:'play.infoCh2',3:'play.infoCh3'}[S.h]||'play.infoCh')+(S.wch.length?tr('play.extra',{list:S.wch.join(', ')}):'')):mode==='iv'?tr('play.infoIv')+wivTxt():mode==='rel'?tr('play.infoRel')+wivTxt():drill?(tr('play.infoDrill',{notes:drill.slow.map(kName).join(', ')})+(drill.anchors.length?tr('play.infoAnchors',{notes:drill.anchors.map(kName).join(', ')}):'')):base?'':tr('play.infoLevel',{n:D.level,name:LEVELS[D.level-1].name});
  track('session_start',{mode:aMode(S),level:mode==='ch'||mix?null:D.level,...(mode==='fix'?{n_errors:S.fix.length}:{}),...(rush?{rush_pb:S.pb0}:{}),is_baseline:!!(base||cb),...(seen||{}),...aFirstSrc()});
+ if(base){if(seen)melGo();else{show('play');melShow()}tick();return}
  show('play');pStats();renderRush();tick();pick()}
-function pStats(){if(!S)return;const n=S.items.length,a=S.items.filter(x=>x.ok).length;$('pOk').textContent=n?tr('pl.count',{a,b:n-a}):'';$('pInfo').classList.toggle('off',n>0)}
-function tick(){if(!S)return;const cnt=S.base||S.cb,rush=S.mode==='rush',dur=rush?SESSION_MS:S.drill||S.mode?DRILL_MS:SESSION_MS,el=rush?rushEl():Date.now()-S.start,f=cnt?S.n/BASE_N:el/dur;$('rail').style.setProperty('--p',Math.min(100,f*100)+'%');const left=Math.max(0,Math.ceil((dur-el)/1000)),tt=cnt?S.n+'/'+BASE_N:Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if($('pTime').textContent!==tt)$('pTime').textContent=tt;if(!cnt&&f>=1)return finish(false,rush?'time':undefined);if(S)requestAnimationFrame(tick)}
+function pStats(){if(!S||S.mel)return;const n=S.items.length,a=S.items.filter(x=>x.ok).length;$('pOk').textContent=n?tr('pl.count',{a,b:n-a}):'';$('pInfo').classList.toggle('off',n>0)}
+function tick(){if(!S)return;const cnt=S.base||S.cb,rush=S.mode==='rush',dur=rush?SESSION_MS:S.drill||S.mode?DRILL_MS:SESSION_MS,el=rush?rushEl():Date.now()-S.start,bn=S.mel?MEL_N:BASE_N,f=cnt?S.n/bn:el/dur;$('rail').style.setProperty('--p',Math.min(100,f*100)+'%');const left=Math.max(0,Math.ceil((dur-el)/1000)),tt=cnt?S.n+'/'+bn:Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if($('pTime').textContent!==tt)$('pTime').textContent=tt;if(!cnt&&f>=1)return finish(false,rush?'time':undefined);if(S)requestAnimationFrame(tick)}
 $('letters').innerHTML=L.split('').map(l=>`<button data-l="${l}">${U(l)}</button>`).join('');
 $('letters').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();if(D.sound&&!syn)audioInit();answer(b.dataset.l,b)}});
-document.addEventListener('keydown',e=>{if(homeFirst()&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!document.querySelector('dialog[open]')){const l=e.key.toLowerCase();if(l.length===1&&L.includes(l)){e.preventDefault();homeAnswer(l)}return}if(!$('play').classList.contains('on'))return;if(e.key.toLowerCase()==='m'&&!e.metaKey&&!e.ctrlKey){sndToggle('play');return}const k=e.key.toLowerCase(),md=S&&MIX(S.mode)?(Q&&(Q.t==='ch'||Q.t==='iv')?Q.t:null):S&&S.mode;if(md==='ch'){const n=CH_KEY[k];if(n)answer(n,$('letters').querySelector(`[data-l="${n}"]`));return}if(k.length===1&&(md==='iv'?'2345'.includes(k):L.includes(k)))answer(k,$('letters').querySelector(`[data-l="${k}"]`))});
+document.addEventListener('keydown',e=>{if(homeFirst()&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!document.querySelector('dialog[open]')){const l=e.key.toLowerCase();if(l.length===1&&L.includes(l)){e.preventDefault();homeAnswer(l)}return}if(!$('play').classList.contains('on')&&!MO)return;if(S&&S.mel&&S.mel.rev&&e.key==='Enter'){if(!e.repeat&&!e.target.closest('button'))melNext();return}if(e.key.toLowerCase()==='m'&&!e.metaKey&&!e.ctrlKey){sndToggle('play');return}const k=e.key.toLowerCase(),md=S&&MIX(S.mode)?(Q&&(Q.t==='ch'||Q.t==='iv')?Q.t:null):S&&S.mode;if(md==='ch'){const n=CH_KEY[k];if(n)answer(n,$('letters').querySelector(`[data-l="${n}"]`));return}if(k.length===1&&(md==='iv'?'2345'.includes(k):L.includes(k)))answer(k,$('letters').querySelector(`[data-l="${k}"]`))});
 function stepDiff(a,b){let d=(L.indexOf(a)-L.indexOf(b)+7)%7;return Math.min(d,7-d)}
-function answer(l,btn,hold){if(!S||!Q||lock)return;const rt=performance.now()-Q.t0,rush=S.mode==='rush',mix=MIX(S.mode),iv=S.mode==='iv'||Q.t==='iv',ch=S.mode==='ch'||Q.t==='ch',rel=S.mode==='rel'||Q.t==='rel',right=ch?Q.ch:iv?String(Q.d+1):L[Q.i%7],ok=l===right;
+function answer(l,btn,hold){if(!S||!Q||lock)return;if(S.mel)return melAnswer(l,hold);const rt=performance.now()-Q.t0,rush=S.mode==='rush',mix=MIX(S.mode),iv=S.mode==='iv'||Q.t==='iv',ch=S.mode==='ch'||Q.t==='ch',rel=S.mode==='rel'||Q.t==='rel',right=ch?Q.ch:iv?String(Q.d+1):L[Q.i%7],ok=l===right;
  const it={t:Date.now(),s:S.id,c:Q.c,i:Q.i,lv:Q.lv,a:l,ok,rt:Math.round(rt),base:S.base};if(S.drill)it.drill=1;if(mix){it.mode=S.mode;it.q=Q.t;delete it.lv;if(ch)it.ch=Q.ch;else if(Q.i0!=null){it.i0=Q.i0;it.iv=Q.d+1;it.up=Q.i>Q.i0}}else if(ch){it.mode='ch';it.ch=Q.ch;it.h=S.h||1;it.inv=Q.inv||0;delete it.lv;if(S.cb)it.cb=1;if(Q.fl)it.fl=Q.fl}else if(S.mode){it.mode=S.mode;it.i0=Q.i0;it.iv=Q.d+1;it.up=Q.i>Q.i0}
  if(!ok&&!iv&&!ch){const d=stepDiff(l,right);it.err=d===1?'lech1':d===2?'lech2':'khac'}else if(ok&&!S.mode&&rt>3000)it.slow=true;
  if(isFl()&&Q.fl){if(ok){if(++S.flRun>=2){S.fl=Math.max(FL_MIN,Math.round(S.fl*.85));S.flRun=0}}else{S.fl=Math.min(FL_MAX,Math.round(S.fl*1.2));S.flRun=0}}
  S.items.push(it);D.items.push(it);if(D.items.length>5000)D.items=D.items.slice(-5000);save();
  lock=true;{const kb=v=>$('letters').querySelector(`[data-l="${v}"]`),r=kb(right),w=ok?null:kb(l);if(r)r.classList.add('ok');if(w)w.classList.add('bad')}let wait=hold||160;
  if(!ok){wait=hold||400;if(rush){S.lives--;S.ps=Date.now()}}else if(rush){S.score++;S.maxT=Math.max(S.maxT,rushTier())}pStats();renderRush();renderTrack();
- setTimeout(()=>{for(const b of $('letters').children)b.classList.remove('ok','bad');lock=false;if(!S)return;S.n++;if(rush){if(S.ps){S.pause+=Date.now()-S.ps;S.ps=null}if(S.lives<=0)return finish(false,'lives')}if((S.base||S.cb)&&S.n>=BASE_N)return finish();pick()},wait)}
+ setTimeout(()=>{for(const b of $('letters').children)b.classList.remove('ok','bad');lock=false;if(!S)return;S.n++;if(rush){if(S.ps){S.pause+=Date.now()-S.ps;S.ps=null}if(S.lives<=0)return finish(false,'lives')}if(S.cb&&S.n>=BASE_N)return finish();pick()},wait)}
 $('stop').onclick=()=>finish(true);
 
-function finish(early,why){if(!S)return;clearTimeout(flT);$('drain').hidden=true;const s=S;S=null;const rush=s.mode==='rush';if(rush){why=why||(early?'quit':'time');if(s.ps){s.pause+=Date.now()-s.ps;s.ps=null}}const newPb=rush&&why!=='quit'&&s.score>0&&(s.pb0==null||s.score>s.pb0);
- {const ok=s.items.filter(x=>x.ok),mm=med(ok.map(x=>x.rt));track('session_end',{mode:aMode(s),level:s.mode==='ch'||s.base||MIX(s.mode)?null:D.level,is_baseline:!!(s.base||s.cb),stopped_early:!!early,n_questions:s.items.length,accuracy:s.items.length?Math.round(ok.length/s.items.length*100)/100:null,median_ms:mm==null?null:Math.round(mm),duration_s:Math.round((Date.now()-s.start)/1000),...(rush?{score:s.score,end_reason:why,is_new_pb:newPb,max_tier:s.maxT,lives_left:s.lives}:{})})}
+function finish(early,why){if(!S)return;if(MO)MO();melHush();clearTimeout(flT);$('drain').hidden=true;const s=S;S=null;const rush=s.mode==='rush';if(rush){why=why||(early?'quit':'time');if(s.ps){s.pause+=Date.now()-s.ps;s.ps=null}}const newPb=rush&&why!=='quit'&&s.score>0&&(s.pb0==null||s.score>s.pb0);
+ {const ok=s.items.filter(x=>x.ok),mm=med(ok.map(x=>x.rt));track('session_end',{mode:aMode(s),level:s.mode==='ch'||s.base||MIX(s.mode)?null:D.level,is_baseline:!!(s.base||s.cb),stopped_early:!!early,n_questions:s.items.length,accuracy:s.items.length?Math.round(ok.length/s.items.length*100)/100:null,median_ms:mm==null?null:Math.round(mm),duration_s:Math.round((Date.now()-s.start)/1000),...(rush?{score:s.score,end_reason:why,is_new_pb:newPb,max_tier:s.maxT,lives_left:s.lives}:{}),...(s.mel?{phrases:s.mel.a.filter((a,p)=>a.length===MEL[p].n.length).length,phrases_passed:MEL.filter((q,p)=>melPass(s.mel,p)).length}:{})})}
  if(!s.items.length){show('home');return}
  const its=s.items,acc=its.filter(x=>x.ok).length/its.length,m=med(its.filter(x=>x.ok).map(x=>x.rt));
  const prev=s.mode==='ch'?[...D.sessions].reverse().find(x=>x.mode==='ch'):[...D.sessions].reverse().find(x=>!x.base&&x.lv===D.level&&!!x.drill===!!s.drill&&(x.mode||null)===s.mode);
  const rec={id:s.id,start:s.start,end:Date.now(),base:s.base,drill:s.drill?1:0,mode:s.mode||undefined,lv:s.base||s.mode==='ch'?null:D.level,n:its.length,acc,med:m};if(s.mode==='ch'){rec.h=s.h||1;if(s.cb)rec.cb=1;if(s.fl)rec.fl=s.fl}
  if(s.mode==='fix'){rec.lv=null;rec.fix=s.fix}
  if(rush){rec.lv=null;rec.score=s.score;rec.why=why;rec.tier=s.maxT;rec.pb0=s.pb0;rec.newPb=newPb}
- let sugg=null;
- if(s.base){let hi=0;for(const lv of LEVELS){const g=its.filter(x=>x.lv===lv.n);const a=g.length?g.filter(x=>x.ok).length/g.length:0,m=med(g.filter(x=>x.ok).map(x=>x.rt));rec['acc'+lv.n]=a;rec['med'+lv.n]=m;if(a>=.8&&m!=null&&m<=2000)hi=lv.n}
-  sugg=0;for(const lv of LEVELS){if(lv.n<=hi)continue;const a=rec['acc'+lv.n],m=rec['med'+lv.n];if(!(a>=.8&&m!=null&&m<=2000)){sugg=lv.n;break}}sugg=sugg||4;rec.suggest=sugg;D.level=sugg}
- D.sessions.push(rec);save();if(s.base)setChanged();if(typeof syncAfter==='function')syncAfter();lastDrill=!!s.drill;lastMode=s.mode;renderRes(rec,its,prev,s.base,s.drill,s.mode,s.cb);instAfter(its,s.mode);remAfter(its,s.mode)}
+ if(s.base){let hi=0;for(const lv of LEVELS){const g=melScored(s.mel,lv.n-1),a=rec['acc'+lv.n]=g.length?g.filter(x=>x.ok).length/g.length:null,m=rec['med'+lv.n]=melMed(s.mel,lv.n-1);if(melPass(s.mel,lv.n-1)&&m!=null&&m<=2000)hi=lv.n}
+  rec.med=med(MEL.flatMap((q,p)=>melTimes(s.mel,p)));rec.suggest=D.level=Math.min(4,hi+1);rec.top=hi;rec.mel=1}
+ D.sessions.push(rec);save();if(s.base)setChanged();if(typeof syncAfter==='function')syncAfter();lastDrill=!!s.drill;lastMode=s.mode;lastMel=s.mel||null;renderRes(rec,its,prev,s.base,s.drill,s.mode,s.cb);instAfter(its,s.mode);remAfter(its,s.mode)}
+
+// ---- placement test: read a phrase note by note, hear it back, then see which tune it was
+let MO=null,lastMel=null,mT=[],mXs=[],mEls=[];
+const melScored=(M,p)=>M.a[p].filter((x,k)=>!melRep(p,k));
+const melPass=(M,p)=>{const g=melScored(M,p);return M.a[p].length===MEL[p].n.length&&g.filter(x=>x.ok).length/g.length>=.8};
+// the very first note is left out: its time includes reading the page
+const melTimes=(M,p)=>M.a[p].filter((x,k)=>x.ok&&!melRep(p,k)&&(p||k)).map(x=>x.rt),melMed=(M,p)=>med(melTimes(M,p));
+const soft=(...e)=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)e.forEach(x=>x.animate([{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)'}],{duration:480,easing:'ease-out'}))};
+function melHush(){if(!mT.length)return;mT.forEach(clearTimeout);mT=[];try{syn&&syn.releaseAll()}catch(e){}}
+function melNote(i,len){if(!D.sound)return;if(syn)playNote(i,len);else audioInit().then(()=>playNote(i,len))}
+function melPlay(p,on,end){melHush();let t=120;const b=6e4/MEL[p].bpm;MEL[p].n.forEach(([i,d],k)=>{const l=BEAT[d]*b;mT.push(setTimeout(()=>{on(k);melNote(i,l*.95/1000)},t));t+=l});mT.push(setTimeout(()=>{mT=[];end()},t+150))}
+// draws phrase p into a box; fw = staff width in VexFlow units, so that two boxes can show the same picture at different sizes
+function melDraw(p,box,el,fw){const V=window.VexFlow;if(!V){el.textContent=tr('loading');return null}const q=MEL[p],INK='#1D1230',bw=box.clientWidth,bh=box.clientHeight;if(!bw||!bh)return null;const sc=fw?bw/fw:Math.min(bw/252,bh/150),W=bw/sc,H=bh/sc;el.innerHTML='';
+ const r=new V.Renderer(el,V.Renderer.Backends.SVG);r.resize(bw,bh);const c=r.getContext();c.scale(sc,sc);c.setFillStyle(INK);c.setStrokeStyle(INK);
+ const m=10,cl=q.c==='t'?'treble':'bass',st=new V.Stave(m,H/2-62,W-2*m).addClef(cl).setBegBarType(V.Barline.type.NONE).setEndBarType(V.Barline.type.NONE);st.setStyle({strokeStyle:INK,fillStyle:INK,lineWidth:1});st.setContext(c).draw();
+ const ns=q.n.map(([i,d])=>{const n=new V.StaveNote({clef:cl,keys:[key(i)],duration:d.replace('.',''),dots:d.includes('.')?1:0,autoStem:true});n.setStyle({fillStyle:INK,strokeStyle:INK});try{n.setLedgerLineStyle({strokeStyle:INK,lineWidth:1.2})}catch(e){}if(d.includes('.'))V.Dot.buildAndAttach([n],{all:true});return n});
+ const all=[];ns.forEach((n,k)=>{if(q.bar.includes(k))all.push(new V.BarNote(V.Barline.type.SINGLE));all.push(n)});
+ const g=[];let run=[];const cut=()=>{if(run.length>1)g.push(run);run=[]};ns.forEach((n,k)=>{if(q.bar.includes(k))cut();if(q.n[k][1]==='8')run.push(n);else cut()});cut();const bm=g.map(x=>new V.Beam(x,true));
+ const v=new V.Voice({numBeats:4,beatValue:4}).setMode(V.Voice.Mode.SOFT).addTickables(all);new V.Formatter({softmaxFactor:4}).joinVoices([v]).format([v],W-2*m-(st.getNoteStartX()-m)-14);v.draw(c,st);bm.forEach(b=>b.setContext(c).draw());
+ return{xs:ns.map(n=>(n.getAbsoluteX()+n.getGlyphWidth()/2)*sc),els:ns.map(n=>n.getSVGElement())}}
+function melStaff(p){const d=melDraw(p,$('mBox'),$('mSvg'));mXs=d?d.xs:[];mEls=d?d.els:[]}
+// the melody as a constellation: the height of a star is the pitch
+function melStars(p,a,w,h,r){const is=MEL[p].n.map(x=>x[0]),lo=Math.min(...is),hi=Math.max(...is),X=k=>+(r+k*(w-2*r)/(is.length-1)).toFixed(1),Y=k=>+(h-r-(is[k]-lo)/(hi-lo)*(h-2*r)).toFixed(1);let o='';
+ for(let k=0;k<a.length-1;k++)if(a[k].ok&&a[k+1].ok)o+=`<path d="M${X(k)} ${Y(k)}L${X(k+1)} ${Y(k+1)}" opacity=".55"/>`;
+ a.forEach((x,k)=>o+=x.ok?star(X(k),Y(k),r):`<circle class="r" cx="${X(k)}" cy="${Y(k)}" r="${r-.6}"/>`);return`<svg class="tr-svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${o}</svg>`}
+const melLast=M=>M.p>=MEL.length-1||!melPass(M,M.p);
+function melPaint(hi){if(!S||!S.mel)return;const M=S.mel,{p,k,rev}=M,a=M.a[p],q=MEL[p],at=rev?hi:k;$('play').classList.toggle('isrev',rev);
+ mEls.forEach((e,n)=>e&&e.classList.toggle('done',!rev&&n<k));$('mCur').style.display=at==null||at>=mXs.length?'none':'';if(at!=null&&mXs[at]!=null)$('mCur').style.left=mXs[at]+'px';
+ $('mNm').innerHTML=rev?q.n.map(([i],n)=>`<span class="nm${a[n].ok?'':' x'}" style="left:${mXs[n]}px">${U(L[i%7])}</span>`).join(''):'';
+ const ok=a.filter(x=>x.ok).length;$('mTrk').innerHTML=a.length?melStars(p,a,Math.max(80,Math.min(232,$('play').clientWidth-190)),38,6):'';$('pOk').textContent=a.length?(rev?tr('mel.notes',{a:ok,n:q.n.length}):tr('pl.count',{a:ok,b:a.length-ok})):'';
+ $('pInfo').classList.remove('off');$('pInfo').textContent=rev?(melPass(M,p)?'':tr('mel.enough')):tr('mel.info',{p:p+1,c:CLEF[q.c]});
+ $('kbHint').textContent=rev?tr(melLast(M)?'mel.kbEnd':'mel.kbNext'):tr('pl.kb',{keys:'C D E F G A B'});
+ if(rev){const[t,sub]=melT(p);$('mRevT').textContent=t;$('mRevS').textContent=sub;$('mNext').textContent=tr(melLast(M)?'mel.end':'mel.next')}}
+function melAsk(){const{p,k}=S.mel;Q={c:MEL[p].c,i:MEL[p].n[k][0],lv:p+1,t0:performance.now()}}
+function melShow(){$('play').classList.remove('isrev');melStaff(S.mel.p);melAsk();melPaint()}
+function melAnswer(l,hold){const s=S,M=S.mel,{p,k}=M,right=L[Q.i%7],ok=l===right,rt=Math.round(performance.now()-Q.t0);M.a[p].push({ok,a:l,rt});
+ if(!melRep(p,k)){const it={t:Date.now(),s:S.id,c:Q.c,i:Q.i,lv:p+1,a:l,ok,rt,base:true};if(!ok){const d=stepDiff(l,right);it.err=d===1?'lech1':d===2?'lech2':'khac'}else if(rt>3000)it.slow=true;S.items.push(it);D.items.push(it);if(D.items.length>5000)D.items=D.items.slice(-5000);save()}
+ const kb=x=>$('letters').querySelector(`[data-l="${x}"]`);kb(right).classList.add('ok');if(!ok)kb(l).classList.add('bad');melNote(Q.i,1);lock=true;S.n++;melPaint();
+ const end=M.a[p].length===MEL[p].n.length;
+ setTimeout(()=>{for(const b of $('letters').children)b.classList.remove('ok','bad');lock=false;if(S!==s)return;M.k++;if(end){Q=null;melPaint();setTimeout(()=>{if(S===s)melReveal()},ok?350:0)}else{melAsk();melPaint()}},hold||(ok?150:400))}
+function melReveal(){const M=S.mel;M.rev=true;M.ready=performance.now()+400;melPaint();soft($('mRev'),$('mNm'),$('mFoot'));track('phrase_end',{phrase:M.p+1,n_right:M.a[M.p].filter(x=>x.ok).length,n_notes:M.a[M.p].length,passed:melPass(M,M.p)});melReplay()}
+function melReplay(){melPlay(S.mel.p,k=>melPaint(k),()=>melPaint())}
+function melNext(){const M=S&&S.mel;if(!M||!M.rev||performance.now()<M.ready)return;if(melLast(M))return finish();melHush();M.p++;M.k=0;M.rev=false;melShow();soft($('mBox'),$('mAsk'),$('pInfo'),$('letters'))}
+$('mNext').onclick=melNext;$('mReplay').onclick=()=>{if(S&&S.mel&&S.mel.rev){audioInit();melReplay()}};
+// lays the test screen out, unseen, behind the first-run home, so both show the same staff and the keys have the same size
+function melHome(){const P=$('play'),st=document.documentElement.style,h=$('hStaff');P.classList.remove('rush','isrev');P.classList.add('mel','pre');setPad();$('mNm').innerHTML='';const bw=$('mBox').clientWidth,bh=$('mBox').clientHeight;if(!bw||!bh)return;
+ st.setProperty('--pw',bw+'px');st.setProperty('--kh',$('letters').firstElementChild.offsetHeight+'px');h.innerHTML='<div class="mbox"><div class="mcur"></div><div></div></div>';
+ const box=h.firstChild,[cur,el]=box.children,hb=box.clientHeight,d=melDraw(0,box,el,bw/Math.min(bw/252,bh/150)),k=box.clientWidth/bw;if(d)Object.assign(cur.style,{left:d.xs[0]+'px',top:hb/2-bh*.34*k+'px',bottom:hb/2-bh*.31*k+'px'});
+ melStaff(0);$('mCur').style.left=(mXs[0]||0)+'px'}
+function melGo(){const H=$('home'),P=$('play'),box=e=>e.getBoundingClientRect(),still=matchMedia('(prefers-reduced-motion:reduce)').matches,a=box($('hStaff')),b=box($('hLetters'));
+ P.classList.remove('pre');P.classList.add('mo');H.classList.add('out');melAsk();melPaint();
+ const pp=$('mPaper'),c=box(pp),k=box($('letters')),E='cubic-bezier(.45,.05,.2,1)',T=still?1:1050,an=[],go=(el,f,o)=>an.push(el.animate(f,{fill:'both',easing:E,...o})),z=a.width/c.width,mid='0 50%',top='0 0';
+ go(pp,[{transform:`translate(${a.left-c.left}px,${a.top+a.height/2-c.top-c.height/2}px)`},{transform:'none'}],{duration:T,delay:140});
+ go(pp,[{transformOrigin:mid,transform:`scale(${z},${a.height/c.height})`},{transformOrigin:mid,transform:'none'}],{duration:T,delay:140,pseudoElement:'::before'});
+ go($('mBox'),[{transformOrigin:mid,transform:`scale(${z})`},{transformOrigin:mid,transform:'none'}],{duration:T,delay:140});
+ go($('letters'),[{transformOrigin:top,transform:`translate(${b.left-k.left}px,${b.top-k.top}px) scale(${b.width/k.width})`},{transformOrigin:top,transform:'none'}],{duration:T,delay:190});
+ go(H,still?[{opacity:1},{opacity:0}]:[{opacity:1,filter:'blur(0px)',transform:'none'},{opacity:0,filter:'blur(12px)',transform:'translateY(-14px)'}],{duration:still?200:820,delay:100,easing:'ease-in-out'});
+ [P.querySelector('.ptop'),$('mAsk'),$('pInfo'),$('pTrail'),$('kbHint')].forEach((e,i)=>go(e,still?[{opacity:0},{opacity:1}]:[{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)'}],{duration:still?200:620,delay:still?0:620+i*50,easing:'ease-out'}));
+ const done=()=>{if(!MO)return;MO=null;clearTimeout(t);an.forEach(x=>x.cancel());P.classList.remove('mo');H.classList.remove('out');show('play')},t=setTimeout(done,still?260:1480);MO=done}
+let mRz;addEventListener('resize',()=>{clearTimeout(mRz);mRz=setTimeout(()=>{if(MO)return;if(homeFirst()&&!S)melHome();else if(S&&S.mel){melStaff(S.mel.p);melPaint()}},120)});
+function renderMelRes(rec,its){const M=lastMel,g=rec.suggest-1,rt=p=>{const x=melScored(M,p);return x.filter(y=>y.ok).length+'/'+x.length},whole=p=>M.a[p].length===MEL[p].n.length,nmL=LEVELS[g].name;
+ $('rStats').innerHTML=nxStat(pct(rec.acc),tr('mel.acc'))+nxStat(sec(rec.med),tr('mel.each'))+nxStat(MEL.filter((q,p)=>melPass(M,p)).length+'/4',tr('mel.passed'));
+ const why=rec.top===4?tr('mel.whyAll'):!whole(g)?tr('mel.whyStop',{n:g+1}):!melPass(M,g)?tr('mel.whyAcc',{n:g+1,r:rt(g)}):tr('mel.whySlow',{n:g+1,r:rt(g),s:sec(melMed(M,g))});
+ $('rMain').innerHTML=`<div class="up"><p>${tr('mel.lv_h',{n:g+1,name:nmL.charAt(0).toLowerCase()+nmL.slice(1),why})}</p><p class="cap">${tr('res.rule')}</p></div>`;
+ $('rNotes').innerHTML=nxBlk(tr('mel.list'),'<div class="mrow" style="margin-top:10px">'+MEL.map((q,p)=>whole(p)?`<button data-p="${p}"><span class="c">${melStars(p,M.a[p],80,34,5)}</span><span class="g">${melT(p)[0]}<span class="cap">${tr('mel.row',{n:p+1,r:rt(p),s:sec(melMed(M,p))})}</span></span><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>`:`<div><span class="c"></span><span class="g">${tr('mel.none',{n:p+1})}<span class="cap">${tr(M.a[p].length?'mel.cut':'mel.noneS')}</span></span></div>`).join('')+'</div>')+eList(its,'mel.bad')}
+$('rNotes').addEventListener('click',e=>{const b=e.target.closest('.mrow button');if(!b)return;audioInit();const was=b.classList.contains('on');melHush();document.querySelectorAll('.mrow .on').forEach(x=>x.classList.remove('on'));if(was)return;b.classList.add('on');melPlay(+b.dataset.p,()=>{},()=>b.classList.remove('on'))});
 
 function noteStats(its){const by={};for(const x of its){const k=x.c+x.i;(by[k]=by[k]||[]).push(x)}
  return Object.entries(by).map(([k,v])=>({k,c:k[0],i:+k.slice(1),n:v.length,acc:v.filter(x=>x.ok).length/v.length,m:med(v.filter(x=>x.ok).map(x=>x.rt))}))}
@@ -932,13 +1038,13 @@ function eInsight(its){const bad=its.filter(x=>!x.ok);if(!bad.length)return`<div
  const zt=wz?`<p>${tr('zone',{z:tr('z.'+wz[0]),b:wz[1].b,n:wz[1].n})}</p>`:'';
  return`<div class="blk main"><span class="lab">${tr('fb2.main',{k:cnt[top],n:bad.length})}</span><h2 class="ttl">${tr('catT.'+top)}</h2><span class="mut">${tr('catS.'+pk)}</span>${bars}<details class="why"><summary>${tr('r2.why')}${CHEV}</summary><p>${tr('catP.'+pk,{d:det})}</p>${zt}</details></div>`}
 let eMinis=[];
-function eList(its){const bad=its.filter(x=>!x.ok),g={};for(const x of bad){const k=errKey(x)||('n:'+x.c+x.i);(g[k]=g[k]||[]).push(x)}
+function eList(its,ttl){const bad=its.filter(x=>!x.ok),g={};for(const x of bad){const k=errKey(x)||('n:'+x.c+x.i);(g[k]=g[k]||[]).push(x)}
  const groups=Object.entries(g).sort((a,b)=>b[1].length-a[1].length);eMinis=groups.map(([,v])=>v);if(!groups.length)return'';
  const li=groups.map(([k,v],n)=>{const x=v[0],t=qT(x),picks=[...new Set(v.map(y=>t==='iv'||t==='ch'?y.a:U(y.a)))].join(', ');
   const big=t==='note'?nm(x.i):t==='ch'?x.ch:ivShort(k.slice(2)),ttl=t==='note'?capF(posTxt(x.c,x.i))+', '+CLEF[x.c]:t==='ch'?capF(tr('rush.chord',{ch:x.ch})):capF(ivName(k.slice(2)));
   const pk=t==='iv'?tr('r2.ansIv',{a:picks}):tr('r2.ans',{a:picks})+(t==='note'&&v.every(y=>eCat(y)==='clef')?tr('r2.clef',{c:CLEF[x.c==='t'?'b':'t']}):'');
   return`<li${n>=5?' class="more" hidden':''}><details class="miss" data-n="${n}"><summary class="li"><span class="n-s">${big}</span><span class="g"><span>${ttl}</span><span class="cap">${pk}</span></span><span class="cap">${tr('err.times',{n:v.length})}</span>${CHEV}</summary><div class="more-in"><div class="mini"></div><div><p class="tip">${eTip(x)}</p><p class="cap">${tr('r2.legend')}</p></div></div></details></li>`}).join('');
- return nxBlk(tr('fb2.list'),`<ul class="rows">${li}</ul>${groups.length>5?`<button id="eMore" class="txt">${tr('r2.all',{n:groups.length})}</button>`:''}`)}
+ return nxBlk(tr(ttl||'fb2.list'),`<ul class="rows">${li}</ul>${groups.length>5?`<button id="eMore" class="txt">${tr('r2.all',{n:groups.length})}</button>`:''}`)}
 function miniStaff(el,v){const V=window.VexFlow;if(!V||!el)return;const x=v[0],t=qT(x),G='#1D1230',R='#A8322A',GV='#6A5877';
  const same=v.filter(y=>y.i===x.i&&y.i0===x.i0),picks=[...new Set((t==='ch'?v:same).map(eWrongPos))],W=t==='note'?[140,140,170][picks.length]||200:180,H=175;
  el.innerHTML='<div></div>';const rd=new V.Renderer(el.firstChild,V.Renderer.Backends.SVG);rd.resize(W,H);const ctx=rd.getContext();const sv=el.querySelector('svg');sv.setAttribute('viewBox','0 0 '+W+' '+H);el.firstChild.style.width='100%';sv.style.width='100%';sv.style.height='auto';
@@ -969,7 +1075,7 @@ function renderRushRes(rec,its){
  const ek=[...new Set(bad.map(errKey).filter(Boolean))],rf=$('rFix');rf.hidden=!ek.length;rf.textContent=tr('fix.rush');rf.onclick=()=>{track('fix_click',{from:'rush',n_errors:ek.length});audioInit();start(false,undefined,'fix',ek)};
  eDraw();show('res')}
 function renderRes(rec,its,prev,base,drill,mode,cb){const rush=mode==='rush';
- $('res').classList.toggle('isrush',rush);$('rTitle').hidden=rush;$('rFix').hidden=true;resScene(mode);$('again').textContent=tr(rush?'rush.again':mode==='fix'?'fix.again':'res.again');
+ $('res').classList.toggle('isrush',rush);$('rTitle').hidden=rush;$('rFix').hidden=true;resScene(mode);$('again').textContent=tr(base?'home.practise5':rush?'rush.again':mode==='fix'?'fix.again':'res.again');
  const b=$('done');b.innerHTML=nxi('bars',26);b.setAttribute('aria-label',tr('res.toProg'));b.title=tr('res.toProg');
  if(rush)return renderRushRes(rec,its);if(mode==='fix')return renderFixRes(rec,its);
  resHead(base||cb?'base':mode||(drill?'drill':'practice'),tr(mode==='ch'?(cb?'res.chBase':'res.ch'):mode==='iv'?'res.iv':mode==='rel'?'res.rel':base?'res.base':drill?'res.drill':'res.practice'));
@@ -977,8 +1083,8 @@ function renderRes(rec,its,prev,base,drill,mode,cb){const rush=mode==='rush';
  const grp=f=>{const g={};for(const x of its){const k=f(x);(g[k]=g[k]||[]).push(x)}return worst(Object.entries(g).map(([k,v])=>({k,n:v.length,acc:v.filter(x=>x.ok).length/v.length,m:med(v.filter(x=>x.ok).map(x=>x.rt))})))};
  let wv='–';if(mode==='ch'){const w=grp(x=>x.ch);if(w)wv=w.k}else if(mode){const w=grp(x=>x.iv+(x.up?'u':'d'));if(w)wv=ivShort(w.k)}else{const w=worst(noteStats(its));if(w)wv=nm(w.i)}
  $('rStats').innerHTML=nxStat(pct(rec.acc),tr('res.accSub',{n:its.length}))+nxStat(sec(rec.med),dl)+nxStat(wv,tr(wv==='–'?'r2.few':mode&&mode!=='ch'?'r2.worstIv':'r2.worst'));
+ if(base){$('rTitle').innerHTML='<span class="sro">'+tr('res.base')+'. </span>'+tr('mel.head_h',{n:rec.suggest});renderMelRes(rec,its);eDraw();show('res');soft(document.querySelector('#res .rgrid'));return}
  const sl=its.filter(x=>x.slow).length,up=[];let h='';
- if(base)up.push(`<p>${tr('res.suggest_h',{n:rec.suggest,name:LEVELS[rec.suggest-1].name})}</p><p class="cap">${LEVELS.map(l=>tr('lvl',{n:l.n})+': '+pct(rec['acc'+l.n])+', '+sec(rec['med'+l.n])).join('<br>')}</p><p class="cap">${tr('res.rule')}</p>`);
  if(cb)up.push(`<p><b>${tr('res.chMark',{acc:pct(rec.acc),s:sec(rec.med)})}</b></p><p class="cap">${tr('res.chNext')}</p>`);
  if(mode==='ch'&&!cb&&chReady(rec.h||1))up.push(`<p>${tr({2:'res.chPass2',3:'res.chPass3'}[rec.h||1]||'res.chPass_h')}</p>`);
  if(!base&&!mode&&D.level<4&&levelReady(D.level))up.push(`<p><b>${tr('res.ready',{n:D.level+1})}</b></p><button id="up" class="btn-o">${tr('res.up',{n:D.level+1})}</button>`);
@@ -1179,7 +1285,7 @@ renderAcct();
 
 // ---- analytics (PostHog, anonymous; see README "Số liệu sử dụng")
 // Only behaviour events, never email or account id. Events wait in localStorage when offline.
-const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v31';
+const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v32';
 let aid=null,aFirst=false,aQ=[],aBusy=false,aLast=Date.now(),aOff=false,aErrN=0,aFly=new Set();const AOFF_KEY='docnot.statsOff';
 try{aOff=localStorage.getItem(AOFF_KEY)==='1'}catch(e){}
 try{aid=localStorage.getItem(AID_KEY);aQ=JSON.parse(localStorage.getItem(AQ_KEY))||[]}catch(e){}
