@@ -19,11 +19,11 @@ Thẻ hiện ở ba lúc: màn kết quả khi đã từng tập vào một ngà
 
 ## Nhắc tập mỗi ngày (web push)
 
-Đang chạy thử: chỉ máy nào bật chế độ thử mới thấy (bấm 5 lần liền vào chữ "Cài đặt" ở đầu bảng Cài đặt; bấm 5 lần nữa để tắt).
+Mở cho mọi người từ 1/1/2027. Thẻ hỏi và bảng Nhắc tập đều nói rõ app lưu gì; đổi dữ liệu lưu thì sửa cả `rem.keep` và `rem.keepB`.
 
 - **App** (`docnot.rem`, riêng từng máy): thẻ hỏi ở màn kết quả sau phiên từ 20 câu, nghỉ 3 phiên sau "Để sau", hiện tối đa 3 lần, không bao giờ cạnh thẻ mời thêm ra màn hình chính. iPhone chỉ nhận được khi mở app từ màn hình chính.
 - **Gửi**: `supabase/remind.sql` (bảng, luật chọn máy đến giờ, lịch mỗi phút) và `supabase/functions/remind` (Edge Function, tắt Verify JWT). Hôm nào tập rồi thì không gửi, mỗi ngày tối đa một lần, ngày thứ 7 không tập gửi câu tạm nghỉ rồi thôi cho tới khi tập lại.
-- Lưu trên máy chủ: địa chỉ nhận thông báo, giờ nhắc, múi giờ, ngôn ngữ, ngày tập gần nhất, chuỗi ngày, nốt chậm nhất của phiên gần nhất. Không gắn với tài khoản. Tắt nhắc là xóa dòng đó.
+- Lưu trên máy chủ: địa chỉ nhận thông báo, giờ nhắc, múi giờ, ngôn ngữ, ngày tập gần nhất, chuỗi ngày, nốt chậm nhất của phiên gần nhất. Không gắn với tài khoản. Tắt nhắc là xóa dòng đó; mất mạng lúc tắt thì app xóa lại ở lần mở sau.
 - Function tự tạo cặp khóa ký thông báo ở lần gọi đầu và giữ trong bảng `push_conf`. Đừng xóa bảng này: mất khóa thì mọi máy phải bật nhắc lại.
 - Event: `reminder_card_shown`, `reminder_card_later`, `reminder_permission`, `reminder_on`, `reminder_off`, `reminder_time`, `reminder_open`, `reminder_error`.
 

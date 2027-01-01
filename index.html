@@ -126,7 +126,7 @@ body{background:var(--ground)}
 .rem .hd b{font:600 26px/1.08 var(--disp);text-wrap:balance}.rem .hd p{margin-top:6px}
 .rem.on{flex-direction:row;align-items:center}.rem.on b{font:600 17px/1.25 var(--sans)}.rem.on p{margin-top:3px}.rem.on>svg{width:36px;height:36px;flex:none;color:var(--accent)}.nx .rem.on .tm{min-width:0;min-height:44px;justify-content:center;padding:0 4px;border:0;background:none;color:var(--accent);font:600 15px/1.2 var(--sans)}
 #remBody .stOpt{min-height:64px;border-top:1px solid var(--line)}#remBody .tr0{display:flex;align-items:center;gap:12px;min-height:72px;border-top:1px solid var(--line);font:600 16px/1.2 var(--sans)}#remBody .tr0>span{flex:1}.nx #remBody .tm{min-width:0;min-height:52px;justify-content:center;padding:0 16px;font:600 28px/1 var(--disp)}
-#remBody>.cap{border-top:1px solid var(--line);padding-top:16px;font-size:14px;line-height:1.45}#remBody .err{color:var(--wrong);border:0;padding-top:10px}#remBody>p.mut{margin:4px 0 16px}#remBody>p b{font-weight:600;color:var(--ink)}#remBody .btn,#remBody .btn-o{width:100%}#remBody .cap+.btn-o,#remBody .err+.btn-o{margin-top:16px}
+#remBody>.cap{border-top:1px solid var(--line);padding-top:16px;font-size:14px;line-height:1.45}#remBody .err{color:var(--wrong);border:0;padding-top:10px}#remBody>p.mut{margin:4px 0 16px}#remBody>p b{font-weight:600;color:var(--ink)}#remBody .btn,#remBody .btn-o{width:100%}.rem .luu{margin:0;font-size:13px;line-height:1.4;color:var(--ink-muted)}#remBody .luuB{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;font-size:14px;line-height:1.45;color:var(--ink-muted)}#remBody .luuB b{display:block;margin-bottom:4px}
 /* home */
 .nx [hidden]{display:none!important}
 .nx .scene{position:absolute;inset:0 0 auto;height:var(--sh);overflow:hidden}.nx .scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
@@ -383,8 +383,8 @@ const $=id=>document.getElementById(id);
 // ---- text: every on-screen string lives here. Add new keys to vi first; en falls back to vi if a key is missing.
 // A value is a string with {name} slots, or a function p=>string (for plurals). Values may contain HTML only where noted (_h keys).
 const STR={vi:{
- 'rem.title':'Nhắc tập','rem.ask':'Mai nhắc bạn tập nhé?','rem.askB':'Mỗi ngày một lần. Hôm nào tập rồi thì không nhắc.','rem.yes':'Bật nhắc','rem.change':'Đổi giờ','rem.onT':'Mai gặp lại lúc {t}','rem.onB':'Muốn tắt thì vào Cài đặt.','rem.daily':'Nhắc tập mỗi ngày','rem.time':'Giờ nhắc','rem.cap':'Hôm nào tập rồi thì không nhắc. Bảy ngày liền không tập thì tự ngừng.',
- 'rem.blockI_h':'iPhone đang chặn thông báo của Clefinitely. Để bật lại, mở <b>Cài đặt</b> của iPhone, chọn <b>Thông báo</b>, chọn <b>Clefinitely</b>, rồi bật <b>Cho phép thông báo</b>.','rem.blockB_h':'Trình duyệt đang chặn thông báo của Clefinitely. Mở phần cài đặt trang web của trình duyệt, cho phép <b>Thông báo</b> cho clefinitely.com, rồi mở lại app.','rem.needApp':'Trên iPhone, app chỉ gửi được lời nhắc khi nằm ngoài màn hình chính. Thêm app xong, mở từ đó rồi bật nhắc.','rem.fail':'Chưa bật được lời nhắc. Kiểm tra mạng rồi thử lại.','rem.test':'Gửi thử một lời nhắc',
+ 'rem.title':'Nhắc tập','rem.ask':'Mai nhắc bạn tập nhé?','rem.askB':'Mỗi ngày một lần. Hôm nào tập rồi thì không nhắc.','rem.keep':'Để nhắc, app lưu giờ nhắc và kết quả lần tập gần nhất. Tắt nhắc là xóa.','rem.keepT':'App lưu gì để nhắc?','rem.keepB':'Giờ nhắc, múi giờ, ngôn ngữ, ngày tập gần nhất, chuỗi ngày, nốt chậm nhất và địa chỉ nhận thông báo của máy này. Không kèm tên hay email. Tắt nhắc là xóa hết.','rem.yes':'Bật nhắc','rem.change':'Đổi giờ','rem.onT':'Mai gặp lại lúc {t}','rem.onB':'Muốn tắt thì vào Cài đặt.','rem.daily':'Nhắc tập mỗi ngày','rem.time':'Giờ nhắc','rem.cap':'Hôm nào tập rồi thì không nhắc. Bảy ngày liền không tập thì tự ngừng.',
+ 'rem.blockI_h':'iPhone đang chặn thông báo của Clefinitely. Để bật lại, mở <b>Cài đặt</b> của iPhone, chọn <b>Thông báo</b>, chọn <b>Clefinitely</b>, rồi bật <b>Cho phép thông báo</b>.','rem.blockB_h':'Trình duyệt đang chặn thông báo của Clefinitely. Mở phần cài đặt trang web của trình duyệt, cho phép <b>Thông báo</b> cho clefinitely.com, rồi mở lại app.','rem.needApp':'Trên iPhone, app chỉ gửi được lời nhắc khi nằm ngoài màn hình chính. Thêm app xong, mở từ đó rồi bật nhắc.','rem.fail':'Chưa bật được lời nhắc. Kiểm tra mạng rồi thử lại.',
  'inst.card':'Thêm Clefinitely ra màn hình chính','inst.cardB':'Mai chạm một lần là tập tiếp, không phải tìm lại link.','inst.resT':'Mai gặp lại nốt {n} nhé','inst.resB':'Đây là nốt chậm nhất hôm nay: {s}. Để app ngoài màn hình chính, mai chạm một lần là vào tập.','inst.upT':'Bạn vừa lên cấp {n}','inst.upB':'Để app ngoài màn hình chính, mai chạm một lần là vào tập, không phải tìm lại link.','inst.accT':'Giờ đưa app ra màn hình chính','inst.accB':'Mở app từ đó, đăng nhập lại một lần là thấy đủ kết quả của bạn.','inst.accBa':'Mở app từ đó là thấy đủ kết quả của bạn.','inst.how':'Xem cách thêm','inst.now':'Thêm ngay','inst.later':'Để sau','inst.title':'Thêm ra màn hình chính','inst.ok':'Đã hiểu','inst.done':'Đã thêm Clefinitely ra màn hình chính.',
  'inst.s27_h':'Bấm nút Menu bên trái địa chỉ trang, chọn <b>Chia sẻ</b>','inst.s26_h':'Bấm nút ⋯ bên phải địa chỉ trang, chọn <b>Chia sẻ</b>','inst.s18_h':'Bấm nút <b>Chia sẻ</b> ở cạnh dưới màn hình','inst.sOther_h':'Bấm nút <b>Chia sẻ</b> cạnh địa chỉ trang',
  'inst.s2_h':'Cuộn xuống, chọn <b>Thêm vào Màn hình chính</b>','inst.s2':'Thêm vào Màn hình chính','inst.s3_h':'Bấm <b>Thêm</b> ở góc trên','inst.add':'Thêm',
@@ -465,8 +465,8 @@ const STR={vi:{
  'a.backProg':'Về Tiến độ','data.title':'Tài khoản và sao lưu'
 },
 en:{
- 'rem.title':'Practice reminder','rem.ask':'Remind you tomorrow?','rem.askB':'Once a day, only if you haven’t practiced yet.','rem.yes':'Remind me','rem.change':'Change','rem.onT':'See you tomorrow at {t}','rem.onB':'Turn it off in Settings.','rem.daily':'Daily practice reminder','rem.time':'Time','rem.cap':'No reminder on days you’ve already practiced. Stops by itself after seven days without practice.',
- 'rem.blockI_h':'Your iPhone is blocking notifications from Clefinitely. To turn them on, open the iPhone’s <b>Settings</b>, tap <b>Notifications</b>, then <b>Clefinitely</b>, and turn on <b>Allow Notifications</b>.','rem.blockB_h':'Your browser is blocking notifications from Clefinitely. Open its site settings, allow <b>Notifications</b> for clefinitely.com, then reopen the app.','rem.needApp':'On iPhone, reminders only work when the app is on your Home Screen. Add it, open it from there, then turn reminders on.','rem.fail':'Couldn’t turn on the reminder. Check your connection and try again.','rem.test':'Send a test reminder',
+ 'rem.title':'Practice reminder','rem.ask':'Remind you tomorrow?','rem.askB':'Once a day, only if you haven’t practiced yet.','rem.keep':'To remind you, the app stores your reminder time and last practice result. Turning it off deletes them.','rem.keepT':'What does the app store?','rem.keepB':'Your reminder time, time zone, language, last practice day, streak, slowest note and this device’s notification address. No name or email. Turning reminders off deletes it all.','rem.yes':'Remind me','rem.change':'Change','rem.onT':'See you tomorrow at {t}','rem.onB':'Turn it off in Settings.','rem.daily':'Daily practice reminder','rem.time':'Time','rem.cap':'No reminder on days you’ve already practiced. Stops by itself after seven days without practice.',
+ 'rem.blockI_h':'Your iPhone is blocking notifications from Clefinitely. To turn them on, open the iPhone’s <b>Settings</b>, tap <b>Notifications</b>, then <b>Clefinitely</b>, and turn on <b>Allow Notifications</b>.','rem.blockB_h':'Your browser is blocking notifications from Clefinitely. Open its site settings, allow <b>Notifications</b> for clefinitely.com, then reopen the app.','rem.needApp':'On iPhone, reminders only work when the app is on your Home Screen. Add it, open it from there, then turn reminders on.','rem.fail':'Couldn’t turn on the reminder. Check your connection and try again.',
  'inst.card':'Add Clefinitely to your Home Screen','inst.cardB':'Pick up tomorrow with one tap. No need to find the link again.','inst.resT':'Meet {n} again tomorrow','inst.resB':'Your slowest note today: {s}. With the app on your Home Screen, it’s one tap away.','inst.upT':'You just reached level {n}','inst.upB':'Keep the app on your Home Screen and start tomorrow with one tap. No link to find.','inst.accT':'Now add it to your Home Screen','inst.accB':'Open it from there and sign in once more to see all your results.','inst.accBa':'Open it from there to see all your results.','inst.how':'Show me how','inst.now':'Add now','inst.later':'Not now','inst.title':'Add to your Home Screen','inst.ok':'Got it','inst.done':'Clefinitely is on your Home Screen.',
  'inst.s27_h':'Tap the menu button left of the web address, then <b>Share</b>','inst.s26_h':'Tap ⋯ right of the web address, then <b>Share</b>','inst.s18_h':'Tap <b>Share</b> at the bottom of the screen','inst.sOther_h':'Tap <b>Share</b> next to the web address',
  'inst.s2_h':'Scroll down and tap <b>Add to Home Screen</b>','inst.s2':'Add to Home Screen','inst.s3_h':'Tap <b>Add</b> at the top','inst.add':'Add',
@@ -1179,7 +1179,7 @@ renderAcct();
 
 // ---- analytics (PostHog, anonymous; see README "Số liệu sử dụng")
 // Only behaviour events, never email or account id. Events wait in localStorage when offline.
-const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v30';
+const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v31';
 let aid=null,aFirst=false,aQ=[],aBusy=false,aLast=Date.now(),aOff=false,aErrN=0,aFly=new Set();const AOFF_KEY='docnot.statsOff';
 try{aOff=localStorage.getItem(AOFF_KEY)==='1'}catch(e){}
 try{aid=localStorage.getItem(AID_KEY);aQ=JSON.parse(localStorage.getItem(AQ_KEY))||[]}catch(e){}
@@ -1290,8 +1290,8 @@ window.addEventListener('appinstalled',()=>{track('app_installed');iDone();toast
 const iAsk=/[?&]install=1/.test(location.search);if(iAsk)try{history.replaceState(history.state,'',location.pathname)}catch(e){}
 
 // ---- daily reminder (web push). The schedule and the texts live in supabase/ (remind.sql, functions/remind).
-// docnot.rem = {on, at, shown, wait, done, trial}: at = minutes in the day; the card shows at most 3 times, 3 sessions of quiet after "Để sau".
-// While it is on trial, only devices with trial = 1 see it: tap the "Cài đặt" title 5 times.
+// docnot.rem = {on, at, shown, wait, done, off}: at = minutes in the day; the card shows at most 3 times, 3 sessions of quiet after "Để sau".
+// off = address the server could not be told to delete yet (no network); tried again at load and when back online.
 const R_KEY='docnot.rem',R_URL=SB_URL+'/functions/v1/remind',R_MIN=20,R_MAX=3,R_WAIT=3;let rBusy=false,rMsg='',rTm=0;
 const rKeep=()=>{try{localStorage.setItem(R_KEY,JSON.stringify(rSt))}catch(e){}};
 const rCan=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,rNeedApp=()=>!rCan()&&iOS()&&!aStandalone();
@@ -1301,7 +1301,7 @@ const rNow=()=>{const d=new Date();return Math.min(Math.round((d.getHours()*60+d
 async function rCall(b){const r=await fetch(R_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify(b)});if(!r.ok)throw new Error('remind '+b.do+' '+r.status);return r.json()}
 async function rSub(make){const g=await navigator.serviceWorker.ready;let s=await g.pushManager.getSubscription();if(!s&&make){const k=(await rCall({do:'key'})).key;s=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))})}return s}
 // Tell the server the time, the last practice day, the streak and the slowest note of the last session.
-async function remSave(){const s=await rSub(true),k=s.toJSON().keys,d=new Date(Math.max(0,...D.sessions.map(x=>x.start))||Date.now());
+async function remSave(){const s=await rSub(true);if(rSt.off===s.endpoint){delete rSt.off;rKeep()}const k=s.toJSON().keys,d=new Date(Math.max(0,...D.sessions.map(x=>x.start))||Date.now());
  await rCall({do:'save',endpoint:s.endpoint,p256dh:k.p256dh,auth:k.auth,at_min:rAt(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',lang:LANG,last_day:d.getFullYear()+'-'+r2(d.getMonth()+1)+'-'+r2(d.getDate()),streak:streak(),note:rSt.note||null,note_ms:rSt.ms||null})}
 const remSync=()=>{if(rLive())remSave().catch(()=>{})};
 async function remOn(from){if(rBusy)return;rBusy=true;rMsg='';let p='default';
@@ -1309,7 +1309,8 @@ async function remOn(from){if(rBusy)return;rBusy=true;rMsg='';let p='default';
  track('reminder_permission',{from,result:p});
  if(p==='granted'){rSt.at=rAt();rSt.on=1;try{await remSave();track('reminder_on',{from,at:rSt.at})}catch(e){rSt.on=0;rMsg=tr('rem.fail');track('reminder_error',{message:aClean(e&&e.message)})}}else if(p==='denied')rSt.done=1;
  rKeep();rBusy=false;remRow();if($('remDlg').open)remBody();else if(rSt.on)remCard();else if(rMsg)toast(rMsg);else if(p==='denied')$('remCard').hidden=true;else remLater()}
-async function remOff(from){rSt.on=0;rSt.done=1;rKeep();remRow();track('reminder_off',{from});try{const s=await rSub(false);if(s){try{await rCall({do:'off',endpoint:s.endpoint})}catch(e){}await s.unsubscribe()}}catch(e){}}
+async function remOff(from){rSt.on=0;rSt.done=1;rKeep();remRow();track('reminder_off',{from});try{const s=await rSub(false);if(s){rSt.off=s.endpoint;rKeep();await rGone();await s.unsubscribe()}}catch(e){}}
+async function rGone(){const u=rSt.off;if(!u)return;try{await rCall({do:'off',endpoint:u});if(rSt.off===u){delete rSt.off;rKeep()}}catch(e){}}
 function remLater(){rSt.wait=R_WAIT;rKeep();$('remCard').hidden=true}
 // a real time field lies invisibly over the button, so each device shows its own time picker
 const rPick=inner=>`<label class="tm">${inner}<input type="time" aria-label="${tr('rem.time')}" value="${r2(rAt()/60|0)}:${r2(rAt()%60)}"></label>`;
@@ -1317,26 +1318,24 @@ function rPickOn(el,redraw){const i=el.querySelector('input[type=time]');i.oncli
  i.onchange=()=>{const m=/^(\d\d):(\d\d)/.exec(i.value);if(!m)return;rSt.at=+m[1]*60+ +m[2];rKeep();remRow();if(rLive()){clearTimeout(rTm);rTm=setTimeout(()=>{remSync();track('reminder_time',{at:rSt.at})},800)}redraw()}}
 function remCard(){const el=$('remCard'),on=rLive();el.classList.toggle('on',on);
  el.innerHTML=on?`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7Q21.69 18.31 33 20Q21.69 21.69 20 33Q18.31 21.69 7 20Q18.31 18.31 20 7Z" fill="currentColor"/><circle cx="32" cy="9" r="1.4" fill="currentColor"/><circle cx="8" cy="31" r="1.1" fill="currentColor"/></svg><div><b>${tr('rem.onT',{t:rTime(rAt())})}</b><p>${tr('rem.onB')}</p></div>`+rPick(tr('rem.change'))
-  :`<div class="hd">${rPick(`<span class="n-l">${rTime(rAt())}</span><span class="cap">${tr('rem.change')}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></span>`)}<div><b>${tr('rem.ask')}</b><p>${tr('rem.askB')}</p></div></div><div class="bt"><button class="yes">${tr('rem.yes')}</button><button class="no">${tr('inst.later')}</button></div>`;
+  :`<div class="hd">${rPick(`<span class="n-l">${rTime(rAt())}</span><span class="cap">${tr('rem.change')}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></span>`)}<div><b>${tr('rem.ask')}</b><p>${tr('rem.askB')}</p></div></div><div class="bt"><button class="yes">${tr('rem.yes')}</button><button class="no">${tr('inst.later')}</button></div><p class="luu">${tr('rem.keep')}</p>`;
  el.hidden=false;rPickOn(el,remCard);if(on)return;el.querySelector('.yes').onclick=()=>remOn('card');el.querySelector('.no').onclick=()=>{track('reminder_card_later',{n_shown:rSt.shown});remLater()}}
 // after each session: update the server if it is on, else maybe ask. Never next to the install card.
 function remAfter(its,mode){$('remCard').hidden=true;const w=iSlow(its,mode);rSt.note=w?nm(w.i):null;rSt.ms=w?Math.round(w.m):null;if(rSt.wait>0)rSt.wait--;rKeep();if(rSt.on)return remSync();
- if(!rSt.trial||!rCan()||Notification.permission==='denied'||rSt.done||rSt.wait>0||(rSt.shown||0)>=R_MAX||its.length<R_MIN||!$('instCard').hidden)return;
+ if(!rCan()||Notification.permission==='denied'||rSt.done||rSt.wait>0||(rSt.shown||0)>=R_MAX||its.length<R_MIN||!$('instCard').hidden)return;
  rSt.shown=(rSt.shown||0)+1;rSt.at=null;rKeep();remCard();track('reminder_card_shown',{n_shown:rSt.shown})}
-function remRow(){$('remRow').hidden=!rSt.trial||!(rCan()||rNeedApp());$('remVal').textContent=rLive()?rTime(rAt()):tr('set.off')}
+function remRow(){$('remRow').hidden=!(rCan()||rNeedApp());$('remVal').textContent=rLive()?rTime(rAt()):tr('set.off')}
 function remBody(){const b=$('remBody'),on=rLive();
  if(rNeedApp()){b.innerHTML=`<p class="mut">${tr('rem.needApp')}</p><button class="btn">${tr('inst.how')}</button>`;b.querySelector('button').onclick=()=>{$('remDlg').close();instGo('reminder')};return}
  if(Notification.permission==='denied'){b.innerHTML=`<p class="mut">${tr(iOS()?'rem.blockI_h':'rem.blockB_h')}</p><button class="btn-o">${tr('inst.ok')}</button>`;b.querySelector('button').onclick=()=>$('remDlg').close();return}
- b.innerHTML=`<label class="stOpt"><span>${tr('rem.daily')}</span><input type="checkbox"${on?' checked':''}></label><div class="tr0"><span>${tr('rem.time')}</span>${rPick(rTime(rAt()))}</div><p class="cap">${tr('rem.cap')}</p>${rMsg?`<p class="cap err" role="alert">${rMsg}</p>`:''}${on&&rSt.trial?`<button class="btn-o">${tr('rem.test')}</button>`:''}`;
- b.querySelector('[type=checkbox]').onchange=e=>{rMsg='';e.target.checked?remOn('settings'):remOff('settings').then(remBody)};rPickOn(b,remBody);
- const t=b.querySelector('.btn-o');if(t)t.onclick=async()=>{t.disabled=true;try{await remSave();const s=await rSub(false),r=await rCall({do:'test',endpoint:s.endpoint});rMsg=r.status>=200&&r.status<300?'':'Lỗi '+r.status}catch(e){rMsg=String(e.message||e)}remBody()}}
+ b.innerHTML=`<label class="stOpt"><span>${tr('rem.daily')}</span><input type="checkbox"${on?' checked':''}></label><div class="tr0"><span>${tr('rem.time')}</span>${rPick(rTime(rAt()))}</div><p class="cap">${tr('rem.cap')}</p>${rMsg?`<p class="cap err" role="alert">${rMsg}</p>`:''}<p class="luuB"><b>${tr('rem.keepT')}</b>${tr('rem.keepB')}</p>`;
+ b.querySelector('[type=checkbox]').onchange=e=>{rMsg='';e.target.checked?remOn('settings'):remOff('settings').then(remBody)};rPickOn(b,remBody);}
 function remLang(){remRow();if(!$('remCard').hidden)remCard();if($('remDlg').open)remBody();remSync()}
 $('remRow').onclick=()=>{$('setDlg').close();rMsg='';remBody();$('remDlg').showModal()};
 $('remClose').onclick=()=>$('remDlg').close();$('remDlg').addEventListener('click',e=>{if(e.target===$('remDlg'))$('remDlg').close()});
-{let n=0,t=0;$('setTtl').onclick=()=>{if(Date.now()-t>1500)n=0;t=Date.now();if(++n<5)return;n=0;rSt.trial=rSt.trial?0:1;rKeep();remRow();if(!rSt.trial&&rSt.on)remOff('trial')}}
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='nhac')track('reminder_open',{cold:false})});
 if(location.hash==='#nhac'){track('reminder_open',{cold:true});try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}
-window.addEventListener('online',remSync);remRow();remSync();
+window.addEventListener('online',()=>{remSync();rGone()});remRow();remSync();rGone();
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
