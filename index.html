@@ -889,8 +889,15 @@ const soft=(...e)=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)e.
 function melHush(){if(!mT.length)return;mT.forEach(clearTimeout);mT=[];try{syn&&syn.releaseAll()}catch(e){}}
 function melNote(i,len){if(!D.sound)return;if(syn)playNote(i,len);else audioInit().then(()=>playNote(i,len))}
 function melPlay(p,on,end){melHush();let t=120;const b=6e4/MEL[p].bpm;MEL[p].n.forEach(([i,d],k)=>{const l=BEAT[d]*b;mT.push(setTimeout(()=>{on(k);melNote(i,l*.95/1000)},t));t+=l});mT.push(setTimeout(()=>{mT=[];end()},t+150))}
+// VexFlow measures glyphs on a canvas. Until its music font is decoded (first visit, slower on iPhone) the widths are wrong and
+// the note heads come apart from their stems, so the first drawing waits until a note head measures right (0.295 em in Bravura)
+let vfOk=false;
+(async()=>{const t0=performance.now(),fit=()=>{const c=document.createElement('canvas').getContext('2d');c.font='100px Bravura';return Math.abs(c.measureText('\uE0A4').width-29.5)<3};
+ try{await Promise.race([document.fonts.load('40px Bravura','\uE0A4'),new Promise(r=>setTimeout(r,4000))])}catch(e){}
+ while(!fit()&&performance.now()-t0<4000)await new Promise(r=>setTimeout(r,30));
+ vfOk=true;melRedraw()})();
 // draws phrase p into a box; fw = staff width in VexFlow units, so that two boxes can show the same picture at different sizes
-function melDraw(p,box,el,fw){const V=window.VexFlow;if(!V){el.textContent=tr('loading');return null}const q=MEL[p],INK='#1D1230',bw=box.clientWidth,bh=box.clientHeight;if(!bw||!bh)return null;const sc=fw?bw/fw:Math.min(bw/252,bh/150),W=bw/sc,H=bh/sc;el.innerHTML='';
+function melDraw(p,box,el,fw){const V=window.VexFlow;if(!V){el.textContent=tr('loading');return null}if(!vfOk){el.innerHTML='';return null}const q=MEL[p],INK='#1D1230',bw=box.clientWidth,bh=box.clientHeight;if(!bw||!bh)return null;const sc=fw?bw/fw:Math.min(bw/252,bh/150),W=bw/sc,H=bh/sc;el.innerHTML='';
  const r=new V.Renderer(el,V.Renderer.Backends.SVG);r.resize(bw,bh);const c=r.getContext();c.scale(sc,sc);c.setFillStyle(INK);c.setStrokeStyle(INK);
  const m=10,cl=q.c==='t'?'treble':'bass',st=new V.Stave(m,H/2-62,W-2*m).addClef(cl).setBegBarType(V.Barline.type.NONE).setEndBarType(V.Barline.type.NONE);st.setStyle({strokeStyle:INK,fillStyle:INK,lineWidth:1});st.setContext(c).draw();
  const ns=q.n.map(([i,d])=>{const n=new V.StaveNote({clef:cl,keys:[key(i)],duration:d.replace('.',''),dots:d.includes('.')?1:0,autoStem:true});n.setStyle({fillStyle:INK,strokeStyle:INK});try{n.setLedgerLineStyle({strokeStyle:INK,lineWidth:1.2})}catch(e){}if(d.includes('.'))V.Dot.buildAndAttach([n],{all:true});return n});
@@ -937,7 +944,8 @@ function melGo(){const H=$('home'),P=$('play'),box=e=>e.getBoundingClientRect(),
  go(H,still?[{opacity:1},{opacity:0}]:[{opacity:1,filter:'blur(0px)',transform:'none'},{opacity:0,filter:'blur(12px)',transform:'translateY(-14px)'}],{duration:still?200:820,delay:100,easing:'ease-in-out'});
  [P.querySelector('.ptop'),$('mAsk'),$('pInfo'),$('pTrail'),$('kbHint')].forEach((e,i)=>go(e,still?[{opacity:0},{opacity:1}]:[{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)'}],{duration:still?200:620,delay:still?0:620+i*50,easing:'ease-out'}));
  const done=()=>{if(!MO)return;MO=null;clearTimeout(t);an.forEach(x=>x.cancel());P.classList.remove('mo');H.classList.remove('out');show('play')},t=setTimeout(done,still?260:1480);MO=done}
-let mRz;addEventListener('resize',()=>{clearTimeout(mRz);mRz=setTimeout(()=>{if(MO)return;if(homeFirst()&&!S)melHome();else if(S&&S.mel){melStaff(S.mel.p);melPaint()}},120)});
+function melRedraw(){if(S&&S.mel){melStaff(S.mel.p);melPaint()}else if(homeFirst()&&!S&&$('home').classList.contains('on'))melHome()}
+let mRz;addEventListener('resize',()=>{clearTimeout(mRz);mRz=setTimeout(()=>{if(!MO)melRedraw()},120)});
 function renderMelRes(rec,its){const M=lastMel,g=rec.suggest-1,rt=p=>{const x=melScored(M,p);return x.filter(y=>y.ok).length+'/'+x.length},whole=p=>M.a[p].length===MEL[p].n.length,nmL=LEVELS[g].name;
  $('rStats').innerHTML=nxStat(pct(rec.acc),tr('mel.acc'))+nxStat(sec(rec.med),tr('mel.each'))+nxStat(MEL.filter((q,p)=>melPass(M,p)).length+'/4',tr('mel.passed'));
  const why=rec.top===4?tr('mel.whyAll'):!whole(g)?tr('mel.whyStop',{n:g+1}):!melPass(M,g)?tr('mel.whyAcc',{n:g+1,r:rt(g)}):tr('mel.whySlow',{n:g+1,r:rt(g),s:sec(melMed(M,g))});
@@ -1285,7 +1293,7 @@ renderAcct();
 
 // ---- analytics (PostHog, anonymous; see README "Số liệu sử dụng")
 // Only behaviour events, never email or account id. Events wait in localStorage when offline.
-const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v32';
+const PH_KEY='phc_uKwBnfWc47Yn2Grwn6wyt6adafi3FXtCeAFoD6CNpD4e',PH_URL='https://us.i.posthog.com/batch/',AQ_KEY='docnot.evq',AID_KEY='docnot.aid',APP_VER='v33';
 let aid=null,aFirst=false,aQ=[],aBusy=false,aLast=Date.now(),aOff=false,aErrN=0,aFly=new Set();const AOFF_KEY='docnot.statsOff';
 try{aOff=localStorage.getItem(AOFF_KEY)==='1'}catch(e){}
 try{aid=localStorage.getItem(AID_KEY);aQ=JSON.parse(localStorage.getItem(AQ_KEY))||[]}catch(e){}
