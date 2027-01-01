@@ -4,6 +4,15 @@ Web app luyện đọc nốt nhạc piano (nhận nốt đơn, luyện nốt ch�
 
 Thư viện kèm theo: VexFlow 5.11.0 (MIT), Tone.js 15.1.22 (MIT), supabase-js 2.120.1 (MIT), mẫu tiếng piano từ tonejs-instrument-piano-mp3 (MIT).
 
+
+## Bài kiểm tra đầu vào
+
+4 câu giai điệu có thật, mỗi câu một cấp (mảng `MEL` trong `index.html`; chỉ dùng giai điệu, không dùng lời). Đọc từng nốt, hết câu thì nghe lại cả câu và hiện tên bài.
+
+- Qua câu khi đúng từ 80%. Dưới mức đó thì dừng sau câu ấy.
+- Nốt lặp lại ngay sau chính nó không tính điểm. Thời gian của nốt đầu tiên không tính vào tốc độ.
+- Cấp đề xuất là cấp ngay sau cấp cao nhất đạt cả 80% lẫn 2 giây mỗi nốt (cao nhất là 4).
+
 ## Chữ trên màn hình (song ngữ VI/EN)
 
 Mọi chữ hiển thị nằm trong bảng `STR` ở đầu phần script của `index.html`. Khi thêm màn hình mới, đừng viết chữ thẳng vào code:
@@ -36,6 +45,7 @@ App gửi vài event ẩn danh lên PostHog (máy chủ US, đã bật bỏ IP) 
 - `PH_KEY` là project token công khai (chỉ ghi được). Để rỗng thì app chỉ xếp hàng, không gửi gì.
 - Event hiện có: `app_open`, `screen_view`, `progress_tab`, `session_start`, `session_end`, `session_abandon` (rời app giữa phiên; nếu quay lại làm tiếp vẫn có `session_end`), `level_up`, `setting_change`, `signin_start` / `signin_success` / `signin_fail` / `sign_out`, `backup_export`, `backup_import`, `data_copy`, `data_wipe`, `stats_on`, `share_click` (nút chia sẻ ở màn chính; `how` = native / copy / cancel; link chia sẻ là `/?utm_source=share`), `app_error` (tối đa 5 lần mỗi lần mở, email bị che).
 - Nguồn truy cập: `app_open` lúc mở trang có `utm_source` / `utm_medium` / `utm_campaign` (lấy từ link, ví dụ `https://clefinitely.com/?utm_source=zalo`) và `$referring_domain` (chỉ tên miền trang dẫn tới, hoặc `$direct`). Nguồn của lần đầu tiên lưu ở `docnot.src1` và gửi kèm `app_open` và `session_start` dưới tên `first_source` / `first_medium` / `first_campaign`. Sau khi đọc, tham số `utm_*` được xoá khỏi thanh địa chỉ để không bị lưu vào bookmark hay app ngoài màn hình chính.
+- Bài kiểm tra đầu vào (`session_end` với mode `baseline`) có thêm `phrases` (số câu đã đọc hết) và `phrases_passed`. `phrase_end` gửi sau mỗi câu: `phrase` (1 đến 4), `n_right`, `n_notes`, `passed`.
 - Màn đầu tiên của người mới: `home_leave` gửi một lần khi họ rời trang chủ mà chưa trả lời (`home_s` = số giây đã ở, `scrolled`, `keys_visible` = hàng phím có nằm trọn trong màn hình lúc đó không, `vh` = chiều cao màn hình, `in_app` = tên app nếu đang mở trong trình duyệt của app đó, null nếu là trình duyệt thật). Nếu họ trả lời thì các số này (trừ `in_app`) đi kèm `session_start`. `app_open` lúc mở trang cũng có `in_app` và `vh`, nhờ đó nhận ra người mở link trong Threads rồi mở lại bằng trình duyệt.
 - Mời thêm ra màn hình chính: `install_card_shown`, `install_card_click`, `install_card_later` (ba event này có `moment` = res / up / acc), `install_guide_open` (`variant` = in_app / s27 / s26 / s18 / sOther / android), `install_open_browser`, `install_guide_done`, `install_signin_click`, `install_prompt`, `app_installed`. Mở từ màn hình chính là `app_open` có `standalone = true`.
 - Nút tắt ở màn Tài khoản và sao lưu, lưu ở `docnot.statsOff` (riêng từng máy). Tắt là xoá hàng đợi và ngừng gửi.
